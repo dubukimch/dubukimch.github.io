@@ -1,0 +1,74 @@
+{
+ "title": "Digital Twin Smart Farm",
+ "teamType": "team",
+ "cardLine": "모든 스마트팜 장비를 하나의 3D 화면에서",
+ "category": "IOT · DIGITAL TWIN",
+ "kicker": "스마트팜 통합 솔루션 · Smart Grow",
+ "tagline": "흩어진 장비를 **하나의 디지털 트윈**으로",
+ "summary": "장비마다 따로 개발된 소프트웨어를 배우고 오가는 대신, 미니 비닐하우스의 센서와 구동부를 Raspberry Pi 중간 서버로 묶고 웹 대시보드와 Unity WebGL 3D 온실에서 함께 보고 제어하는 팀 프로젝트입니다.",
+ "stack": ["Arduino UNO R4 WiFi", "MQTT", "Raspberry Pi 5", "ASP.NET Core (.NET 8)", "Blazor · MudBlazor", "Unity WebGL", "JS Interop"],
+ "card": {"image": "assets/portfolio/side/smartfarm/hero.webp", "alt": "LED가 켜진 미니 비닐하우스 내부와 앞쪽 태블릿에 표시된 Unity 3D 온실 화면"},
+ "hero": {"image": "assets/portfolio/side/smartfarm/hero.webp", "alt": "LED 조명이 켜진 미니 비닐하우스 모형 앞에 Unity 3D 온실 화면을 띄운 태블릿이 놓여 있다", "frameLabel": "실물 모형 + Unity WebGL 디지털 트윈", "caption": "2024년 프로젝트 포트폴리오의 실물 사진."},
+ "facts": [
+  {"label": "기간", "value": "2024-04 ~ 2024-10 (커밋 기준)"},
+  {"label": "팀", "value": "팀 저장소 커밋 기준 3명"},
+  {"label": "구조", "value": "Arduino → Raspberry Pi → Linux 서버 → WebAssembly"},
+  {"label": "상태", "value": "프로토타입 · 수치 성과 기록 없음"}
+ ],
+ "links": [
+  {"label": "프로젝트 PDF", "href": "/assets/docs/smartfarm-digital-twin-portfolio.pdf"},
+  {"label": "팀과 내 역할", "href": "#team"}
+ ],
+ "theme": {"mode": "light", "bg": "#f5f6ef", "surface": "#ffffff", "soft": "#e6ecd9", "line": "#d6dec7", "ink": "#1d2a16", "muted": "#56624d", "accent": "#3f6212", "accent2": "#a3e635", "on-accent": "#ffffff", "glow": "rgba(63,98,18,.18)", "cardLight": "#3f6212", "cardDark": "#bef264"},
+ "blocks": [
+  {"type": "split", "id": "problem", "nav": "문제와 해결", "eyebrow": "PROBLEM → SOLUTION", "title": "장비가 늘수록 복잡해지는 스마트팜", "items": [
+   {"label": "확장성", "title": "따로 노는 장비", "body": "새 장비가 기존 장비와 독립적으로 개발되어 서로 호환하기 어렵습니다."},
+   {"label": "제어성 · 사용성", "title": "장비마다 새 프로그램", "body": "장비마다 별도 소프트웨어를 익혀야 하고, 오래된 2D 화면은 실물과 대조하기 어렵습니다."},
+   {"label": "Solution", "title": "4계층 + 3D 통합 화면", "body": "센서 제어·프록시·저장·클라이언트를 계층으로 나누고, Unity WebGL 3D 온실에서 장비를 눌러 제어 창을 엽니다."}
+  ]},
+  {"type": "flow", "id": "architecture", "nav": "아키텍처", "eyebrow": "SOFTWARE ARCHITECTURE", "title": "네 개의 계층", "nodes": [
+   {"title": "HW · Arduino", "body": "각 센서·LED 제어 · Wi-Fi · 첫 연결 HTTP 후 MQTT"},
+   {"title": "Proxy · Raspberry Pi", "body": "Ping으로 같은 망 장비 조회 · 입출력 중계 · MQTT 1883"},
+   {"title": "Server · Linux", "body": "데이터 저장과 분석"},
+   {"title": "Client · WebAssembly", "body": "Blazor 대시보드 + Unity WebGL 3D 온실"}
+  ], "note": "슬라이드 기준 구성입니다. Linux 서버의 실제 구축 여부와 Redis/SQLite 저장의 실제 동작은 저장소로 확인되지 않습니다."},
+  {"type": "gallery", "id": "screens", "nav": "화면", "eyebrow": "SCREENS & BUILD", "title": "모형, 대시보드, 3D 온실", "lead": "2024년 프로젝트 포트폴리오 PDF의 슬라이드를 잘라 실었습니다.", "items": [
+   {"image": "assets/portfolio/side/smartfarm/webgl.webp", "alt": "WebGL 적용 4분할. 초기 2D 타일 대시보드, 농장 전경 3D, 온실 내부 3D, 토마토 온실과 Equipment List 패널", "caption": "WebGL 적용 — 초기 2D 타일에서 3D 온실과 장비 목록 패널로.", "wide": true},
+   {"image": "assets/portfolio/side/smartfarm/hardware.webp", "alt": "아두이노 보드와 센서별 테스트 사진, IDE 화면, 비닐하우스 프레임 사진 콜라주", "caption": "하드웨어 제작 — 센서·구동부 테스트와 프레임 제작."},
+   {"image": "assets/portfolio/side/smartfarm/hw-architecture.webp", "alt": "비닐하우스 치수 도면과 LED 스트립·온습도·공기질 센서 위치 표시 사진", "caption": "하드웨어 구성 — LED 스트립, 온습도·공기질 센서, 아크릴 파이프."},
+   {"image": "assets/portfolio/side/smartfarm/rpi.webp", "alt": "라즈베리 파이 데스크톱의 센서 데이터 화면과 배선 사진", "caption": "아두이노와 라즈베리 파이 연결."},
+   {"image": "assets/portfolio/side/smartfarm/dashboard.webp", "alt": "온도, 습도, 토양 수분, CO2 차트가 있는 Smart Grow 대시보드", "caption": "Smart Grow 대시보드 — 차트 값의 실측 여부는 확인되지 않습니다."},
+   {"image": "assets/portfolio/side/smartfarm/devices.webp", "alt": "휴대폰, 태블릿, 데스크톱 목업에 표시된 대시보드와 3D 온실", "caption": "여러 기기에서 같은 화면을."},
+   {"image": "assets/portfolio/side/smartfarm/code-webgl.webp", "alt": "Unity WebGL jslib에서 Blazor 메서드를 호출하는 예제 코드 슬라이드", "caption": "Unity 버튼 → `.jslib` → `DotNet.invokeMethodAsync` → Blazor Dialog."}
+  ]},
+  {"type": "steps", "id": "flow", "nav": "사용 흐름", "eyebrow": "HOW IT WORKS", "title": "장비를 찾아 3D에서 제어하기", "items": [
+   {"title": "장비 조회", "body": "웹 앱의 Devices에서 같은 네트워크의 라즈베리 파이와 아두이노를 조회합니다."},
+   {"title": "연결", "body": "장비 행을 펼쳐 MQTT 토픽을 확인하고 연결합니다."},
+   {"title": "대시보드", "body": "온도·습도·토양 수분·CO2 차트를 확인합니다."},
+   {"title": "3D 온실", "body": "Virtual Farm에서 온실을 둘러보고 장비 아이콘을 누릅니다."},
+   {"title": "제어", "body": "열린 창에서 조명·급수·공기질·온습도를 제어하면 MQTT로 장비에 전달됩니다."}
+  ]},
+  {"type": "cards", "id": "effects", "nav": "기대 효과", "eyebrow": "EXPECTED EFFECTS", "title": "기대 효과", "lead": "프로젝트가 목표로 한 효과입니다. 측정된 성과는 아닙니다.", "items": [
+   {"tag": "01", "title": "업무 간소화", "body": "여러 프로그램의 유지관리를 하나로."},
+   {"tag": "02", "title": "신기술 확장", "body": "표준화된 인터페이스로 새 장비를 덧붙이기."},
+   {"tag": "03", "title": "기술 장벽 완화", "body": "게임처럼 친숙한 3D 화면으로 전문 용어 부담 줄이기."}
+  ]},
+  {"type": "team", "id": "team", "nav": "팀과 내 역할", "eyebrow": "TEAM", "title": "함께 만든 프로젝트", "lead": "팀 저장소는 저장소 관리자 팀원 소유이며, 커밋 기준 3명이 참여했습니다. 팀원 실명과 계정은 싣지 않습니다.", "members": [
+   {"role": "중간 서버 담당 팀원", "body": "Raspberry Pi용 ASP.NET Core 서버(장치 스캔·MQTT 발행·스케줄러, MQTTnet·Redis·EF Core) — 팀 저장소 커밋 14건."},
+   {"role": "저장소 관리자 팀원", "body": "팀 저장소 생성."},
+   {"role": "나", "body": "아래 범위."}
+  ], "myRoleTitle": "저장소에서 확인되는 내 역할", "myRole": [
+   "팀 저장소: Blazor WebAssembly 앱에 Unity WebGL 빌드를 올려 연결한 테스트 1건 (2024-06-02)",
+   "개인 저장소 Arduino_Dev: 온습도 센서·서보·인체 감지 예제, MQTT 통신 라이브러리, 라이브러리 기반 LED 제어 (2024-08~09)",
+   "개인 저장소 Blazor_Embedded_v2: MQTT 연결·LED 제어 페이지, 센서 차트, MudBlazor 장비 목록(TreeView), Unity WebGL 화면과 Blazor Dialog 호출 (2024-08~10)"
+  ], "myRoleNote": "슬라이드의 Arduino·Blazor·Unity 예제 코드는 개인 저장소의 코드와 일치합니다. Raspberry Pi 중간 서버는 다른 팀원이 개발했고, 하드웨어 모형을 누가 제작했는지는 기록이 없습니다."},
+  {"type": "docs", "id": "docs", "nav": "문서", "eyebrow": "DOCUMENTS", "title": "자료", "items": [
+   {"label": "스마트팜 프로젝트 포트폴리오 PDF", "href": "/assets/docs/smartfarm-digital-twin-portfolio.pdf", "meta": "20쪽 · 배경·아키텍처·진행 과정·샘플 코드", "icon": "file-down"}
+  ]}
+ ],
+ "pending": [
+  "센서 정확도·응답 속도 같은 수치와 수상·성과 기록은 없습니다.",
+  "부품 모델명 중 UNO R4 WiFi·DHT22 외에는 사진으로만 확인됩니다. Unity 3D 온실 에셋의 출처는 확인하지 못했습니다.",
+  "팀 저장소는 팀원 소유이고 공개 여부를 확인하지 않아 링크하지 않았습니다. 2024-10 이후 진행 여부도 확인되지 않습니다."
+ ]
+}

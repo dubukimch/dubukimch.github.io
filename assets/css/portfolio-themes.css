@@ -29,3 +29,9 @@ html[data-theme="dark"] .t-industrial-ai-assistant:not(body){--accent:#f0abfc;--
 body.t-Industrial-AssetHub{--accent:#285f4c;--accent2:#86b89f;--glow:rgba(40,95,76,.18)}
 html:not([data-theme="dark"]) .t-Industrial-AssetHub:not(body){--accent:#285f4c;--on-accent:#fff}
 html[data-theme="dark"] .t-Industrial-AssetHub:not(body){--accent:#a7d7c0;--on-accent:#101216}
+body.t-SORIBIT{--bg:#0b100f;--surface:#141c1a;--soft:#1c2724;--line:#2b3a36;--ink:#f2ead8;--muted:#a9b3ab;--accent:#c6f135;--accent2:#45e0d8;--on-accent:#0b100f;--glow:rgba(198,241,53,.22)}
+html:not([data-theme="dark"]) .t-SORIBIT:not(body){--accent:#4d7c0f;--on-accent:#fff}
+html[data-theme="dark"] .t-SORIBIT:not(body){--accent:#c6f135;--on-accent:#101216}
+body.t-smart-farm{--bg:#f5f6ef;--surface:#ffffff;--soft:#e6ecd9;--line:#d6dec7;--ink:#1d2a16;--muted:#56624d;--accent:#3f6212;--accent2:#a3e635;--on-accent:#ffffff;--glow:rgba(63,98,18,.18)}
+html:not([data-theme="dark"]) .t-smart-farm:not(body){--accent:#3f6212;--on-accent:#fff}
+html[data-theme="dark"] .t-smart-farm:not(body){--accent:#bef264;--on-accent:#101216}

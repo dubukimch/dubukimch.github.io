@@ -22,7 +22,7 @@
   "headline": ["만들고, 연결하고,", "**동작으로**", "증명합니다."],
   "lead": "공장의 신호를 읽는 산업 소프트웨어부터 서울을 무대로 한 Unity 게임, 전문가들과 함께 만든 접근성·스마트팜 서비스까지. 직접 실행해 캡처한 화면과 저장소에 남은 기록으로 소개합니다.",
   "stats": [
-   {"label": "프로젝트", "value": "13"},
+   {"label": "프로젝트", "value": "12"},
    {"label": "분야", "value": "3"},
    {"label": "팀 프로젝트", "value": "2"}
   ],
@@ -36,7 +36,7 @@
   "domainsKicker": "THREE DOMAINS",
   "domainsTitle": "세 갈래의 작업, 하나의 방식",
   "domainsLead": "분야는 달라도 문제를 정의하고, 경계를 나누고, 실행 결과로 확인하는 방식은 같습니다. 분야를 고르면 해당 전시로 이동합니다.",
-  "worksTitle": "전체 작업 13",
+  "worksTitle": "전체 작업 12",
   "capabilitiesTitle": "이렇게 만듭니다",
   "capabilitiesLead": "저장소의 설계 문서·테스트·작업 기록에서 반복해서 확인되는 작업 방식입니다.",
   "capabilities": [
@@ -98,7 +98,6 @@
    "slug": "side-project",
    "kind": "side",
    "mode": "light",
-   "draft": true,
    "navLabel": "Side Project",
    "title": "Side Project — 전문가들과 함께한 팀 프로젝트",
    "kicker": "SIDE PROJECT · TEAM WORK",
