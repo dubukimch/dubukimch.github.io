@@ -1,4 +1,46 @@
-# Industrial Systems Portfolio
+# dubukimch Portfolio
+
+`https://dubukimch.github.io/`의 정적 포트폴리오다. 2026-11-20부터 산업 소프트웨어 7종, Unity 게임 3종, 팀 프로젝트 2종을 하나의 사이트로 묶는다.
+
+## 통합 포트폴리오 구조 · 2026-11-20
+
+| 경로 | 성격 |
+|---|---|
+| `/` | 전체 작업을 한눈에 보는 전시형 홈 |
+| `/Game/`, `/Industry/`, `/side-project/` | 분야별 서브 메인(전시) |
+| `/Game/<저장소명>/` 3개, `/Industry/<저장소명>/` 7개, `/side-project/SORIBIT/`, `/side-project/smart-farm/` | 프로젝트별 소개·안내 페이지 |
+
+GitHub Pages는 경로 대소문자를 구분한다. 폴더 이름은 `content/portfolio/site.json`의 `slug`와 각 저장소 이름을 그대로 쓴다.
+
+- 원본 데이터: `content/portfolio/site.json`(홈·서브 메인·내비게이션·기존 URL 리다이렉트), `content/portfolio/<Game|Industry|side-project>/<저장소명>.json`(프로젝트별 제목·요약·사실·블록·테마·미확인 항목)
+- 이미지: `content/portfolio/image-sources.json`(원본 경로·자르기·최대 폭) → `assets/portfolio/**.webp`와 `content/portfolio/image-manifest.json`
+- 디자인·동작: `assets/css/portfolio.css`, 생성된 `assets/css/portfolio-themes.css`, `assets/js/portfolio.js`(스크롤 등장·헤더·메뉴·필터·틸트·목차·라이트박스), `assets/js/portfolio-boot.js`
+- 생성기: `scripts/build-portfolio.py`(Python 표준 라이브러리만 사용, 생성된 HTML을 커밋)
+- 기존 URL `plc-simulation.html` 등 7개는 새 경로로 이동하는 리다이렉트 페이지다. `manuals.html`, `manual-*.html`, `technical.html`, `presentation.html`과 `assets/docs`의 PDF·PPTX는 그대로 두고 새 구조로 링크를 연결한다.
+- 외부 자산과 라이선스: `LICENSES.md`
+
+### 다른 저장소의 결과로 갱신하는 순서
+
+1. 해당 프로젝트 JSON의 문구·사실·갤러리 항목을 고친다. 수치는 날짜와 범위를 함께 적고, 확인하지 못한 것은 `pending`에 남긴다.
+2. 새 스크린샷은 `image-sources.json`에 항목을 추가한다(`@ws/<저장소>/<경로>`는 작업공간의 형제 저장소를 읽기만 한다).
+3. 아래 명령을 차례로 실행한다. 이미지 변환에는 Pillow가 필요하며 페이지 생성에는 필요 없다.
+
+```powershell
+python scripts/optimize-portfolio-images.py
+python scripts/build-portfolio.py
+python scripts/verify-portfolio.py
+python scripts/serve-local.py --port 5190
+node scripts/capture-portfolio.mjs
+```
+
+`verify-portfolio.py`는 모든 HTML의 로컬 링크·이미지·앵커를 대소문자까지 검사한다. `capture-portfolio.mjs`는 설치된 Chrome/Edge를 DevTools 프로토콜로 띄워 데스크톱 1440px·모바일 390px 전체 페이지를 `.local-preview/2026-11-20/`에 캡처하고 콘솔 오류·실패 요청·깨진 이미지·가로 넘침을 `report.json`으로 남긴다. 로컬 서버는 GitHub Pages처럼 없는 경로에 `404.html`을 돌려준다.
+
+`scripts/build-current-site.py`는 이제 `index.html`과 기존 상세 URL 7개를 덮어쓰지 않는다. 매뉴얼을 다시 만든 뒤에는 `build-portfolio.py`를 실행해 링크를 새 구조로 다시 연결한다.
+
+---
+
+## 이전 판: Industrial Systems Portfolio (2026-10)
+
 
 일곱 산업 소프트웨어의 화면, 역할과 설계 판단을 소개하는 정적 포트폴리오다. 제품 소개와 포트폴리오 PDF는 **2026-10-23**, 통합·솔루션별 사용 매뉴얼은 **2026-10-25 이미지 호환성 복구판**이다. 공개 주소는 `https://dubukimch.github.io/`다.
 
