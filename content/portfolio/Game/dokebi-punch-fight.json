@@ -5,106 +5,572 @@
  "kicker": "도깨비 펀치 · 2D 1:1 픽셀 격투",
  "tagline": "서울의 밤, **수호자들의 한판**이 시작된다",
  "summary": "해태, 청류도깨비, 산신령, 성호대장군… 한국 설화와 현대 서울의 상징을 품은 열 명의 수호자가 경복궁·청계천·DDP·한강을 무대로 겨룹니다. 고해상도 일러스트로 고르고 픽셀 스프라이트로 싸우는 Unity 2D 격투 프로토타입입니다.",
- "stack": ["Unity 6000.0.82f1", "C#", "결정론 60Hz 전투 코어", "롤백 넷코드", ".NET 8 서버", "EOS P2P", "Windows · Android"],
- "card": {"image": "assets/portfolio/game/fight/card.webp", "alt": "수호자 선택 확정 화면. 해태와 골대감시자 일러스트가 화면을 반씩 채운다"},
- "hero": {"image": "assets/portfolio/game/fight/hero.webp", "alt": "달밤의 한옥 사당과 연못, 석등과 은행나무가 있는 도깨비 펀치 홈 화면 배경 원화"},
+ "stack": [
+  "Unity 6000.0.82f1",
+  "C#",
+  "결정론 60Hz 전투 코어",
+  "롤백 넷코드",
+  ".NET 8 서버",
+  "EOS P2P",
+  "Windows · Android"
+ ],
+ "card": {
+  "image": "assets/portfolio/game/fight/card.webp",
+  "alt": "수호자 선택 확정 화면. 해태와 골대감시자 일러스트가 화면을 반씩 채운다"
+ },
+ "hero": {
+  "image": "assets/portfolio/game/fight/hero.webp",
+  "alt": "달밤의 한옥 사당과 연못, 석등과 은행나무가 있는 도깨비 펀치 홈 화면 배경 원화"
+ },
  "facts": [
-  {"label": "장르", "value": "2D 1:1 픽셀 대전 격투"},
-  {"label": "플랫폼", "value": "Windows x64 · Android 8.0+"},
-  {"label": "수호자 · 무대", "value": "10명 · 10곳"},
-  {"label": "상태", "value": "프로토타입 · 싱글 AI 대전 플레이 가능"}
+  {
+   "label": "장르",
+   "value": "2D 1:1 픽셀 대전 격투"
+  },
+  {
+   "label": "플랫폼",
+   "value": "Windows x64 · Android 8.0+"
+  },
+  {
+   "label": "수호자 · 무대",
+   "value": "10명 · 10곳"
+  },
+  {
+   "label": "상태",
+   "value": "프로토타입 · 싱글 AI 대전 플레이 가능"
+  }
  ],
  "links": [
-  {"label": "수호자 보기", "href": "#characters"},
-  {"label": "스크린샷", "href": "#screens"}
+  {
+   "label": "수호자 보기",
+   "href": "#characters"
+  },
+  {
+   "label": "스크린샷",
+   "href": "#screens"
+  }
  ],
- "theme": {"mode": "dark", "bg": "#0A111B", "surface": "#121E2B", "soft": "#1C2D3B", "line": "#3E5664", "ink": "#FAEFD8", "muted": "#B0C2C8", "accent": "#F8C366", "accent2": "#77DCCA", "on-accent": "#0A111B", "glow": "rgba(248,195,102,.26)", "cardLight": "#9a5b00", "cardDark": "#F8C366"},
+ "theme": {
+  "mode": "dark",
+  "bg": "#0A111B",
+  "surface": "#121E2B",
+  "soft": "#1C2D3B",
+  "line": "#3E5664",
+  "ink": "#FAEFD8",
+  "muted": "#B0C2C8",
+  "accent": "#F8C366",
+  "accent2": "#77DCCA",
+  "on-accent": "#0A111B",
+  "glow": "rgba(248,195,102,.26)",
+  "cardLight": "#9a5b00",
+  "cardDark": "#F8C366"
+ },
  "blocks": [
-  {"type": "prose", "id": "world", "nav": "세계관", "eyebrow": "WORLD", "title": "설화와 도시가 겹치는 밤", "body": [
-   "도깨비 펀치의 수호자들은 각자 서울의 한 장소를 대표합니다. 궁궐을 지키는 해태, 청계천의 청류도깨비, DDP 무대의 아이돌 루미나, 한양도성의 성호대장군까지. 서로 적이 아니라 오랜 친구·사제·동료 사이로, 대전 전 대화 34종에서 그 관계가 드러납니다.",
-   "“오늘은 진 쪽이 청계천 징검다리 청소야.” — 해태와 청류도깨비의 대전 전 대사처럼, 싸움은 장난스러운 내기와 대련의 톤입니다. 국적 대결이나 실존 상표, 공포물 분위기는 피한다는 원칙을 설정 문서에 두었습니다.",
-   "화면은 두 겹입니다. 수호자 선택과 기술 컷인은 고해상도 일러스트로, 실제 전투는 640×360 내부 해상도의 픽셀 스프라이트로 그립니다. 홈 화면의 달밤 사당에서는 등불·안개·물결·반딧불·은행잎이 은은하게 움직입니다."
-  ], "image": "assets/portfolio/game/fight/stage-tide.webp", "alt": "달밤의 청계천 돌다리와 석등, 오리와 남산타워 원경이 보이는 무대 원화", "caption": "청류 달빛수로 — 청류도깨비의 무대 원화"},
-  {"type": "cards", "id": "characters", "nav": "수호자", "variant": "character", "eyebrow": "GUARDIANS", "title": "열 명의 수호자", "lead": "체력·이동 속도·공격 비율과 A/S/D 고유 기술이 모두 다릅니다. 체격 차이도 판정과 잡기에 반영됩니다.", "items": [
-   {"image": "assets/portfolio/game/fight/char-haetae.webp", "alt": "해태 전신 일러스트", "tag": "경복궁", "title": "해태", "body": "해태의 바람을 일으켜 궁궐을 지키는 소녀.", "meta": ["해태바람포", "솟구름바람", "천강석해태"]},
-   {"image": "assets/portfolio/game/fight/char-goalkeeper.webp", "alt": "골대감시자 전신 일러스트", "tag": "월드컵경기장", "title": "골대감시자", "body": "재활용 쓰레기로 탄생한 축구 로봇 골렘. 가장 큰 체격.", "meta": ["캐논 슛", "철벽 쳐내기", "공중 파일드라이버"]},
-   {"image": "assets/portfolio/game/fight/char-dokkaebi.webp", "alt": "청류도깨비 전신 일러스트", "tag": "청계천", "title": "청류도깨비", "body": "맑은 물과 방망이로 거리를 지키는 도깨비.", "meta": ["청계천 범람", "물결 방망이", "용천수 폭발"]},
-   {"image": "assets/portfolio/game/fight/char-lumina.webp", "alt": "루미나 전신 일러스트", "tag": "DDP", "title": "루미나", "body": "빛나는 노래와 춤으로 싸우는 케이팝 아이돌.", "meta": ["싱코페이션", "백스테이지", "앙코르 피버"]},
-   {"image": "assets/portfolio/game/fight/char-talnori.webp", "alt": "탈놀이꾼 전신 일러스트", "tag": "서울광장", "title": "탈놀이꾼", "body": "부채와 흥겨운 탈춤으로 상대를 흔드는 전승자.", "meta": ["돌아오는 부채", "허허실실", "회오리 탈춤잡기"]},
-   {"image": "assets/portfolio/game/fight/char-gangrider.webp", "alt": "강라이더 전신 일러스트", "tag": "한강", "title": "강라이더", "body": "한강을 누비는 배달의 혼, 가장 빠른 수호자.", "meta": ["지연 배송함", "퀵서비스 기어", "특급 공중배송"]},
-   {"image": "assets/portfolio/game/fight/char-sansin.webp", "alt": "산신령 전신 일러스트", "tag": "서울식물원", "title": "산신령", "body": "식물의 생명력과 도끼로 자연을 수호하는 신선.", "meta": ["속박의 정원", "거목 도끼", "생명의 숲"]},
-   {"image": "assets/portfolio/game/fight/char-geumung.webp", "alt": "금융귀신 전신 일러스트", "tag": "여의도", "title": "금융귀신", "body": "돈과 탐욕의 기운을 휘두르는 금융가의 귀신.", "meta": ["채무의 저주", "황금 압류진", "복리의 탐욕"]},
-   {"image": "assets/portfolio/game/fight/char-seongho.webp", "alt": "성호대장군 전신 일러스트", "tag": "한양도성", "title": "성호대장군", "body": "검과 갑옷으로 한양도성을 지키는 조선의 장군.", "meta": ["성문 가르기", "불굴의 수성", "천검 낙하"]},
-   {"image": "assets/portfolio/game/fight/char-graffiti.webp", "alt": "그래피티 전신 일러스트", "tag": "서울로 7017", "title": "그래피티", "body": "스프레이와 거리 예술로 도시를 물들이는 아티스트.", "meta": ["젖은 페인트", "태그 체인지", "레인보 그라운드"]}
-  ]},
-  {"type": "cards", "id": "stages", "nav": "무대", "variant": "wide", "eyebrow": "ARENAS", "title": "서울의 밤 열 곳", "lead": "장소마다 주인 수호자와 고유 색이 있습니다. 그중 여섯 곳의 원화입니다.", "items": [
-   {"image": "assets/portfolio/game/fight/stage-palace.webp", "alt": "처마와 궁궐 뜰 무대", "tag": "04 / WIND PALACE", "title": "해태의 궁궐", "body": "처마 끝에 해태의 바람이 머무는 궁궐 뜰."},
-   {"image": "assets/portfolio/game/fight/stage-tide.webp", "alt": "청계천 돌다리 무대", "tag": "05 / MOONLIT STREAM", "title": "청류 달빛수로", "body": "돌다리 아래 물결과 오리들이 노니는 청계천."},
-   {"image": "assets/portfolio/game/fight/stage-concert.webp", "alt": "보라색 네온 돔 무대", "tag": "06 / DREAM STAGE", "title": "루미나 드림스테이지", "body": "빛나는 돔과 음악에 춤추는 한밤의 무대. 관중석 응원봉이 움직입니다."},
-   {"image": "assets/portfolio/game/fight/stage-fortress.webp", "alt": "봉화와 성곽 무대", "tag": "09 / MOON FORTRESS", "title": "성호의 달빛성곽", "body": "봉화와 전승의 깃발이 지키는 한양도성."},
-   {"image": "assets/portfolio/game/fight/stage-alley.webp", "alt": "벽화와 네온 골목 무대", "tag": "10 / STREET CANVAS", "title": "그래피티 아트골목", "body": "벽화와 네온, 길고양이가 반기는 서울로 골목."},
-   {"image": "assets/portfolio/game/fight/stage-grove.webp", "alt": "신목과 등불 무대", "tag": "02 / SPIRIT GROVE", "title": "달빛 산신림", "body": "등불과 반딧불이 지키는 오래된 신목의 뜰."}
-  ]},
-  {"type": "cards", "id": "systems", "nav": "시스템", "eyebrow": "BATTLE SYSTEM", "title": "읽고, 막고, 받아친다", "items": [
-   {"tag": "COMBO", "title": "4단 연속기와 커맨드", "body": "Z 반복으로 캐릭터별 4단 연속기. `↓+Z→Z` 띄우기, `↓↘→+Z` 원호, `앞→중립→앞+Z` 강습."},
-   {"tag": "GUARD", "title": "방어와 패링", "body": "X 유지로 서서·하단·머리 위 방어. 타격 직전 방어는 4틱(약 0.067초) 패링 — 투사체·장판·잡기는 불가."},
-   {"tag": "GRAB", "title": "체격이 반영되는 잡기", "body": "`X+Z` 근접 잡기. 큰 캐릭터는 밀고 작은 캐릭터는 뒤로 메칩니다. 점프로 회피."},
-   {"tag": "SKILL", "title": "고유 기술 A/S/D와 SP", "body": "A·S는 쿨다운, D는 SP 1칸 소모(최대 3칸). 모든 기술에 만화 컷인과 1초 정지 연출."},
-   {"tag": "AI", "title": "같은 입력을 쓰는 AI", "body": "쉬움·보통·어려움 3난이도. AI도 플레이어와 같은 입력 명령으로 움직입니다."},
-   {"tag": "ONLINE", "title": "LAN 대전과 경쟁 대전", "body": "같은 네트워크의 서버 권위형 LAN 대전, 그리고 매칭 → P2P 롤백 → 결과 대조의 경쟁 대전(구현·테스트 단계)."}
-  ]},
-  {"type": "keys", "id": "controls", "nav": "조작", "eyebrow": "CONTROLS", "title": "키보드 조작", "groups": [
-   {"title": "이동과 기본기", "rows": [
-    {"keys": ["←", "→"], "action": "이동"},
-    {"keys": ["↓"], "action": "앉기"},
-    {"keys": ["C", "Space", "↑"], "action": "점프"},
-    {"keys": ["Z"], "action": "기본 공격 (반복 시 4단 연속기)"},
-    {"keys": ["X"], "action": "방어 (유지) · 직전 입력 시 패링"},
-    {"keys": ["X", "Z"], "action": "잡기"}
-   ]},
-   {"title": "기술과 메뉴", "rows": [
-    {"keys": ["A", "S", "D"], "action": "고유 기술 1 / 2 / 3 (D는 SP 소모)"},
-    {"keys": ["F1"], "action": "기술표"},
-    {"keys": ["Esc"], "action": "일시정지 · 메뉴에서 뒤로"},
-    {"keys": ["Tab"], "action": "선택 화면에서 조작 대상 전환"},
-    {"keys": ["Enter"], "action": "확정 · 대화 진행"},
-    {"keys": ["F11"], "action": "전체 화면 전환"}
-   ]}
-  ], "note": "Android에서는 좌측 방향 패드와 우측 기본 공격·방어·점프·기술 3개 버튼으로 조작합니다. 햅틱은 구현돼 있으나 실기기 진동 검증은 남아 있습니다."},
-  {"type": "gallery", "id": "screens", "nav": "스크린샷", "eyebrow": "SCREENSHOTS", "title": "실제 플레이 화면", "lead": "빌드된 Windows 플레이어를 자동 스모크 스크립트로 띄워 1280×720에서 캡처한 화면입니다(2026-11).", "items": [
-   {"image": "assets/portfolio/game/fight/shot-home.webp", "alt": "DOKEBI PUNCH 로고와 메뉴가 있는 홈 화면", "caption": "홈 — 달밤의 사당과 메뉴."},
-   {"image": "assets/portfolio/game/fight/shot-select.webp", "alt": "수호자 선택 화면. 5×2 얼굴 목록과 능력치", "caption": "수호자 선택 — 기술·체력·이동/공격 비율과 AI 난이도."},
-   {"image": "assets/portfolio/game/fight/shot-combat.webp", "alt": "스타디움 전투 화면. 피격 데미지와 방패, HUD와 터치 버튼", "caption": "전투 — 체력·SP·기술 슬롯 HUD와 터치 버튼."},
-   {"image": "assets/portfolio/game/fight/shot-cutin.webp", "alt": "궁궐 무대에서 골대감시자 캐논 슛 컷인", "caption": "스킬 컷인 — 1초간 양측과 투사체가 함께 정지합니다."},
-   {"image": "assets/portfolio/game/fight/shot-pixel.webp", "alt": "작은 해태와 거대한 골대감시자의 픽셀 체격 비교", "caption": "일러스트에서 픽셀로 — 체격 비율 그대로 3초간 보여 줍니다."},
-   {"image": "assets/portfolio/game/fight/shot-doors.webp", "alt": "일러스트가 문처럼 열리며 픽셀 캐릭터가 드러나는 전환", "caption": "선택 확정 전환 — 좌우 문 연출."},
-   {"image": "assets/portfolio/game/fight/shot-arena.webp", "alt": "대결 장소 선택 화면", "caption": "대결 장소 선택 — 열 곳의 무대."},
-   {"image": "assets/portfolio/game/fight/shot-concert.webp", "alt": "드림스테이지 전투와 컷인", "caption": "드림스테이지 — 보라 네온 돔."},
-   {"image": "assets/portfolio/game/fight/shot-mode.webp", "alt": "대전 방식 선택 화면", "caption": "대전 방식 — 싱글 플레이와 경쟁 대전, 대전권."},
-   {"image": "assets/portfolio/game/fight/shot-result.webp", "alt": "VICTORY 결과 화면, 라운드 2:0", "caption": "결과 — 준 피해와 받은 피해."}
-  ]},
-  {"type": "flow", "id": "netcode", "nav": "기술", "eyebrow": "UNDER THE HOOD", "title": "경쟁 대전 한 판의 경로", "lead": "클라이언트와 .NET 8 서버가 같은 순수 C# 전투 코어를 공유합니다. 콘텐츠 지문이 다르면 매칭 전에 거절합니다.", "nodes": [
-   {"title": "중앙 HTTPS 매칭", "body": "기기 키 + 일회용 challenge 로그인"},
-   {"title": "P2P 핸드셰이크", "body": "버전·콘텐츠 해시·규칙·seed를 한 지문으로 비교"},
-   {"title": "입력 교환 · 롤백", "body": "최대 12프레임 예측, 틀리면 복원 후 재계산"},
-   {"title": "확정 해시 비교", "body": "사운드·햅틱은 확정 이벤트에서 1회만"},
-   {"title": "결과 대조 · Elo", "body": "양쪽 독립 보고를 중앙이 대조"}
-  ], "note": "LAN 대전은 서버 권위형입니다(입력 60Hz, 스냅샷 20Hz). Windows 두 창 검증에서 공통 201틱 상태 해시가 모두 일치했습니다."},
-  {"type": "list", "id": "tech", "variant": "tech", "eyebrow": "ENGINEERING NOTES", "title": "개발자로서 강조하는 구현", "items": [
-   "**결정론 전투 코어** — 정수 상태와 PRNG만 쓰는 60Hz 순수 C# 시뮬레이션을 Unity와 서버가 같은 소스로 실행",
-   "**롤백 넷코드 직접 구현** — 100가지 수호자 조합 스냅샷/재실행, 유실·지연·중복·순서 변경 시나리오, 4,200프레임 모의 네트워크에서 최종 해시 일치",
-   "**결과 보고 내구성** — 결과를 로컬에 저장했다가 재로그인 시 재전송하는 Outbox",
-   "**Unity와 독립된 테스트** — 2026-11-16 기준 9개 스위트 699개 테스트/assertion, 서버 테스트 402개 통과 기록",
-   "**실행 파일 스모크** — 빌드된 플레이어를 띄워 1280×720/960×540에서 46개 실행 검사와 화면 캡처",
-   "**할당 제거** — HUD 문자열·연계 공격 조회의 틱당 반복 할당을 측정 0B로, 낮은 FPS에서 입력 배치 전송",
-   "**외부 패키지 없는 UI** — IMGUI 위 640×360 픽셀 캔버스, 터치·마우스·키보드 공용 좌표"
-  ]},
-  {"type": "notice", "icon": "info", "title": "아트와 사운드 출처", "body": "캐릭터·배경·UI·컷인 아트는 저장소의 에셋 출처 기록에 따라 AI 이미지 생성 도구로 만든 프로토타입 에셋이며, 상용 배포 권리 확인을 의미하지 않습니다. 효과음은 Sonniss GDC 번들에서 편집한 클립으로, 이 사이트에는 싣지 않았습니다."}
+  {
+   "type": "prose",
+   "id": "world",
+   "nav": "세계관",
+   "eyebrow": "WORLD",
+   "title": "설화와 도시가 겹치는 밤",
+   "body": [
+    "도깨비 펀치의 수호자들은 각자 서울의 한 장소를 대표합니다. 궁궐을 지키는 해태, 청계천의 청류도깨비, DDP 무대의 아이돌 루미나, 한양도성의 성호대장군까지. 서로 적이 아니라 오랜 친구·사제·동료 사이로, 대전 전 대화 34종에서 그 관계가 드러납니다.",
+    "“오늘은 진 쪽이 청계천 징검다리 청소야.” — 해태와 청류도깨비의 대전 전 대사처럼, 싸움은 장난스러운 내기와 대련의 톤입니다. 국적 대결이나 실존 상표, 공포물 분위기는 피한다는 원칙을 설정 문서에 두었습니다.",
+    "화면은 두 겹입니다. 수호자 선택과 기술 컷인은 고해상도 일러스트로, 실제 전투는 640×360 내부 해상도의 픽셀 스프라이트로 그립니다. 홈 화면의 달밤 사당에서는 등불·안개·물결·반딧불·은행잎이 은은하게 움직입니다."
+   ],
+   "image": "assets/portfolio/game/fight/stage-tide.webp",
+   "alt": "달밤의 청계천 돌다리와 석등, 오리와 남산타워 원경이 보이는 무대 원화",
+   "caption": "청류 달빛수로 — 청류도깨비의 무대 원화"
+  },
+  {
+   "type": "cards",
+   "id": "characters",
+   "nav": "수호자",
+   "variant": "character",
+   "eyebrow": "GUARDIANS",
+   "title": "열 명의 수호자",
+   "lead": "체력·이동 속도·공격 비율과 A/S/D 고유 기술이 모두 다릅니다. 체격 차이도 판정과 잡기에 반영됩니다.",
+   "items": [
+    {
+     "image": "assets/portfolio/game/fight/char-haetae.webp",
+     "alt": "해태 전신 일러스트",
+     "tag": "경복궁",
+     "title": "해태",
+     "body": "해태의 바람을 일으켜 궁궐을 지키는 소녀.",
+     "meta": [
+      "해태바람포",
+      "솟구름바람",
+      "천강석해태"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-goalkeeper.webp",
+     "alt": "골대감시자 전신 일러스트",
+     "tag": "월드컵경기장",
+     "title": "골대감시자",
+     "body": "재활용 쓰레기로 탄생한 축구 로봇 골렘. 가장 큰 체격.",
+     "meta": [
+      "캐논 슛",
+      "철벽 쳐내기",
+      "공중 파일드라이버"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-dokkaebi.webp",
+     "alt": "청류도깨비 전신 일러스트",
+     "tag": "청계천",
+     "title": "청류도깨비",
+     "body": "맑은 물과 방망이로 거리를 지키는 도깨비.",
+     "meta": [
+      "청계천 범람",
+      "물결 방망이",
+      "용천수 폭발"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-lumina.webp",
+     "alt": "루미나 전신 일러스트",
+     "tag": "DDP",
+     "title": "루미나",
+     "body": "빛나는 노래와 춤으로 싸우는 케이팝 아이돌.",
+     "meta": [
+      "싱코페이션",
+      "백스테이지",
+      "앙코르 피버"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-talnori.webp",
+     "alt": "탈놀이꾼 전신 일러스트",
+     "tag": "서울광장",
+     "title": "탈놀이꾼",
+     "body": "부채와 흥겨운 탈춤으로 상대를 흔드는 전승자.",
+     "meta": [
+      "돌아오는 부채",
+      "허허실실",
+      "회오리 탈춤잡기"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-gangrider.webp",
+     "alt": "강라이더 전신 일러스트",
+     "tag": "한강",
+     "title": "강라이더",
+     "body": "한강을 누비는 배달의 혼, 가장 빠른 수호자.",
+     "meta": [
+      "지연 배송함",
+      "퀵서비스 기어",
+      "특급 공중배송"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-sansin.webp",
+     "alt": "산신령 전신 일러스트",
+     "tag": "서울식물원",
+     "title": "산신령",
+     "body": "식물의 생명력과 도끼로 자연을 수호하는 신선.",
+     "meta": [
+      "속박의 정원",
+      "거목 도끼",
+      "생명의 숲"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-geumung.webp",
+     "alt": "금융귀신 전신 일러스트",
+     "tag": "여의도",
+     "title": "금융귀신",
+     "body": "돈과 탐욕의 기운을 휘두르는 금융가의 귀신.",
+     "meta": [
+      "채무의 저주",
+      "황금 압류진",
+      "복리의 탐욕"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-seongho.webp",
+     "alt": "성호대장군 전신 일러스트",
+     "tag": "한양도성",
+     "title": "성호대장군",
+     "body": "검과 갑옷으로 한양도성을 지키는 조선의 장군.",
+     "meta": [
+      "성문 가르기",
+      "불굴의 수성",
+      "천검 낙하"
+     ]
+    },
+    {
+     "image": "assets/portfolio/game/fight/char-graffiti.webp",
+     "alt": "그래피티 전신 일러스트",
+     "tag": "서울로 7017",
+     "title": "그래피티",
+     "body": "스프레이와 거리 예술로 도시를 물들이는 아티스트.",
+     "meta": [
+      "젖은 페인트",
+      "태그 체인지",
+      "레인보 그라운드"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prose",
+   "id": "living",
+   "nav": "살아있는 일러스트",
+   "eyebrow": "LIVING PORTRAITS",
+   "title": "대사 장면에서 살아 움직이는 수호자",
+   "body": [
+    "대전 전 대화에는 두 캐릭터가 함께 섭니다. 말하는 쪽은 밝고 크게 앞으로 나오고 대사가 시작될 때 살짝 튀어나오며, 듣는 쪽은 어둡고 작게 물러섭니다. 대사 감정에 맞춰 표정 셀이 0.16초 교차 페이드로 바뀝니다.",
+    "한 장의 원화 안에서 호흡, 고개 흔들림과 끄덕임, 바람과 관성에 흔들리는 머리카락·술 장식·소매(스프링 체인), 감정별 팔·손 제스처, 두 번 깜빡임을 포함한 눈 깜빡임, 시선 이동, 타자기 글자에 맞춘 입 모양이 움직입니다.",
+    "해태와 청류도깨비는 표정 셀 6개 전부의 눈·입·머리 위치를 측정했고, 나머지 8명은 호흡·고개 흔들림 일반 레시피로 동작합니다. 상용 런타임(Live2D·Spine)이나 생성형 API 없이, 공용 Unity 패키지로 먼저 만든 뒤 게임이 참조합니다."
+   ],
+   "image": "assets/portfolio/game/fight/living-busts-still.webp",
+   "anim": "assets/portfolio/game/fight/living-busts.webp",
+   "alt": "해태와 청류도깨비 두 캐릭터의 상반신 일러스트가 호흡하고 머리카락이 흔들리며 표정이 바뀌는 대사 장면",
+   "caption": "실제 Windows 플레이어 캡처(2026-11-20) — 감소 모션 설정에서는 정지 화면으로 보입니다."
+  },
+  {
+   "type": "gallery",
+   "id": "living-shots",
+   "eyebrow": "IN PLAYER",
+   "title": "플레이어 화면과 리그 미리보기",
+   "items": [
+    {
+     "image": "assets/portfolio/game/fight/living-scene-still.webp",
+     "anim": "assets/portfolio/game/fight/living-scene.webp",
+     "alt": "대전 전 대화 화면 전체. 두 캐릭터가 등장해 대사를 주고받고 퇴장한다",
+     "caption": "대전 전 대화 — 등장, 화자 전환, 퇴장(1280×720 실행 화면을 640×360으로 기록).",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/game/fight/living-preview-haetae.webp",
+     "alt": "해태 표정 셀별 정지·깜빡임·말하기·제스처·바람·시선·움직임 열지도를 모은 에디터 미리보기 시트",
+     "caption": "에디터 배치 미리보기 — 셀×순간 시트와 움직임 열지도로 리그를 검수합니다.",
+     "date": "2026-11-20"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "stages",
+   "nav": "무대",
+   "variant": "wide",
+   "eyebrow": "ARENAS",
+   "title": "서울의 밤 열 곳",
+   "lead": "장소마다 주인 수호자와 고유 색이 있습니다. 그중 여섯 곳의 원화입니다.",
+   "items": [
+    {
+     "image": "assets/portfolio/game/fight/stage-palace.webp",
+     "alt": "처마와 궁궐 뜰 무대",
+     "tag": "04 / WIND PALACE",
+     "title": "해태의 궁궐",
+     "body": "처마 끝에 해태의 바람이 머무는 궁궐 뜰."
+    },
+    {
+     "image": "assets/portfolio/game/fight/stage-tide.webp",
+     "alt": "청계천 돌다리 무대",
+     "tag": "05 / MOONLIT STREAM",
+     "title": "청류 달빛수로",
+     "body": "돌다리 아래 물결과 오리들이 노니는 청계천."
+    },
+    {
+     "image": "assets/portfolio/game/fight/stage-concert.webp",
+     "alt": "보라색 네온 돔 무대",
+     "tag": "06 / DREAM STAGE",
+     "title": "루미나 드림스테이지",
+     "body": "빛나는 돔과 음악에 춤추는 한밤의 무대. 관중석 응원봉이 움직입니다."
+    },
+    {
+     "image": "assets/portfolio/game/fight/stage-fortress.webp",
+     "alt": "봉화와 성곽 무대",
+     "tag": "09 / MOON FORTRESS",
+     "title": "성호의 달빛성곽",
+     "body": "봉화와 전승의 깃발이 지키는 한양도성."
+    },
+    {
+     "image": "assets/portfolio/game/fight/stage-alley.webp",
+     "alt": "벽화와 네온 골목 무대",
+     "tag": "10 / STREET CANVAS",
+     "title": "그래피티 아트골목",
+     "body": "벽화와 네온, 길고양이가 반기는 서울로 골목."
+    },
+    {
+     "image": "assets/portfolio/game/fight/stage-grove.webp",
+     "alt": "신목과 등불 무대",
+     "tag": "02 / SPIRIT GROVE",
+     "title": "달빛 산신림",
+     "body": "등불과 반딧불이 지키는 오래된 신목의 뜰."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "systems",
+   "nav": "시스템",
+   "eyebrow": "BATTLE SYSTEM",
+   "title": "읽고, 막고, 받아친다",
+   "items": [
+    {
+     "tag": "COMBO",
+     "title": "4단 연속기와 커맨드",
+     "body": "Z 반복으로 캐릭터별 4단 연속기. `↓+Z→Z` 띄우기, `↓↘→+Z` 원호, `앞→중립→앞+Z` 강습."
+    },
+    {
+     "tag": "GUARD",
+     "title": "방어와 패링",
+     "body": "X 유지로 서서·하단·머리 위 방어. 타격 직전 방어는 4틱(약 0.067초) 패링 — 투사체·장판·잡기는 불가."
+    },
+    {
+     "tag": "GRAB",
+     "title": "체격이 반영되는 잡기",
+     "body": "`X+Z` 근접 잡기. 큰 캐릭터는 밀고 작은 캐릭터는 뒤로 메칩니다. 점프로 회피."
+    },
+    {
+     "tag": "SKILL",
+     "title": "고유 기술 A/S/D와 SP",
+     "body": "A·S는 쿨다운, D는 SP 1칸 소모(최대 3칸). 모든 기술에 만화 컷인과 1초 정지 연출."
+    },
+    {
+     "tag": "AI",
+     "title": "같은 입력을 쓰는 AI",
+     "body": "쉬움·보통·어려움 3난이도. AI도 플레이어와 같은 입력 명령으로 움직입니다."
+    },
+    {
+     "tag": "ONLINE",
+     "title": "LAN 대전과 경쟁 대전",
+     "body": "같은 네트워크의 서버 권위형 LAN 대전, 그리고 매칭 → P2P 롤백 → 결과 대조의 경쟁 대전(구현·테스트 단계)."
+    }
+   ]
+  },
+  {
+   "type": "keys",
+   "id": "controls",
+   "nav": "조작",
+   "eyebrow": "CONTROLS",
+   "title": "키보드 조작",
+   "groups": [
+    {
+     "title": "이동과 기본기",
+     "rows": [
+      {
+       "keys": [
+        "←",
+        "→"
+       ],
+       "action": "이동"
+      },
+      {
+       "keys": [
+        "↓"
+       ],
+       "action": "앉기"
+      },
+      {
+       "keys": [
+        "C",
+        "Space",
+        "↑"
+       ],
+       "action": "점프"
+      },
+      {
+       "keys": [
+        "Z"
+       ],
+       "action": "기본 공격 (반복 시 4단 연속기)"
+      },
+      {
+       "keys": [
+        "X"
+       ],
+       "action": "방어 (유지) · 직전 입력 시 패링"
+      },
+      {
+       "keys": [
+        "X",
+        "Z"
+       ],
+       "action": "잡기"
+      }
+     ]
+    },
+    {
+     "title": "기술과 메뉴",
+     "rows": [
+      {
+       "keys": [
+        "A",
+        "S",
+        "D"
+       ],
+       "action": "고유 기술 1 / 2 / 3 (D는 SP 소모)"
+      },
+      {
+       "keys": [
+        "F1"
+       ],
+       "action": "기술표"
+      },
+      {
+       "keys": [
+        "Esc"
+       ],
+       "action": "일시정지 · 메뉴에서 뒤로"
+      },
+      {
+       "keys": [
+        "Tab"
+       ],
+       "action": "선택 화면에서 조작 대상 전환"
+      },
+      {
+       "keys": [
+        "Enter"
+       ],
+       "action": "확정 · 대화 진행"
+      },
+      {
+       "keys": [
+        "F11"
+       ],
+       "action": "전체 화면 전환"
+      }
+     ]
+    }
+   ],
+   "note": "Android에서는 좌측 방향 패드와 우측 기본 공격·방어·점프·기술 3개 버튼으로 조작합니다. 햅틱은 구현돼 있으나 실기기 진동 검증은 남아 있습니다."
+  },
+  {
+   "type": "gallery",
+   "id": "screens",
+   "nav": "스크린샷",
+   "eyebrow": "SCREENSHOTS",
+   "title": "실제 플레이 화면",
+   "lead": "빌드된 Windows 플레이어를 자동 스모크 스크립트로 띄워 1280×720에서 캡처한 화면입니다(2026-11).",
+   "items": [
+    {
+     "image": "assets/portfolio/game/fight/shot-home.webp",
+     "alt": "DOKEBI PUNCH 로고와 메뉴가 있는 홈 화면",
+     "caption": "홈 — 달밤의 사당과 메뉴."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-select.webp",
+     "alt": "수호자 선택 화면. 5×2 얼굴 목록과 능력치",
+     "caption": "수호자 선택 — 기술·체력·이동/공격 비율과 AI 난이도."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-combat.webp",
+     "alt": "스타디움 전투 화면. 피격 데미지와 방패, HUD와 터치 버튼",
+     "caption": "전투 — 체력·SP·기술 슬롯 HUD와 터치 버튼."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-cutin.webp",
+     "alt": "궁궐 무대에서 골대감시자 캐논 슛 컷인",
+     "caption": "스킬 컷인 — 1초간 양측과 투사체가 함께 정지합니다."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-pixel.webp",
+     "alt": "작은 해태와 거대한 골대감시자의 픽셀 체격 비교",
+     "caption": "일러스트에서 픽셀로 — 체격 비율 그대로 3초간 보여 줍니다."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-doors.webp",
+     "alt": "일러스트가 문처럼 열리며 픽셀 캐릭터가 드러나는 전환",
+     "caption": "선택 확정 전환 — 좌우 문 연출."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-arena.webp",
+     "alt": "대결 장소 선택 화면",
+     "caption": "대결 장소 선택 — 열 곳의 무대."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-concert.webp",
+     "alt": "드림스테이지 전투와 컷인",
+     "caption": "드림스테이지 — 보라 네온 돔."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-mode.webp",
+     "alt": "대전 방식 선택 화면",
+     "caption": "대전 방식 — 싱글 플레이와 경쟁 대전, 대전권."
+    },
+    {
+     "image": "assets/portfolio/game/fight/shot-result.webp",
+     "alt": "VICTORY 결과 화면, 라운드 2:0",
+     "caption": "결과 — 준 피해와 받은 피해."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "id": "netcode",
+   "nav": "기술",
+   "eyebrow": "UNDER THE HOOD",
+   "title": "경쟁 대전 한 판의 경로",
+   "lead": "클라이언트와 .NET 8 서버가 같은 순수 C# 전투 코어를 공유합니다. 콘텐츠 지문이 다르면 매칭 전에 거절합니다.",
+   "nodes": [
+    {
+     "title": "중앙 HTTPS 매칭",
+     "body": "기기 키 + 일회용 challenge 로그인"
+    },
+    {
+     "title": "P2P 핸드셰이크",
+     "body": "버전·콘텐츠 해시·규칙·seed를 한 지문으로 비교"
+    },
+    {
+     "title": "입력 교환 · 롤백",
+     "body": "최대 12프레임 예측, 틀리면 복원 후 재계산"
+    },
+    {
+     "title": "확정 해시 비교",
+     "body": "사운드·햅틱은 확정 이벤트에서 1회만"
+    },
+    {
+     "title": "결과 대조 · Elo",
+     "body": "양쪽 독립 보고를 중앙이 대조"
+    }
+   ],
+   "note": "LAN 대전은 서버 권위형입니다(입력 60Hz, 스냅샷 20Hz). Windows 두 창 검증에서 공통 201틱 상태 해시가 모두 일치했습니다."
+  },
+  {
+   "type": "list",
+   "id": "tech",
+   "variant": "tech",
+   "eyebrow": "ENGINEERING NOTES",
+   "title": "개발자로서 강조하는 구현",
+   "items": [
+    "**결정론 전투 코어** — 정수 상태와 PRNG만 쓰는 60Hz 순수 C# 시뮬레이션을 Unity와 서버가 같은 소스로 실행",
+    "**롤백 넷코드 직접 구현** — 100가지 수호자 조합 스냅샷/재실행, 유실·지연·중복·순서 변경 시나리오, 4,200프레임 모의 네트워크에서 최종 해시 일치",
+    "**살아 움직이는 초상 공용화** — 머리카락 스프링·연기 신호·레시피→리그 생성·IMGUI 렌더러를 공용 컴포넌트 패키지 0.4.0에 먼저 넣고 게임은 로컬 패키지로 참조",
+    "**빌드 용량** — LZ4HC 패키징으로 Windows 완성 빌드 703.0MB → 371.2MB, 필터 복사 뒤 배경 원본 텍스처 해제",
+    "**Unity와 독립된 테스트** — 2026-11-20 LivingPortrait 16, Networking 528, Animation 30 등 dotnet 묶음 통과, 실행 파일 스모크 `Test-Game` 46검사·91캡처 PASS",
+    "**결과 보고 내구성** — 결과를 로컬에 저장했다가 재로그인 시 재전송하는 Outbox",
+    "**외부 패키지 없는 UI** — IMGUI 위 640×360 픽셀 캔버스, 터치·마우스·키보드 공용 좌표"
+   ]
+  },
+  {
+   "type": "list",
+   "id": "update",
+   "nav": "최근 개선",
+   "variant": "tech",
+   "eyebrow": "2026-11-20 UPDATE",
+   "title": "최근 개선",
+   "items": [
+    "**온라인 안정성** — 실패 로비에서 매 프레임 화면 재진입으로 키보드 포커스가 초기화되던 문제, 메시지 해석 실패 뒤 남은 메시지를 계속 적용하던 문제 수정",
+    "**표시 오류** — 미러전 색 구분을 실제 대전 캐릭터 기준으로 바꿔 랭크·온라인 오표시 수정",
+    "**프레임 비용** — 전투 장면 계산을 IMGUI Repaint에서만 실행, 메뉴·HUD 리소스 키 문자열 캐시",
+    "온라인 수정 2건은 코드 검토와 Networking 테스트로만 확인했습니다(온라인 2인 대전 스크립트는 PowerShell 7 전용)."
+   ]
+  },
+  {
+   "type": "notice",
+   "icon": "info",
+   "title": "아트와 사운드 출처",
+   "body": "캐릭터·배경·UI·컷인 아트는 저장소의 에셋 출처 기록에 따라 AI 이미지 생성 도구로 만든 프로토타입 에셋이며, 상용 배포 권리 확인을 의미하지 않습니다. 효과음은 Sonniss GDC 번들에서 편집한 클립으로, 이 사이트에는 싣지 않았습니다."
+  }
  ],
  "pending": [
   "경쟁 대전의 실제 Epic 인증·다른 망·Android 실기기 대전은 검증하지 않았습니다. 재접속 재합의 프로토콜도 없습니다.",
-  "iOS는 햅틱 분기 컴파일만 확인했고 빌드·실기기 검증은 없습니다.",
-  "전투 테스트에 해태 기본 공격 판정 거리 검사 1건 실패 기록이 남아 있습니다.",
+  "살아 움직이는 일러스트는 사람의 미술·감정 승인 전입니다. 평면 원화 변형이라 팔·손 가동각은 2~5°로 작게 두었습니다.",
+  "`Combat.Tests`의 해태 사거리 메타데이터 불일치와 `Accounts.Tests` 빌드 실패는 이번 변경과 무관한 기존 실패로 남아 있습니다.",
   "공개 플레이 빌드와 영상 링크는 없고, GitHub 저장소의 공개 여부는 확인하지 않아 링크하지 않았습니다."
  ]
 }

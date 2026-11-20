@@ -5,71 +5,306 @@
  "kicker": "OEE · COVERAGE · REVISION",
  "tagline": "효율 수치에 **계산 근거**를 더하다",
  "summary": "효율 수치만으로는 결측, 데이터 품질, 생산 맥락과 계산 구간의 신뢰도를 설명하기 어렵습니다. 상태·카운터와 생산 맥락을 결합하는 계산 경계를 두고 기간별 A/P/Q/OEE와 coverage·revision을 함께 제공합니다. OEE 계산의 권위는 이 제품 하나에만 둡니다.",
- "stack": [".NET 8", "ASP.NET Core", "SignalR", "React 18", "MySQL", "TimescaleDB", "Redis", "Kafka"],
- "card": {"image": "assets/portfolio/industry/oee/hero.webp", "alt": "OEEAnalyzer 통합 분석 화면. Final, A 100%, P 88%, Q 100%, OEE 88%, coverage 100%"},
- "hero": {"image": "assets/portfolio/industry/oee/hero.webp", "alt": "설비와 기간을 조회한 OEEAnalyzer 통합 화면. Final, A 100%, P 88%, Q 100%, OEE 88%, coverage 100%가 표시되어 있다", "frameLabel": "localhost · Equipment Efficiency Workspace", "caption": "로컬 시뮬레이터 연동 캡처 · 2026-09-16. 선택 구간의 Final 결과이며 현재 운영 환경의 상태가 아닙니다."},
+ "stack": [
+  ".NET 8",
+  "ASP.NET Core",
+  "SignalR",
+  "React 18",
+  "MySQL",
+  "TimescaleDB",
+  "Redis",
+  "Kafka"
+ ],
+ "card": {
+  "image": "assets/portfolio/industry/oee/hero.webp",
+  "alt": "OEEAnalyzer 통합 분석 화면. Final, A 100%, P 88%, Q 100%, OEE 88%, coverage 100%"
+ },
+ "hero": {
+  "image": "assets/portfolio/industry/oee/hero.webp",
+  "alt": "설비와 기간을 조회한 OEEAnalyzer 통합 화면. Final, A 100%, P 88%, Q 100%, OEE 88%, coverage 100%가 표시되어 있다",
+  "frameLabel": "localhost · Equipment Efficiency Workspace",
+  "caption": "로컬 시뮬레이터 연동 캡처 · 2026-09-16. 선택 구간의 Final 결과이며 현재 운영 환경의 상태가 아닙니다."
+ },
  "facts": [
-  {"label": "소유하는 역할", "value": "기간 A/P/Q/OEE · coverage · revision"},
-  {"label": "구성", "value": "Domain · Application · Infrastructure · Worker · WebAPI"},
-  {"label": "저장소", "value": "MySQL(설정·계정) · TimescaleDB(표본·revision)"},
-  {"label": "최신 검증", "value": "백엔드 테스트 52개 (2026-10-31, 로컬)"}
+  {
+   "label": "소유하는 역할",
+   "value": "기간 A/P/Q/OEE · coverage · revision"
+  },
+  {
+   "label": "구성",
+   "value": "Domain · Application · Infrastructure · Worker · WebAPI"
+  },
+  {
+   "label": "저장소",
+   "value": "MySQL(설정·계정) · TimescaleDB(표본·revision)"
+  },
+  {
+   "label": "최신 검증",
+   "value": "백엔드 61개 통과 · 계산 동등성 무작위 400건 불일치 0 (2026-11-20, 로컬)"
+  }
  ],
  "links": [
-  {"label": "사용 매뉴얼", "href": "/manual-oee.html"},
-  {"label": "GitHub", "href": "https://github.com/dubukimch/OEEAnalyzer"}
+  {
+   "label": "사용 매뉴얼",
+   "href": "/manual-oee.html"
+  },
+  {
+   "label": "GitHub",
+   "href": "https://github.com/dubukimch/OEEAnalyzer"
+  }
  ],
- "theme": {"mode": "light", "accent": "#166534", "accent2": "#4ade80", "glow": "rgba(22,101,52,.18)", "cardLight": "#166534", "cardDark": "#86efac"},
+ "theme": {
+  "mode": "light",
+  "accent": "#166534",
+  "accent2": "#4ade80",
+  "glow": "rgba(22,101,52,.18)",
+  "cardLight": "#166534",
+  "cardDark": "#86efac"
+ },
  "blocks": [
-  {"type": "split", "id": "problem", "nav": "문제와 해결", "eyebrow": "PROBLEM → SOLUTION", "title": "숫자 하나가 아니라, 그 숫자의 근거", "items": [
-   {"label": "Problem", "title": "OEE 88%는 믿을 수 있는가", "body": "결측 구간, 품질이 나쁜 표본, 작업지시 맥락이 빠진 계산은 같은 숫자라도 의미가 다릅니다."},
-   {"label": "Solution", "title": "coverage · revision · 상태", "body": "구간마다 계산 상태(Final/Provisional/NoData), 데이터가 덮은 비율(coverage), 재계산 이력(revision)을 함께 보여 줍니다."}
-  ]},
-  {"type": "cards", "id": "features", "nav": "기능", "eyebrow": "FEATURES", "title": "주요 기능", "items": [
-   {"tag": "WINDOW", "title": "기간별 A/P/Q/OEE", "body": "설비 키와 기간(최대 31일)으로 조회하고 계산 상태로 필터, CSV 내보내기."},
-   {"tag": "SOURCES", "title": "Data Sources", "body": "Gateway OPC UA endpoint와 `Total_Count`·`Reject_Count`·`Machine_State`·`Counter_Epoch` 네 업무 태그를 연결."},
-   {"tag": "RULES", "title": "Processing Rules", "body": "카운터 세대 변경, 임계값 등 계산 규칙을 관리자 화면에서 구성."},
-   {"tag": "CONTEXT", "title": "생산 맥락 결합", "body": "TwinForge MES의 작업지시·제품·주기를 Production Context(REST)로 받아 계산에 결합."},
-   {"tag": "ROLES", "title": "Admin · Viewer", "body": "역할별 진입 화면과 권한 관리, 기본 계정 seed 없이 최초 관리자만 환경변수로 1회 생성."},
-   {"tag": "NODATA", "title": "결측은 0%가 아니다", "body": "표본이나 맥락이 없으면 NoData로 표시하고 유효한 0% 결과와 구분합니다."}
-  ]},
-  {"type": "flow", "id": "architecture", "nav": "아키텍처", "eyebrow": "ARCHITECTURE", "title": "읽기 전용 수집에서 계산·배포까지", "nodes": [
-   {"title": "Gateway OPC UA", "body": "4개 노드 읽기 (쓰기 없음)"},
-   {"title": "Polling Worker", "body": "표본 수집 → Kafka `oee.integration.v1`"},
-   {"title": "Processing Worker", "body": "구간 계산 → TimescaleDB"},
-   {"title": "WebAPI", "body": "REST · SignalR · TwinForge 맥락 결합"},
-   {"title": "React · TwinForge", "body": "대시보드와 External OEE 패널"}
-  ], "note": "계층: `Frontend(React) → WebAPI → Application → Domain ← Infrastructure(MySQL · Timescale · Redis · Kafka · OPC UA)`. Gateway/PLC 방향은 엄격히 읽기 전용입니다."},
-  {"type": "steps", "id": "flow", "nav": "사용 흐름", "eyebrow": "HOW TO USE", "title": "관리자와 조회자의 흐름", "items": [
-   {"title": "로그인", "body": "역할에 따라 Admin은 대시보드 관리자, Viewer는 조회 화면으로 들어갑니다."},
-   {"title": "데이터 소스 등록", "body": "Data Sources에서 프로토콜과 업무 태그를 등록합니다."},
-   {"title": "계산 규칙 구성", "body": "Processing에서 OEE 계산 매핑과 임계값을 설정합니다."},
-   {"title": "구간 조회", "body": "통합 화면에서 설비·기간을 조회하고 상태·coverage·revision을 확인합니다."},
-   {"title": "공유", "body": "Viewer 대시보드로 읽기 전용 공유, CSV로 내보내기."}
-  ]},
-  {"type": "gallery", "id": "screens", "nav": "화면", "eyebrow": "SCREENS", "title": "실제 동작 화면", "lead": "2026-09-16 로컬 시뮬레이터를 연결해 직접 캡처한 분석·설정 화면과 10월 로그인 화면입니다. 서로 다른 시점의 기록입니다.", "items": [
-   {"image": "assets/portfolio/industry/oee/sources.webp", "alt": "Data Sources의 OPC UA 설정과 생산 근거 4개 노드 매핑", "date": "2026-09-16", "caption": "Data Sources — Gateway endpoint와 네 업무 태그."},
-   {"image": "assets/portfolio/industry/oee/rules.webp", "alt": "Processing Rules 화면", "date": "2026-09-16", "caption": "Processing Rules — 공정에 맞는 계산 규칙."},
-   {"image": "assets/portfolio/industry/oee/ledger.webp", "alt": "OEE Window Ledger 표", "date": "2026-09-16", "caption": "Window Ledger — 구간별 상태와 revision.", "wide": true},
-   {"image": "assets/portfolio/industry/oee/context.webp", "alt": "TwinForge External OEE 패널", "date": "2026-09-16", "caption": "TwinForge External 패널 — 이 화면은 Provisional, 앞의 결과는 Final 조회입니다.", "wide": true},
-   {"image": "assets/portfolio/industry/oee/control-room.webp", "alt": "4-System OEE 화면. A 100%, P 88.7%, Q 96.4%, OEE 85.5%", "date": "2026-09-17", "caption": "4-System OEE — 로컬 시뮬레이터 실험 구간의 수치입니다."},
-   {"image": "assets/portfolio/industry/oee/login.webp", "alt": "개편된 로그인 화면", "date": "2026-10-23", "caption": "새 로그인 UI — 프런트엔드 화면이며 API·DB 연동 성공을 뜻하지 않습니다."}
-  ]},
-  {"type": "list", "id": "decisions", "nav": "설계 판단", "eyebrow": "DESIGN DECISIONS", "title": "설계에서 지킨 선", "items": [
-   "OEE 계산의 권위는 이 제품 하나에 두고 다른 제품은 결과를 읽기만 합니다.",
-   "결측과 NoData를 유효한 0% 결과와 구분합니다.",
-   "기존 계정과 암호 해시를 보존하고 기본 bootstrap을 비활성화합니다.",
-   "2026-10-05 MySQL 인증 25개·.NET 35개 PASS는 화면 캡처와 별개의 회귀 검증입니다."
-  ]},
-  {"type": "docs", "id": "docs", "nav": "문서", "eyebrow": "DOCUMENTS", "title": "매뉴얼과 자료", "items": [
-   {"label": "웹 사용 매뉴얼", "href": "/manual-oee.html", "meta": "동작별 캡처와 사용 순서", "icon": "book-open"},
-   {"label": "사용 매뉴얼 PDF", "href": "/assets/docs/manuals/solutions/oee-user-manual-2026-10-25.pdf", "meta": "2026-10-25 복구판", "icon": "file-down"},
-   {"label": "사용 매뉴얼 PPTX", "href": "/assets/docs/manuals/solutions/oee-user-manual-2026-10-25.pptx", "meta": "발표용 슬라이드", "icon": "file-down"},
-   {"label": "아키텍처와 검증 기록", "href": "/technical.html", "meta": "일곱 제품의 책임 경계", "icon": "workflow"}
-  ]}
+  {
+   "type": "split",
+   "id": "problem",
+   "nav": "문제와 해결",
+   "eyebrow": "PROBLEM → SOLUTION",
+   "title": "숫자 하나가 아니라, 그 숫자의 근거",
+   "items": [
+    {
+     "label": "Problem",
+     "title": "OEE 88%는 믿을 수 있는가",
+     "body": "결측 구간, 품질이 나쁜 표본, 작업지시 맥락이 빠진 계산은 같은 숫자라도 의미가 다릅니다."
+    },
+    {
+     "label": "Solution",
+     "title": "coverage · revision · 상태",
+     "body": "구간마다 계산 상태(Final/Provisional/NoData), 데이터가 덮은 비율(coverage), 재계산 이력(revision)을 함께 보여 줍니다."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "features",
+   "nav": "기능",
+   "eyebrow": "FEATURES",
+   "title": "주요 기능",
+   "items": [
+    {
+     "tag": "WINDOW",
+     "title": "기간별 A/P/Q/OEE",
+     "body": "설비 키와 기간(최대 31일)으로 조회하고 계산 상태로 필터, CSV 내보내기."
+    },
+    {
+     "tag": "SOURCES",
+     "title": "Data Sources",
+     "body": "Gateway OPC UA endpoint와 `Total_Count`·`Reject_Count`·`Machine_State`·`Counter_Epoch` 네 업무 태그를 연결."
+    },
+    {
+     "tag": "RULES",
+     "title": "Processing Rules",
+     "body": "카운터 세대 변경, 임계값 등 계산 규칙을 관리자 화면에서 구성."
+    },
+    {
+     "tag": "CONTEXT",
+     "title": "생산 맥락 결합",
+     "body": "TwinForge MES의 작업지시·제품·주기를 Production Context(REST)로 받아 계산에 결합."
+    },
+    {
+     "tag": "ROLES",
+     "title": "Admin · Viewer",
+     "body": "역할별 진입 화면과 권한 관리, 기본 계정 seed 없이 최초 관리자만 환경변수로 1회 생성."
+    },
+    {
+     "tag": "NODATA",
+     "title": "결측은 0%가 아니다",
+     "body": "표본이나 맥락이 없으면 NoData로 표시하고 유효한 0% 결과와 구분합니다."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "id": "architecture",
+   "nav": "아키텍처",
+   "eyebrow": "ARCHITECTURE",
+   "title": "읽기 전용 수집에서 계산·배포까지",
+   "nodes": [
+    {
+     "title": "Gateway OPC UA",
+     "body": "4개 노드 읽기 (쓰기 없음)"
+    },
+    {
+     "title": "Polling Worker",
+     "body": "표본 수집 → Kafka `oee.integration.v1`"
+    },
+    {
+     "title": "Processing Worker",
+     "body": "구간 계산 → TimescaleDB"
+    },
+    {
+     "title": "WebAPI",
+     "body": "REST · SignalR · TwinForge 맥락 결합"
+    },
+    {
+     "title": "React · TwinForge",
+     "body": "대시보드와 External OEE 패널"
+    }
+   ],
+   "note": "계층: `Frontend(React) → WebAPI → Application → Domain ← Infrastructure(MySQL · Timescale · Redis · Kafka · OPC UA)`. Gateway/PLC 방향은 엄격히 읽기 전용입니다."
+  },
+  {
+   "type": "steps",
+   "id": "flow",
+   "nav": "사용 흐름",
+   "eyebrow": "HOW TO USE",
+   "title": "관리자와 조회자의 흐름",
+   "items": [
+    {
+     "title": "로그인",
+     "body": "역할에 따라 Admin은 대시보드 관리자, Viewer는 조회 화면으로 들어갑니다."
+    },
+    {
+     "title": "데이터 소스 등록",
+     "body": "Data Sources에서 프로토콜과 업무 태그를 등록합니다."
+    },
+    {
+     "title": "계산 규칙 구성",
+     "body": "Processing에서 OEE 계산 매핑과 임계값을 설정합니다."
+    },
+    {
+     "title": "구간 조회",
+     "body": "통합 화면에서 설비·기간을 조회하고 상태·coverage·revision을 확인합니다."
+    },
+    {
+     "title": "공유",
+     "body": "Viewer 대시보드로 읽기 전용 공유, CSV로 내보내기."
+    }
+   ]
+  },
+  {
+   "type": "gallery",
+   "id": "screens",
+   "nav": "화면",
+   "eyebrow": "SCREENS",
+   "title": "실제 동작 화면",
+   "lead": "2026-09-16 로컬 시뮬레이터 연동 캡처와 2026-11-20 모션 UI 개선 후 캡처입니다. 11-20 화면은 저장소 밖 합성 API·SignalR 데이터로 만든 것이며 실제 생산 데이터가 아닙니다.",
+   "items": [
+    {
+     "image": "assets/portfolio/industry/oee/after-viewer.webp",
+     "alt": "실시간 모니터. 임계값 눈금이 있는 반원 게이지와 추세 차트",
+     "caption": "실시간 모니터 — 50·80 임계 눈금 게이지와 차트(합성 데이터).",
+     "wide": true,
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/after-viewer-value-flash.webp",
+     "alt": "값 변화 강조가 표시된 실시간 모니터",
+     "caption": "값 변화 강조와 증감 방향.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/after-integration-append.webp",
+     "alt": "원장에 다음 결과 행이 추가된 화면",
+     "caption": "원장 — 새 행만 순차 진입, 행별 OEE 막대.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/after-mobile.webp",
+     "alt": "390px 폭 감소 모션 화면",
+     "caption": "390px · 감소 모션 — 가로 넘침 해결.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/sources.webp",
+     "alt": "Data Sources의 OPC UA 설정과 생산 근거 4개 노드 매핑",
+     "caption": "Data Sources — Gateway endpoint와 네 업무 태그.",
+     "date": "2026-09-16"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/rules.webp",
+     "alt": "Processing Rules 화면",
+     "caption": "Processing Rules — 공정에 맞는 계산 규칙.",
+     "date": "2026-09-16"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/context.webp",
+     "alt": "TwinForge External OEE 패널",
+     "caption": "TwinForge External 패널 — Provisional 상태.",
+     "wide": true,
+     "date": "2026-09-16"
+    },
+    {
+     "image": "assets/portfolio/industry/oee/control-room.webp",
+     "alt": "4-System OEE 화면. A 100%, P 88.7%, Q 96.4%, OEE 85.5%",
+     "caption": "4-System OEE — 로컬 시뮬레이터 실험 구간의 수치.",
+     "date": "2026-09-17"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "decisions",
+   "nav": "설계 판단",
+   "eyebrow": "DESIGN DECISIONS",
+   "title": "설계에서 지킨 선",
+   "items": [
+    "OEE 계산의 권위는 이 제품 하나에 두고 다른 제품은 결과를 읽기만 합니다.",
+    "결측과 NoData를 유효한 0% 결과와 구분합니다.",
+    "기존 계정과 암호 해시를 보존하고 기본 bootstrap을 비활성화합니다.",
+    "2026-10-05 MySQL 인증 25개·.NET 35개 PASS는 화면 캡처와 별개의 회귀 검증입니다."
+   ]
+  },
+  {
+   "type": "list",
+   "id": "update",
+   "nav": "최근 개선",
+   "variant": "tech",
+   "eyebrow": "2026-11-20 UPDATE",
+   "title": "최근 개선과 검증",
+   "items": [
+    "**컨텍스트 ID 충돌** — 다른 설비가 같은 컨텍스트 ID를 동시에 등록하면 데이터가 섞이던 문제 수정",
+    "**원장 리비전** — 원장 페이지가 다른 리비전 행을 섞던 문제를 서버·UI 양쪽에서 수정",
+    "**오버플로·성능** — 산술 오버플로 500 수정, 조회당 표본 재처리를 줄여 약 12.0초 → 0.9초 (해당 측정 조건)",
+    "**거짓 실측값 차단** — OPC UA 실패 시 난수를 실측값으로 게시하던 대체 경로 제거",
+    "**검증** — 백엔드 61/61(기존 52 + 9), 기존 대비 기간 계산 무작위 400건 불일치 0, 프런트 build·lint 통과",
+    "**모션 UI** — 허브 연결 상태 알약과 5초 폴링 대체, 게이지 호 전이, 스켈레톤, 새 원장 행 진입. 외부 라이브러리 추가 없음"
+   ]
+  },
+  {
+   "type": "docs",
+   "id": "docs",
+   "nav": "문서",
+   "eyebrow": "DOCUMENTS",
+   "title": "매뉴얼과 자료",
+   "items": [
+    {
+     "label": "웹 사용 매뉴얼",
+     "href": "/manual-oee.html",
+     "meta": "동작별 캡처와 사용 순서",
+     "icon": "book-open"
+    },
+    {
+     "label": "사용 매뉴얼 PDF",
+     "href": "/assets/docs/manuals/solutions/oee-user-manual-2026-10-25.pdf",
+     "meta": "2026-10-25 복구판",
+     "icon": "file-down"
+    },
+    {
+     "label": "사용 매뉴얼 PPTX",
+     "href": "/assets/docs/manuals/solutions/oee-user-manual-2026-10-25.pptx",
+     "meta": "발표용 슬라이드",
+     "icon": "file-down"
+    },
+    {
+     "label": "아키텍처와 검증 기록",
+     "href": "/technical.html",
+     "meta": "일곱 제품의 책임 경계",
+     "icon": "workflow"
+    }
+   ]
+  }
  ],
  "pending": [
-  "정상 Timescale/Redis 경로와 승인된 sample/context fixture로 전체 생산 흐름을 검증하지 않았습니다.",
-  "매뉴얼의 인증 이후 3개 절차는 미실행 상태입니다.",
-  "저장소 기본값에는 실제 Gateway endpoint가 없습니다(README 명시). 모바일·장시간 인수도 미실행입니다."
+  "실제 PostgreSQL/TimescaleDB에서의 동시 등록·페이지 사이 삽입 E2E와 실제 Redis·SignalR 재연결, OPC UA 장애 주입은 실행하지 않았습니다.",
+  "정상 생산 흐름 전체(승인된 sample/context fixture)와 매뉴얼의 인증 이후 3개 절차는 미실행입니다.",
+  "저장소 기본값에는 실제 Gateway endpoint가 없습니다(README 명시)."
  ]
 }

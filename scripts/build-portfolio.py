@@ -66,6 +66,19 @@ def img(path, alt, cls='', eager=False, sizes='(max-width: 760px) 100vw, 50vw'):
     return f'<img{klass} src="/{path}"{srcset} width="{meta["w"]}" height="{meta["h"]}" alt="{e(alt)}"{load} decoding="async">'
 
 
+def media(item, alt, sizes='(max-width: 760px) 100vw, 50vw', eager=False):
+    """Still image, or an animated WebP that falls back to its still under reduced motion."""
+    if not item.get('anim'):
+        return img(item['image'], alt, sizes=sizes, eager=eager)
+    meta = MANIFEST.get(item['anim'])
+    if not meta or not (ROOT / item['anim']).is_file():
+        PROBLEMS.append(f'missing image {item["anim"]}')
+        return ''
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/{item["image"]}">'
+            f'<img src="/{item["anim"]}" width="{meta["w"]}" height="{meta["h"]}" alt="{e(alt)}"{load} decoding="async"></picture>')
+
+
 def chips(items, cls='chips'):
     return f'<ul class="{cls}">' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul>' if items else ''
 
@@ -163,7 +176,7 @@ def b_prose(b):
     figure = ''
     if b.get('image'):
         cap = f'<figcaption>{rich(b["caption"])}</figcaption>' if b.get('caption') else ''
-        figure = f'<figure class="prose-figure" data-reveal>{img(b["image"], b["alt"])}{cap}</figure>'
+        figure = f'<figure class="prose-figure{" is-anim" if b.get("anim") else ""}" data-reveal>{media(b, b["alt"])}{cap}</figure>'
     return f'{block_head(b)}<div class="prose{" has-figure" if figure else ""}"><div class="prose-body" data-reveal>{body}</div>{figure}</div>'
 
 
@@ -175,11 +188,11 @@ def b_split(b):
 def b_cards(b):
     out = ''
     for i in b['items']:
-        media = f'<div class="card-media">{img(i["image"], i["alt"], sizes="(max-width: 760px) 100vw, 33vw")}</div>' if i.get('image') else ''
+        media_html = f'<div class="card-media">{media(i, i["alt"], sizes="(max-width: 760px) 100vw, 33vw")}</div>' if i.get('image') else ''
         tag = f'<p class="card-tag">{e(i["tag"])}</p>' if i.get('tag') else ''
         meta = chips(i.get('meta', []), 'card-meta')
         body = f'<p>{rich(i["body"])}</p>' if i.get('body') else ''
-        out += f'<article class="card{" has-media" if media else ""}" data-reveal>{media}<div class="card-body">{tag}<h3>{rich(i["title"])}</h3>{body}{meta}</div></article>'
+        out += f'<article class="card{" has-media" if media_html else ""}" data-reveal>{media_html}<div class="card-body">{tag}<h3>{rich(i["title"])}</h3>{body}{meta}</div></article>'
     return f'{block_head(b)}<div class="cards cards-{b.get("variant", "feature")}">{out}</div>'
 
 
@@ -210,7 +223,9 @@ def b_gallery(b):
         cap = rich(i.get('caption', ''))
         date = f'<span class="shot-date">{e(i["date"])}</span>' if i.get('date') else ''
         wide = ' is-wide' if i.get('wide') else ''
-        out += f'<figure class="shot{wide}" data-reveal><a href="/{i["image"]}" data-lightbox aria-label="{e(i["alt"])} 크게 보기">{img(i["image"], i["alt"], sizes="(max-width: 760px) 100vw, 50vw")}</a><figcaption>{date}{cap}</figcaption></figure>'
+        anim = ' is-anim' if i.get('anim') else ''
+        badge = '<span class="shot-motion">MOTION</span>' if i.get('anim') else ''
+        out += f'<figure class="shot{wide}{anim}" data-reveal><a href="/{i.get("anim") or i["image"]}" data-lightbox aria-label="{e(i["alt"])} 크게 보기">{media(i, i["alt"])}{badge}</a><figcaption>{date}{cap}</figcaption></figure>'
     return f'{block_head(b)}<div class="gallery gallery-{b.get("variant", "wide")}">{out}</div>'
 
 
@@ -371,6 +386,7 @@ def redirect_page(old, target, label):
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{BASE}{target}">
 <meta http-equiv="refresh" content="0; url={target}">
+<link rel="icon" href="/assets/icons/brand.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/portfolio.css?v={V}">
 </head>
 <body class="page-redirect kind-home">

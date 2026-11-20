@@ -17,13 +17,13 @@
  ],
  "card": {
   "image": "assets/portfolio/side/soribit/card.webp",
-  "alt": "SORIBIT Android 앱 화면 세 장. 홈 헤드라인, 긴장도 게이지, 큰 소리 자막"
+  "alt": "SORIBIT 앱의 긴장도 게이지와 큰 소리 자막 화면, 웹 사용 방법 화면"
  },
  "hero": {
   "image": "assets/portfolio/side/soribit/card.webp",
-  "alt": "SORIBIT 앱의 홈, 제작 의도·긴장도 카드, 큰 소리 자막 설정 화면",
-  "frameLabel": "SORIBIT · Android 0.3.0 (debug)",
-  "caption": "실기기·에뮬레이터 캡처 · 2026-11-06~11-07. 화면 속 영상은 팀의 시험 영상입니다."
+  "alt": "SORIBIT 앱의 제작 의도·긴장도 카드, 큰 소리 자막 설정, 웹 사용 방법 화면",
+  "frameLabel": "SORIBIT · Android 0.3 · 웹",
+  "caption": "앱 캡처 2026-11-07, 웹 사용 방법 2026-11-12. 시험 영상 장면이 보이지 않는 화면만 실었습니다."
  },
  "facts": [
   {
@@ -40,7 +40,7 @@
   },
   {
    "label": "검증",
-   "value": "Python 990 · Node 411 테스트 (로컬 통합 검사 기록)"
+   "value": "Python 998 · Node 413 테스트 (2026-11-20 통합 검사)"
   }
  ],
  "links": [
@@ -147,34 +147,35 @@
    "type": "gallery",
    "id": "screens",
    "nav": "화면",
-   "variant": "phones",
+   "variant": "three",
    "eyebrow": "APP SCREENS",
-   "title": "Android 앱 화면",
-   "lead": "11월 초 실기기 피드백과 이슈 처리 과정에서 남긴 캡처입니다. 11-13 이후 바뀐 홈·제작 탭의 최신 캡처는 아직 없습니다.",
+   "title": "앱과 웹 화면",
+   "lead": "11월 초 앱 화면과 웹 사용 방법 화면입니다. 탑재 영상(제작자 영상) 장면이 보이는 화면은 제작자 이용 허락 범위를 확인한 뒤 추가합니다.",
    "items": [
-    {
-     "image": "assets/portfolio/side/soribit/app-home.webp",
-     "alt": "앱 홈. SORIBIT 로고, SOUND IN YOUR ORBIT, 소리를 감각의 궤도 위에 올리다 헤드라인과 피드백 번호 상자",
-     "date": "2026-11-07",
-     "caption": "홈 — 빨간 번호 상자는 실기기 피드백 표시입니다."
-    },
-    {
-     "image": "assets/portfolio/side/soribit/app-library.webp",
-     "alt": "감상할 영상 목록과 분석 정보 칩",
-     "date": "2026-11-06",
-     "caption": "앱에 탑재된 오프라인 영상과 분석 정보."
-    },
     {
      "image": "assets/portfolio/side/soribit/app-tension.webp",
      "alt": "긴장도 원형 게이지와 구간별 막대, 소리 방향 슬라이더",
-     "date": "2026-11-07",
-     "caption": "제작 의도 · 긴장도 — AI 추정 단계 이름."
+     "caption": "제작 의도 · 긴장도 — AI 추정 단계 이름.",
+     "date": "2026-11-07"
     },
     {
      "image": "assets/portfolio/side/soribit/app-sdh.webp",
      "alt": "큰 글씨 소리 자막 설정 화면",
-     "date": "2026-11-07",
-     "caption": "자막 크게 · 위 · 검은 상자(SDH)."
+     "caption": "자막 크게 · 위 · 검은 상자(SDH).",
+     "date": "2026-11-07"
+    },
+    {
+     "image": "assets/portfolio/side/soribit/icons.webp",
+     "alt": "자체 제작 아이콘 갤러리와 버튼 상태",
+     "caption": "자체 제작 아이콘 87개 — 앱·웹 공용 SVG.",
+     "date": "2026-11-12"
+    },
+    {
+     "image": "assets/portfolio/side/soribit/web-guide.webp",
+     "alt": "웹 사용 방법 화면. 화면 읽는 법과 테두리 파형 위치 안내",
+     "caption": "웹 사용 방법 — 화면 읽는 법과 파형 위치 안내.",
+     "wide": true,
+     "date": "2026-11-12"
     }
    ]
   },
@@ -300,44 +301,12 @@
    ],
    "myRoleTitle": "저장소에서 확인되는 내 역할",
    "myRole": [
-    "저장소 커밋 209건(2026-10-29 ~ 11-20)이 모두 내 계정(dubukimch)으로 기록되어 있습니다.",
-    "웹 플레이어·테두리 파형 렌더러·관리자 대시보드, Android 오프라인 앱, 로컬 서버(대기열·인증·보안 한도), Docker AI 워커",
-    "평가 도구(전사 CER·채널 방향·품질 점수표), 정답 데이터 파이프라인, 통합 검사와 테스트 약 1,400개",
+    "현재 브랜치 커밋 199개가 모두 내 GitHub 계정(dubukimch) 이메일로 기록되어 있습니다. 저장소는 내 계정에서 시작해 2026-11-07 팀 조직으로 옮겨졌습니다.",
+    "작업 기록 약 120개에 요청 원문과 그에 따른 설계·구현·검증이 남아 있어, 코드·문서 작성과 시험·이슈 운영(#1~#172)은 내 PC에서 진행된 것으로 보입니다.",
+    "커밋된 영역: 웹 플레이어·관리자 화면, Android 오프라인 앱, Python 로컬 서버, Docker AI 워커, 평가·정답 데이터 도구, 통합 검사와 테스트",
     "AI 코딩 에이전트에 작업을 맡기고 결과를 검토한 뒤 직접 커밋하는 방식으로 개발했습니다."
    ],
-   "myRoleNote": "팀 서류의 ‘AI·오디오·개발’ 역할과 일치합니다. 접근성 조사·실증 운영·영상 제작·시각 컨셉은 다른 팀원의 역할이며, 저장소에 커밋된 공모 서류·컨셉 이미지·피드백 자료는 팀 공동 산출물일 수 있습니다."
-  },
-  {
-   "type": "gallery",
-   "id": "process",
-   "nav": "기획 과정",
-   "variant": "three",
-   "eyebrow": "FROM CONCEPT TO BUILD",
-   "title": "기획 시안에서 구현까지",
-   "lead": "초기 컨셉 포스터와 와이어프레임은 기획 단계의 시각 제안이며 실제 구현과 다릅니다.",
-   "items": [
-    {
-     "image": "assets/portfolio/side/soribit/logo.webp",
-     "alt": "SORIBIT 소리빛 로고와 SORI·BIT·ORBIT 이름의 의미 도식",
-     "caption": "브랜드 컨셉 — SORI(소리) + BIT(빛) + ORBIT(궤도)."
-    },
-    {
-     "image": "assets/portfolio/side/soribit/concept-plan.webp",
-     "alt": "네이비 배경의 앱 기획 포스터와 휴대폰 화면 4개",
-     "caption": "앱 기획 포스터 — 초기 시안."
-    },
-    {
-     "image": "assets/portfolio/side/soribit/wireframes.webp",
-     "alt": "화면별 와이어프레임 12종 개요",
-     "caption": "와이어프레임 v2.0 — 12개 화면."
-    },
-    {
-     "image": "assets/portfolio/side/soribit/icons.webp",
-     "alt": "자체 제작 아이콘 갤러리와 버튼 상태",
-     "date": "2026-11-12",
-     "caption": "자체 제작 아이콘 87개 — 앱·웹 공용 SVG."
-    }
-   ]
+   "myRoleNote": "기획·실증 설계·검토 의견·제작자 자료 등 팀원의 몫이 문서에 섞여 있어 git만으로 팀원별 기여를 나눌 수 없습니다. 접근성 조사·실증 운영·영상 제작·시각 컨셉은 다른 팀원의 역할입니다."
   },
   {
    "type": "list",
@@ -347,17 +316,18 @@
    "eyebrow": "QUALITY",
    "title": "검증과 기록",
    "items": [
-    "**통합 검사** `check_all.py` — Python 990개(실패 0) · Node 411개(실패 0) 기록, CSP·innerHTML 금지·링크 규칙까지 검사",
+    "**통합 검사** `check_all.py` — Python 998개(실패 0) · Node 413개(실패 0) 통과(2026-11-20), CSP·innerHTML 금지·링크 규칙까지 검사",
+    "**2026-11-20 점검** — 앱 분석 요청이 취소·재시작 뒤 ‘분석 중’에 멈추던 문제, 취소 저장 실패 500, 보관 설정을 못 읽으면 자동 정리가 0일로 덮어쓰던 문제, 브라우저 저장 공간 초과 등 8건 수정",
     "**이슈 추적** — GitHub 이슈 #1~#172 등록, 실기기 피드백 47항목 반영",
-    "**작업 기록** — 작업마다 요청·변경·검증·한계를 남긴 기록 107개, 설계·문제·해결·검토·실증 문서",
+    "**작업 기록** — 작업마다 요청·변경·검증·한계를 남긴 기록, 설계·문제·해결·검토·실증 문서",
     "**보안** — 127.0.0.1 전용, 요청마다 세션 토큰과 같은 출처 확인, 연결 수·요청 빠르기 한도"
    ]
   }
  ],
  "pending": [
   "농인·난청 당사자 실증은 아직 0회입니다. 연구 계획서와 동의 안내는 초안 단계이며, 효과나 정확도를 주장하지 않습니다.",
-  "Android 실기기 확인이 남은 항목이 있고, 로그인은 시험용 계정만 있습니다.",
+  "Docker·GPU 워커 경로, APK 재빌드와 Android 실기기는 2026-11-20 점검에서 다시 검증하지 않았습니다. 로그인은 시험용 계정만 있습니다.",
   "저장소는 비공개이고 공개 서비스 주소·스토어 배포가 없어 링크하지 않았습니다.",
-  "테두리 파형이 실제 영상 위에 그려진 화면은 시험 영상의 외부 공개 권리를 확인한 뒤 추가할 예정입니다."
+  "테두리 파형이 실제 영상 위에 그려진 화면과 팀의 기획 시안은 제작자·팀원 확인 뒤 추가할 예정입니다."
  ]
 }
