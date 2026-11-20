@@ -316,18 +316,34 @@
    "sm": "assets/portfolio/game/fight/hero-sm.webp",
    "smw": 760
   },
+  "assets/portfolio/game/fight/living-blink.webp": {
+   "w": 1280,
+   "h": 720,
+   "bytes": 119902,
+   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-03-blink.png",
+   "sm": "assets/portfolio/game/fight/living-blink-sm.webp",
+   "smw": 760
+  },
   "assets/portfolio/game/fight/living-busts-still.webp": {
    "w": 720,
    "h": 280,
-   "bytes": 39996,
+   "bytes": 46658,
    "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif"
   },
   "assets/portfolio/game/fight/living-busts.webp": {
    "w": 720,
    "h": 280,
-   "frames": 48,
-   "bytes": 1659942,
+   "frames": 51,
+   "bytes": 1805402,
    "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif"
+  },
+  "assets/portfolio/game/fight/living-gesture.webp": {
+   "w": 1280,
+   "h": 720,
+   "bytes": 119168,
+   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-06-gesture.png",
+   "sm": "assets/portfolio/game/fight/living-gesture-sm.webp",
+   "smw": 760
   },
   "assets/portfolio/game/fight/living-preview-haetae.webp": {
    "w": 1400,
@@ -337,18 +353,26 @@
    "sm": "assets/portfolio/game/fight/living-preview-haetae-sm.webp",
    "smw": 760
   },
+  "assets/portfolio/game/fight/living-reply.webp": {
+   "w": 1280,
+   "h": 720,
+   "bytes": 111202,
+   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-05-reply.png",
+   "sm": "assets/portfolio/game/fight/living-reply-sm.webp",
+   "smw": 760
+  },
   "assets/portfolio/game/fight/living-scene-still.webp": {
-   "w": 640,
-   "h": 360,
-   "bytes": 46294,
-   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait.gif"
+   "w": 800,
+   "h": 450,
+   "bytes": 62732,
+   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-02-speaker.png"
   },
   "assets/portfolio/game/fight/living-scene.webp": {
-   "w": 640,
-   "h": 360,
-   "frames": 48,
-   "bytes": 1670504,
-   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait.gif"
+   "w": 800,
+   "h": 450,
+   "frames": 51,
+   "bytes": 1880854,
+   "source": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/seq-*.png"
   },
   "assets/portfolio/game/fight/shot-arena.webp": {
    "w": 1280,
@@ -515,6 +539,43 @@
    "h": 1672,
    "bytes": 206270,
    "source": "@ws/Rythm2D_Game/Client/RythmGame_2D/Assets/Resources/UI/Seoul/stage-background-calm.png"
+  },
+  "assets/portfolio/game/rhythm/living-blink.webp": {
+   "w": 888,
+   "h": 360,
+   "bytes": 30430,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-blink.png"
+  },
+  "assets/portfolio/game/rhythm/living-cheer.webp": {
+   "w": 548,
+   "h": 400,
+   "bytes": 39716,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-cheer.png"
+  },
+  "assets/portfolio/game/rhythm/living-cutout.webp": {
+   "w": 520,
+   "h": 1300,
+   "bytes": 99432,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-cutout-preview.png"
+  },
+  "assets/portfolio/game/rhythm/living-gameplay.webp": {
+   "w": 720,
+   "h": 1280,
+   "bytes": 130378,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-gameplay.png"
+  },
+  "assets/portfolio/game/rhythm/living-heroine-still.webp": {
+   "w": 380,
+   "h": 769,
+   "bytes": 47598,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-living.webp"
+  },
+  "assets/portfolio/game/rhythm/living-heroine.webp": {
+   "w": 380,
+   "h": 769,
+   "frames": 84,
+   "bytes": 1920700,
+   "source": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-living.webp"
   },
   "assets/portfolio/game/rhythm/shot-double.webp": {
    "w": 540,

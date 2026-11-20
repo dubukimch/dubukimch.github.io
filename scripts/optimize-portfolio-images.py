@@ -6,7 +6,8 @@ Spec: content/portfolio/image-sources.json. Each entry has
           or a repo-relative path
   max   : maximum output width (default 1600)
   crop  : optional [left, top, right, bottom] as fractions 0..1 of the source
-  animate: true to keep every frame of an animated GIF as an animated WebP (quality 70, no small variant)
+  animate: true to keep every frame of an animated GIF/WebP as an animated WebP (quality 70, no small variant)
+  sequence: with animate, `src` is a glob of numbered still frames (e.g. seq-*.png) played at `fps` (default 12)
   frame : index of one frame to extract from an animated source as a still (reduced-motion fallback)
   compose: optional {"items": [src...], "bg": "#hex", "w": 1600, "h": 1000, "pad": 48, "gap": 28}
            lays portrait screenshots side by side on a plain background (real captures only)
@@ -78,7 +79,7 @@ def process(entry, force):
     out = ROOT / entry['out']
     small = out.with_name(out.stem + '-sm.webp')
     sources = entry['compose']['items'] if 'compose' in entry else [entry['src']]
-    missing = [s for s in sources if not resolve(s).is_file()]
+    missing = [s for s in sources if not (entry.get('sequence') or resolve(s).is_file())]
     if missing or (out.is_file() and not force):
         if not out.is_file():
             raise FileNotFoundError(f'{entry["out"]}: missing source {missing[0]}')
@@ -105,15 +106,32 @@ def process(entry, force):
 
 
 def animate(entry, out):
-    source = Image.open(resolve(entry['src']))
     width = entry.get('max', 960)
     frames, durations = [], []
+    if entry.get('sequence'):
+        pattern = entry['src'][4:] if entry['src'].startswith('@ws/') else entry['src']
+        base = WORKSPACE if entry['src'].startswith('@ws/') else ROOT
+        paths = sorted(base.glob(pattern))
+        if not paths:
+            raise FileNotFoundError(f'no frames for {entry["src"]}')
+        for path in paths:
+            rgb = Image.open(path).convert('RGB')
+            if rgb.width > width:
+                rgb = rgb.resize((width, round(rgb.height * width / rgb.width)), Image.LANCZOS)
+            frames.append(rgb)
+            durations.append(round(1000 / entry.get('fps', 12)))
+        return save_animation(entry, out, frames, durations)
+    source = Image.open(resolve(entry['src']))
     for frame in ImageSequence.Iterator(source):
         rgb = frame.convert('RGB')
         if rgb.width > width:
             rgb = rgb.resize((width, round(rgb.height * width / rgb.width)), Image.LANCZOS)
         frames.append(rgb)
         durations.append(frame.info.get('duration', source.info.get('duration', 83)) or 83)
+    return save_animation(entry, out, frames, durations)
+
+
+def save_animation(entry, out, frames, durations):
     out.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(out, 'WEBP', save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=entry.get('quality', 70), method=4)
     small = out.with_name(out.stem + '-sm.webp')

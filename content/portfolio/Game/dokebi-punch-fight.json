@@ -226,19 +226,38 @@
    "image": "assets/portfolio/game/fight/living-busts-still.webp",
    "anim": "assets/portfolio/game/fight/living-busts.webp",
    "alt": "해태와 청류도깨비 두 캐릭터의 상반신 일러스트가 호흡하고 머리카락이 흔들리며 표정이 바뀌는 대사 장면",
-   "caption": "실제 Windows 플레이어 캡처(2026-11-20) — 감소 모션 설정에서는 정지 화면으로 보입니다."
+   "caption": "실제 Windows 플레이어 캡처(2026-11-20 재검증) — 감소 모션 설정에서는 정지 화면으로 보입니다."
   },
   {
    "type": "gallery",
    "id": "living-shots",
    "eyebrow": "IN PLAYER",
-   "title": "플레이어 화면과 리그 미리보기",
+   "title": "플레이어 화면으로 본 대사 연출",
    "items": [
     {
      "image": "assets/portfolio/game/fight/living-scene-still.webp",
      "anim": "assets/portfolio/game/fight/living-scene.webp",
-     "alt": "대전 전 대화 화면 전체. 두 캐릭터가 등장해 대사를 주고받고 퇴장한다",
-     "caption": "대전 전 대화 — 등장, 화자 전환, 퇴장(1280×720 실행 화면을 640×360으로 기록).",
+     "alt": "대전 전 대화 화면 전체. 두 캐릭터가 등장해 대사를 주고받고 표정과 손짓이 바뀐다",
+     "caption": "등장 → 화자 전환 → 감정 제스처 → 퇴장(연속 51장, 12fps).",
+     "wide": true,
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/game/fight/living-blink.webp",
+     "alt": "해태가 눈을 감고 말하며 청류도깨비가 어둡게 물러선 대화 장면",
+     "caption": "깜빡임 — 실제 감은 프레임에서 촬영(눈꺼풀 값 0.93).",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/game/fight/living-gesture.webp",
+     "alt": "청류도깨비가 턱을 짚는 손짓을 하며 말하는 장면",
+     "caption": "감정별 제스처 — 턱 짚은 손가락 톡톡.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/game/fight/living-reply.webp",
+     "alt": "화자가 청류도깨비로 바뀐 대화 장면",
+     "caption": "화자 전환 — 말하는 쪽은 밝고 크게, 듣는 쪽은 어둡고 작게.",
      "date": "2026-11-20"
     },
     {
@@ -247,7 +266,8 @@
      "caption": "에디터 배치 미리보기 — 셀×순간 시트와 움직임 열지도로 리그를 검수합니다.",
      "date": "2026-11-20"
     }
-   ]
+   ],
+   "lead": "빌드된 플레이어를 스모크 모드로 띄워 1280×720에서 연속 51장과 순간 컷을 기록했습니다. 대사는 실행마다 궁궐 대화 중 하나가 무작위로 골라집니다."
   },
   {
    "type": "cards",
@@ -541,7 +561,7 @@
     "**롤백 넷코드 직접 구현** — 100가지 수호자 조합 스냅샷/재실행, 유실·지연·중복·순서 변경 시나리오, 4,200프레임 모의 네트워크에서 최종 해시 일치",
     "**살아 움직이는 초상 공용화** — 머리카락 스프링·연기 신호·레시피→리그 생성·IMGUI 렌더러를 공용 컴포넌트 패키지 0.4.0에 먼저 넣고 게임은 로컬 패키지로 참조",
     "**빌드 용량** — LZ4HC 패키징으로 Windows 완성 빌드 703.0MB → 371.2MB, 필터 복사 뒤 배경 원본 텍스처 해제",
-    "**Unity와 독립된 테스트** — 2026-11-20 LivingPortrait 16, Networking 528, Animation 30 등 dotnet 묶음 통과, 실행 파일 스모크 `Test-Game` 46검사·91캡처 PASS",
+    "**Unity와 독립된 테스트** — 2026-11-20 재부팅 후 재검증: LivingPortrait 16, Networking 528 등 dotnet 15개 묶음, 공용 CoreChecks 43/43, 실행 파일 스모크 `Test-Game`·`Test-Dialogue` PASS",
     "**결과 보고 내구성** — 결과를 로컬에 저장했다가 재로그인 시 재전송하는 Outbox",
     "**외부 패키지 없는 UI** — IMGUI 위 640×360 픽셀 캔버스, 터치·마우스·키보드 공용 좌표"
    ]
@@ -557,7 +577,8 @@
     "**온라인 안정성** — 실패 로비에서 매 프레임 화면 재진입으로 키보드 포커스가 초기화되던 문제, 메시지 해석 실패 뒤 남은 메시지를 계속 적용하던 문제 수정",
     "**표시 오류** — 미러전 색 구분을 실제 대전 캐릭터 기준으로 바꿔 랭크·온라인 오표시 수정",
     "**프레임 비용** — 전투 장면 계산을 IMGUI Repaint에서만 실행, 메뉴·HUD 리소스 키 문자열 캐시",
-    "온라인 수정 2건은 코드 검토와 Networking 테스트로만 확인했습니다(온라인 2인 대전 스크립트는 PowerShell 7 전용)."
+    "온라인 수정 2건은 코드 검토와 Networking 테스트로만 확인했습니다(온라인 2인 대전 스크립트는 PowerShell 7 전용).",
+    "**스모크 분리** — 재검증 중 초상 스모크가 실제 대전권을 소모하던 문제, 같은 프레임 이중 캡처로 시퀀스가 빠지던 문제를 찾아 수정"
    ]
   },
   {

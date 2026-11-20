@@ -498,3 +498,4 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
 .shot.is-anim img,.prose-figure.is-anim img{image-rendering:auto}
 picture{display:contents}
 @media (prefers-reduced-motion:reduce){.shot-motion{display:none}}
+.prose-figure img{margin-inline:auto}

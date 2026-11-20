@@ -114,10 +114,6 @@
   {"out": "assets/portfolio/side/smartfarm/rpi.webp", "src": "assets/images/process-arduino-rpi.webp", "crop": [0, 0.103, 1, 0.897], "max": 1600},
   {"out": "assets/portfolio/side/smartfarm/devices.webp", "src": "assets/images/solution-overview.webp", "crop": [0, 0.103, 1, 0.897], "max": 1600},
   {"out": "assets/portfolio/side/smartfarm/code-webgl.webp", "src": "assets/images/sample-unity-webgl.webp", "crop": [0, 0.103, 1, 0.897], "max": 1600},
-  {"out": "assets/portfolio/game/fight/living-busts.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif", "animate": true, "max": 720, "quality": 68},
-  {"out": "assets/portfolio/game/fight/living-busts-still.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif", "frame": 20, "max": 720},
-  {"out": "assets/portfolio/game/fight/living-scene.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait.gif", "animate": true, "max": 640, "quality": 66},
-  {"out": "assets/portfolio/game/fight/living-scene-still.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait.gif", "frame": 20, "max": 640},
   {"out": "assets/portfolio/game/fight/living-preview-haetae.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-preview/haetae.png", "max": 1400},
   {"out": "assets/portfolio/game/aos/living-lumina.webp", "src": "@ws/dokebi-punch-aos/docs/living-art/lumina-idle.gif", "animate": true, "max": 300, "quality": 72},
   {"out": "assets/portfolio/game/aos/living-lumina-still.webp", "src": "@ws/dokebi-punch-aos/docs/living-art/lumina-idle.gif", "frame": 0, "max": 300},
@@ -170,6 +166,19 @@
   {"out": "assets/portfolio/industry/assethub/anim-navigation-still.webp", "src": "@ws/Industrial.AssetHub/docs/screenshots/2026-11-20-motion/after/hub-navigation-dialog.gif", "frame": 18, "max": 853},
   {"out": "assets/portfolio/industry/assethub/anim-suite.webp", "src": "@ws/Industrial.AssetHub/docs/screenshots/2026-11-20-motion/after/hub-suite-probe.gif", "animate": true, "max": 853, "quality": 66},
   {"out": "assets/portfolio/industry/assethub/anim-suite-still.webp", "src": "@ws/Industrial.AssetHub/docs/screenshots/2026-11-20-motion/after/hub-suite-probe.gif", "frame": 14, "max": 853},
-  {"out": "assets/portfolio/side/soribit/web-guide.webp", "src": "@ws/SORIBIT/작업진행현황/20261112_UI_아이콘_시안대조_화면/웹_사용방법_1280.png", "max": 1280}
+  {"out": "assets/portfolio/side/soribit/web-guide.webp", "src": "@ws/SORIBIT/작업진행현황/20261112_UI_아이콘_시안대조_화면/웹_사용방법_1280.png", "max": 1280},
+  {"out": "assets/portfolio/game/fight/living-scene.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/seq-*.png", "animate": true, "sequence": true, "fps": 12, "max": 800, "quality": 62},
+  {"out": "assets/portfolio/game/fight/living-scene-still.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-02-speaker.png", "max": 800},
+  {"out": "assets/portfolio/game/fight/living-busts.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif", "animate": true, "max": 720, "quality": 68},
+  {"out": "assets/portfolio/game/fight/living-busts-still.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-portrait-busts.gif", "frame": 20, "max": 720},
+  {"out": "assets/portfolio/game/fight/living-blink.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-03-blink.png", "max": 1280},
+  {"out": "assets/portfolio/game/fight/living-gesture.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-06-gesture.png", "max": 1280},
+  {"out": "assets/portfolio/game/fight/living-reply.webp", "src": "@ws/dokebi-punch-fight/검증/artifacts/living-portrait-1280x720/living-05-reply.png", "max": 1280},
+  {"out": "assets/portfolio/game/rhythm/living-heroine.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-living.webp", "animate": true, "max": 380, "quality": 56},
+  {"out": "assets/portfolio/game/rhythm/living-heroine-still.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-living.webp", "frame": 0, "max": 380},
+  {"out": "assets/portfolio/game/rhythm/living-gameplay.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-gameplay.png", "max": 720},
+  {"out": "assets/portfolio/game/rhythm/living-cutout.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-cutout-preview.png", "max": 520},
+  {"out": "assets/portfolio/game/rhythm/living-blink.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-blink.png", "max": 888},
+  {"out": "assets/portfolio/game/rhythm/living-cheer.webp", "src": "@ws/Rythm2D_Game/docs/Resources/living-character/seoul-heroine-cheer.png", "max": 548}
  ]
 }
