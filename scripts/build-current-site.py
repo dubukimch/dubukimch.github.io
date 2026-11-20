@@ -167,7 +167,13 @@ def build():
         pages[guide['manualPage']] = page(guide['title'], manual_guide(guide, MANUAL_DATA), guide['subtitle']+' · 동작별 캡처와 사용 순서', 'manuals')
     presentation=f'''<section class="document-hero shell"><p class="eyebrow">PORTFOLIO / {DISPLAY_DATE}</p><h1>구현한 시스템.<br><em>연결한 경험.</em></h1><p class="detail-lead">일곱 프로젝트의 문제, 화면, 설계 판단과 검증 범위를 정리한 현재 포트폴리오입니다.</p><div class="actions"><a class="button primary" href="{PDF}">PDF 열기 ↗</a><a class="button" href="{PDF}" download>다운로드 ↓</a><a class="button quiet" href="index.html#projects">프로젝트 둘러보기 →</a></div>{manual_downloads()}<p class="scope-note">{e(DATA['scope'])}</p></section>'''
     pages['presentation.html']=page('Portfolio document',presentation,'일곱 산업 소프트웨어 포트폴리오 PDF')
+    # Since 2026-11-20 the home page and the seven old detail URLs belong to scripts/build-portfolio.py
+    # (integrated portfolio + redirect stubs). This legacy builder only refreshes the manuals,
+    # architecture and document pages; run build-portfolio.py afterwards to re-link them.
+    replaced = {'index.html', *(p['page'] for p in PROJECTS)}
     for filename,html in pages.items():
+        if filename in replaced:
+            continue
         (ROOT/filename).write_text(html,encoding='utf-8')
     manifest={'date':DATE,'capture_format':'Native browser JPEG; dimensions recorded from each available image','screenshots':[{'id':p['id'],'file':f'{SHOTS}/{p["id"]}.jpg','size':image_size(ROOT/SHOTS/f'{p["id"]}.jpg') if (ROOT/SHOTS/f'{p["id"]}.jpg').is_file() else None,'endpoint':p['endpoint'],'caption':p['caption']} for p in PROJECTS], 'integration_capture':{'file':f'{SHOTS}/suite.jpg','size':image_size(ROOT/SHOTS/'suite.jpg') if (ROOT/SHOTS/'suite.jpg').is_file() else None,'endpoint':'http://127.0.0.1:5189/workbench/suite','caption':'고정된 일곱 로컬 경로의 HTTP 응답 관측. 제품 사이 데이터 전송 성공과는 별개입니다.'}}
     primary = OEE_SCREENS['primary']
@@ -178,6 +184,8 @@ def build():
     (ROOT/'content/screenshots.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     MIRROR.mkdir(exist_ok=True)
     for filename in pages:
+        if filename in replaced:
+            continue
         shutil.copyfile(ROOT/filename,MIRROR/filename)
     for path in ['assets/css/styles.css','assets/js/main.js','assets/icons/brand.svg',PDF,f'{SHOTS}/suite.jpg']+[f'{SHOTS}/{p["id"]}.jpg' for p in PROJECTS]:
         if (ROOT/path).is_file():
