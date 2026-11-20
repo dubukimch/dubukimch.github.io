@@ -1,0 +1,73 @@
+{
+ "title": "IIoT Gateway",
+ "cardLine": "서로 다른 현장 데이터를 공통 언어로",
+ "category": "02 · CONNECT & STANDARDIZE",
+ "kicker": "IIOT GATEWAY · OPC UA SERVER",
+ "tagline": "서로 다른 현장 데이터를 **공통 언어로**",
+ "summary": "장치마다 프로토콜과 주소가 다르면 상위 서비스마다 접속·품질 처리 로직을 반복하게 됩니다. Channel · Device · Tag 구성과 OPC UA 정보 모델로 수집 경계를 제공하고, 연결·태그 품질·이력·알람을 운영 UI에서 다룹니다.",
+ "stack": [".NET 9", "ASP.NET Core", "gRPC", "Blazor", "OPC UA", "Modbus", "MQTT", "Kafka", "MySQL"],
+ "card": {"image": "assets/portfolio/industry/gateway/hero.webp", "alt": "IIoT Gateway ConfigUI의 구성·모니터링 화면"},
+ "hero": {"image": "assets/portfolio/industry/gateway/hero.webp", "alt": "IIoT Gateway ConfigUI. 채널과 장치 구성, 상태 카드가 있는 밝은 테마 화면", "frameLabel": "localhost · ConfigUI", "caption": "로컬 ConfigUI 캡처 · 2026-10-23. 서비스 준비 상태와 장비 연결 상태는 구분해 읽습니다."},
+ "facts": [
+  {"label": "소유하는 역할", "value": "프로토콜 수집 · 품질 · 원본 시각 · 라우팅"},
+  {"label": "구성", "value": "csproj 14개 · .NET 9 · Clean Architecture 4계층"},
+  {"label": "PLC 드라이버", "value": "Modbus TCP · MELSEC MC · OMRON FINS · S7 · LS XGT"},
+  {"label": "최신 검증", "value": "Infrastructure.Tests 112개 통과 (2026-11-10, 로컬)"}
+ ],
+ "links": [
+  {"label": "사용 매뉴얼", "href": "/manual-gateway.html"},
+  {"label": "GitHub", "href": "https://github.com/dubukimch/IIoT.Gateway.Solution"}
+ ],
+ "theme": {"mode": "light", "accent": "#1d4ed8", "accent2": "#60a5fa", "glow": "rgba(29,78,216,.16)", "cardLight": "#1d4ed8", "cardDark": "#93c5fd"},
+ "blocks": [
+  {"type": "split", "id": "problem", "nav": "문제와 해결", "eyebrow": "PROBLEM → SOLUTION", "title": "수집은 한 곳에서, 소비는 표준으로", "items": [
+   {"label": "Problem", "title": "소비자마다 반복되는 접속 로직", "body": "장치별 프로토콜·주소가 다르면 OEE·디지털 트윈·분석 서비스가 각자 접속하고 품질을 해석해야 합니다."},
+   {"label": "Solution", "title": "Channel · Device · Tag + OPC UA", "body": "수집 구성을 Channel → Device → Tag로 모델링하고, 정규화된 값에 품질과 원본·수신 시각을 붙여 OPC UA 서버로 노출합니다."}
+  ]},
+  {"type": "cards", "id": "features", "nav": "기능", "eyebrow": "FEATURES", "title": "게이트웨이가 맡는 일", "items": [
+   {"tag": "DATA ACCESS", "title": "Channel · Device · Tag 모델", "body": "통신 드라이버를 고른 Channel 아래 설비와 수집 태그를 등록합니다."},
+   {"tag": "QUALITY", "title": "품질과 원본 시각 보존", "body": "PLC가 멈추면 값이 Bad 품질로 바뀌는 경로를 2026-10-09에 확인했습니다."},
+   {"tag": "HISTORIAN", "title": "Historian · Aggregation", "body": "MySQL 이력 저장과 집계 구성을 UI에서 설정합니다."},
+   {"tag": "ALARM", "title": "Alarm & Condition", "body": "폴더와 조건 단위로 알람을 구성합니다."},
+   {"tag": "OPC UA", "title": "OPC UA 서버와 주소 공간", "body": "`DataAccess.<Channel>.<Device>.<주소>` 규칙으로 노드를 노출하고, 모니터링 화면에서 직접 구독해 확인합니다."},
+   {"tag": "CONTROL PLANE", "title": "gRPC/REST 제어면", "body": "ConfigUI(Blazor)가 gRPC·REST로 Gateway Server를 시작·정지·재시작합니다."}
+  ]},
+  {"type": "flow", "id": "architecture", "nav": "아키텍처", "eyebrow": "ARCHITECTURE", "title": "수집 → 정규화 → 노출", "nodes": [
+   {"title": "PLC · 센서", "body": "PLC 드라이버 · MQTT · OPC UA Client"},
+   {"title": "내부 Channel", "body": "설비별 수집 루프"},
+   {"title": "Data Processor", "body": "정규화 · 품질 · 원본/수신 시각"},
+   {"title": "출력", "body": "OPC UA Server · MySQL Historian · Kafka · Redis"},
+   {"title": "상위 소비자", "body": "TwinForge · OEEAnalyzer"}
+  ], "note": "계층: `IIoT.Domain` / `IIoT.Infrastructure`(MQTTnet, OPC Foundation UA, Confluent.Kafka, EF Core + MySQL, Redis) / `IIoT.Gateway.Server` / `IIoT.ConfigUI`."},
+  {"type": "steps", "id": "flow", "nav": "사용 흐름", "eyebrow": "HOW TO USE", "title": "채널 추가부터 구독까지", "items": [
+   {"title": "Channel 추가", "body": "Data Access에서 통신 드라이버를 골라 Channel을 만듭니다."},
+   {"title": "Device와 Tag 등록", "body": "Channel 아래 설비와 수집 태그를 등록합니다."},
+   {"title": "이력·알람 구성", "body": "필요하면 Historian·Aggregation·Alarm & Condition을 설정합니다."},
+   {"title": "서버 시작", "body": "Monitoring에서 Gateway Server를 Start 하고 상태를 확인합니다."},
+   {"title": "주소 공간 구독", "body": "OPC UA 서버에 연결해 Address Space를 탐색하고 변수를 Monitored Items로 끌어 실시간 구독합니다."}
+  ]},
+  {"type": "gallery", "id": "screens", "nav": "화면", "eyebrow": "SCREENS", "title": "실제 로컬 실행 화면", "items": [
+   {"image": "assets/portfolio/industry/gateway/channel.webp", "alt": "Channel 추가 대화상자", "date": "2026-10-24", "caption": "Channel 추가 — 드라이버와 연결 정보를 입력합니다."},
+   {"image": "assets/portfolio/industry/gateway/monitoring.webp", "alt": "연결 모니터링 화면", "date": "2026-10-24", "caption": "모니터링 — 서버 제어와 OPC UA 연결 상태."},
+   {"image": "assets/portfolio/industry/gateway/device.webp", "alt": "Device 편집 대화상자", "date": "2026-09-11", "caption": "Device 편집 — 설비 단위의 통신 설정(이전 UI)."},
+   {"image": "assets/portfolio/industry/gateway/alarm.webp", "alt": "알람 구성 화면", "date": "2026-09-11", "caption": "Alarm & Condition — 폴더·조건 구성(이전 UI)."},
+   {"image": "assets/portfolio/industry/gateway/redesign.webp", "alt": "개편 중인 연결 모니터링 화면. MySQL 미연결 경고 배너와 빈 상태", "date": "2026-11-20", "caption": "UI 개편 전 기록 — MySQL 미연결 시 임시 저장소를 쓴다는 경고와 빈 상태를 그대로 보여 줍니다."}
+  ]},
+  {"type": "list", "id": "decisions", "nav": "설계 판단", "eyebrow": "DESIGN DECISIONS", "title": "설계에서 지킨 선", "items": [
+   "수집과 품질·시각·라우팅만 소유하고, OEE 계산과 자연어 설명은 각 담당 제품에 둡니다.",
+   "비명령 노드의 쓰기 경계와 읽기 값의 provenance를 보존합니다.",
+   "2026-10-09 PLC Modbus → Gateway → TwinForge OPC UA 구독에서 값·Good 품질·원본/수신 시각을 확인했습니다."
+  ]},
+  {"type": "docs", "id": "docs", "nav": "문서", "eyebrow": "DOCUMENTS", "title": "매뉴얼과 자료", "items": [
+   {"label": "웹 사용 매뉴얼", "href": "/manual-gateway.html", "meta": "동작별 캡처와 사용 순서", "icon": "book-open"},
+   {"label": "사용 매뉴얼 PDF", "href": "/assets/docs/manuals/solutions/gateway-user-manual-2026-10-25.pdf", "meta": "2026-10-25 복구판", "icon": "file-down"},
+   {"label": "사용 매뉴얼 PPTX", "href": "/assets/docs/manuals/solutions/gateway-user-manual-2026-10-25.pptx", "meta": "발표용 슬라이드", "icon": "file-down"},
+   {"label": "아키텍처와 검증 기록", "href": "/technical.html", "meta": "일곱 제품의 책임 경계", "icon": "workflow"}
+  ]}
+ ],
+ "pending": [
+  "실제 PLC·MySQL·OPC UA 종단 검증은 최신 검사에서 수행하지 않았습니다.",
+  "명시적 equipmentKey/sourceMode 매핑과 읽기 identity의 wire-level 쓰기 거부, 재연결·품질 전이 회귀는 확대 예정입니다.",
+  "2026-11-20 UI 개편 이후 화면은 다른 작업 세션의 결과를 받아 교체할 예정입니다."
+ ]
+}

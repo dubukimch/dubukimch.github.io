@@ -1,0 +1,74 @@
+{
+ "title": "Industrial Assistant",
+ "cardLine": "현장의 질문에 출처가 있는 답변을",
+ "category": "06 · READ & EXPLAIN",
+ "kicker": "READ-ONLY INDUSTRIAL ASSISTANT",
+ "tagline": "현장의 질문에 **출처가 있는 답변**을",
+ "summary": "상태·알람·이력·효율을 질문할 때는 답변과 함께 출처, 품질, 불확실성도 확인해야 합니다. 제품별 읽기 어댑터와 조회 도구로 근거를 구성하고, 설비 제어 도구는 제공하지 않습니다. 기본 실행은 Fake 답변·Fake 지식·Mock 소스이며, 각 답변에 실제 출처 종류가 표시됩니다.",
+ "stack": [".NET 10", "ASP.NET Core", "WebSocket", "Python", "Memvid (오프라인)", "llama.cpp 어댑터", "Unity 클라이언트"],
+ "card": {"image": "assets/portfolio/industry/assistant/hero.webp", "alt": "Industrial Assistant 채팅 테스트 화면"},
+ "hero": {"image": "assets/portfolio/industry/assistant/hero.webp", "alt": "읽기 전용 Assistant 채팅 화면. 역할 선택과 질문 입력, 답변과 출처 표시", "frameLabel": "localhost · chat-test", "caption": "로컬 캡처 · 2026-10-23. PLC/TwinForge는 구성된 HTTP 소스, 다른 네 출처는 Mock이며 생성·지식·음성은 Fake입니다."},
+ "facts": [
+  {"label": "소유하는 역할", "value": "읽기 전용 조회 · 근거 · 출처 설명"},
+  {"label": "구성", "value": "C# Host + Python Orchestrator + 읽기 어댑터 6종"},
+  {"label": "기본 모드", "value": "Fake LLM · Fake 지식 · Mock 소스 (외부 API 없음)"},
+  {"label": "최신 검증", "value": "C# 52 · Python 55 (2026-10-29), Node 6 (2026-10-31)"}
+ ],
+ "links": [
+  {"label": "사용 매뉴얼", "href": "/manual-assistant.html"},
+  {"label": "GitHub", "href": "https://github.com/dubukimch/industrial-ai-assistant"}
+ ],
+ "theme": {"mode": "light", "accent": "#a21caf", "accent2": "#e879f9", "glow": "rgba(162,28,175,.16)", "cardLight": "#a21caf", "cardDark": "#f0abfc"},
+ "blocks": [
+  {"type": "split", "id": "problem", "nav": "문제와 해결", "eyebrow": "PROBLEM → SOLUTION", "title": "말로 묻고, 근거로 답하기", "items": [
+   {"label": "Problem", "title": "그럴듯한 답변의 위험", "body": "“3호기 지금 상태 어때?”에 대한 답이 어디서 왔는지, 값이 오래됐는지, Mock인지 모르면 현장에서 믿고 쓸 수 없습니다."},
+   {"label": "Solution", "title": "읽기 도구 + 출처 조립", "body": "의도를 결정적으로 라우팅해 읽기 전용 Tool API를 부르고, 응답을 근거·출처·품질과 함께 조립합니다. 제어·레시피·리셋 도구는 만들지 않았습니다."}
+  ]},
+  {"type": "cards", "id": "features", "nav": "기능", "eyebrow": "FEATURES", "title": "주요 기능", "items": [
+   {"tag": "PROFILES", "title": "역할과 논리 자산 선택", "body": "OEE·PLC·Gateway·TwinForge·DataNexus·공장 통합 6개 프로필."},
+   {"tag": "PROVENANCE", "title": "출처 종류 표시", "body": "답변마다 provider와 Mock/실제 출처, 품질을 표시."},
+   {"tag": "EXPORT", "title": "복사·Markdown 내보내기", "body": "답변과 근거를 그대로 복사하거나 문서로 저장."},
+   {"tag": "SAFETY", "title": "인증·세션·입력 길이 검사", "body": "실행마다 바뀌는 Client key, 세션과 입력 길이 제한."},
+   {"tag": "OFFLINE", "title": "오프라인 지식·로컬 모델 어댑터", "body": "Memvid 오프라인 지식과 llama-cli/GGUF·로컬 STT/TTS 어댑터(별도 자산 필요)."},
+   {"tag": "AVATAR", "title": "캐릭터 미리보기", "body": "Unity 클라이언트용 캐릭터 상태(대기·경청·안내·말하기) QA 페이지."}
+  ]},
+  {"type": "flow", "id": "architecture", "nav": "아키텍처", "eyebrow": "ARCHITECTURE", "title": "질문이 답변이 되기까지", "nodes": [
+   {"title": "클라이언트", "body": "브라우저 · Unity · Python"},
+   {"title": "ASP.NET Core Host", "body": "REST · WebSocket"},
+   {"title": "Python Orchestrator", "body": "결정적 의도 라우팅"},
+   {"title": "읽기 전용 Tool API", "body": "PLC · Gateway · OEE · Twin · DataNexus | Mock"},
+   {"title": "응답 조립", "body": "근거 · 출처 · 품질"}
+  ]},
+  {"type": "steps", "id": "flow", "nav": "사용 흐름", "eyebrow": "HOW TO USE", "title": "채팅 테스트 환경에서", "items": [
+   {"title": "실행", "body": "`start-chat-test.ps1`로 서버와 AI 서비스를 함께 띄웁니다."},
+   {"title": "Client key 확인", "body": "터미널에 표시되는, 실행마다 바뀌는 키를 확인합니다."},
+   {"title": "접속과 역할 선택", "body": "채팅 테스트 페이지에서 키를 입력하고 프로필을 고릅니다."},
+   {"title": "질문", "body": "“최근 알람 있어?”, “오늘 OEE 얼마야?”처럼 묻습니다."},
+   {"title": "근거 확인", "body": "provider·Mock 표시와 근거를 보고 복사·내보내기 합니다."}
+  ]},
+  {"type": "gallery", "id": "screens", "nav": "화면", "eyebrow": "SCREENS", "title": "실제 로컬 실행 화면", "items": [
+   {"image": "assets/portfolio/industry/assistant/question.webp", "alt": "질문 입력 화면", "date": "2026-10-24", "caption": "질문 — 역할을 고르고 묻습니다."},
+   {"image": "assets/portfolio/industry/assistant/answer.webp", "alt": "답변 화면", "date": "2026-10-24", "caption": "답변 — Fake 생성기의 결정적 답변."},
+   {"image": "assets/portfolio/industry/assistant/evidence.webp", "alt": "근거 표시 화면", "date": "2026-10-24", "caption": "근거 — 출처 종류와 품질."},
+   {"image": "assets/portfolio/industry/assistant/export.webp", "alt": "Markdown 내보내기", "date": "2026-10-24", "caption": "내보내기 — 답변과 근거를 문서로."},
+   {"image": "assets/portfolio/industry/assistant/avatar.webp", "alt": "캐릭터 상태 미리보기 테스트 페이지. 태블릿을 든 제조 관제 캐릭터", "date": "2026-10-31", "caption": "캐릭터 미리보기 — QA 전용 페이지. 말하기는 합성 음량으로 입 모양만 보여 줍니다."}
+  ]},
+  {"type": "list", "id": "decisions", "nav": "설계 판단", "eyebrow": "DESIGN DECISIONS", "title": "설계에서 지킨 선", "items": [
+   "설비 제어 도구를 제공하지 않습니다. Tool API는 전부 읽기 전용입니다.",
+   "출처·품질·Mock과 불확실성을 표시합니다.",
+   "조회 권한·세션·입력 길이를 검사합니다.",
+   "2026-10-23 C# 52개와 결정적 채팅 smoke PASS, PLC 실제 읽기 응답을 확인했습니다. 2026-10-09 격리 통합 29개는 별도 실행입니다."
+  ]},
+  {"type": "docs", "id": "docs", "nav": "문서", "eyebrow": "DOCUMENTS", "title": "매뉴얼과 자료", "items": [
+   {"label": "웹 사용 매뉴얼", "href": "/manual-assistant.html", "meta": "동작별 캡처와 사용 순서", "icon": "book-open"},
+   {"label": "사용 매뉴얼 PDF", "href": "/assets/docs/manuals/solutions/assistant-user-manual-2026-10-25.pdf", "meta": "2026-10-25 복구판", "icon": "file-down"},
+   {"label": "사용 매뉴얼 PPTX", "href": "/assets/docs/manuals/solutions/assistant-user-manual-2026-10-25.pptx", "meta": "발표용 슬라이드", "icon": "file-down"},
+   {"label": "아키텍처와 검증 기록", "href": "/technical.html", "meta": "일곱 제품의 책임 경계", "icon": "workflow"}
+  ]}
+ ],
+ "pending": [
+  "실제 외부 LLM 답변 품질은 검증 범위가 아닙니다. 로컬 GGUF 추론과 Android 실기기는 별도 자산이 필요합니다.",
+  "HTTPS/WSS·사용자별 인증 등 운영 준비는 미완료입니다(현황판).",
+  "CPU 로컬 모델 응답에 21.2~131.5초가 걸린 기록이 있어 성능 개선이 남아 있습니다."
+ ]
+}

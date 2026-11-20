@@ -367,6 +367,28 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
 .hub-Game .hub-count{-webkit-text-stroke-color:color-mix(in srgb,var(--accent) 50%,transparent)}
 .hub-Game .exhibit{--accent:var(--accent)}
 
+/* poster hero (portrait mobile games) */
+.hero-poster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(28px,4vw,48px)}
+.hero-poster .hero-title{font-size:clamp(44px,6.4vw,100px)}
+.poster{position:relative;justify-self:center;width:min(380px,82vw);margin:0}
+.poster-front,.poster-back{border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(35,43,85,.55),0 0 0 1px var(--line)}
+.poster-front{position:relative;z-index:2;border:8px solid var(--surface);animation:float 7s ease-in-out infinite}
+.poster-back{position:absolute;inset:6% -38% auto auto;width:78%;z-index:1;transform:rotate(7deg);opacity:.9}
+.poster-back img,.poster-front img{width:100%}
+.poster figcaption{position:relative;z-index:3;margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center}
+
+/* card + gallery variants */
+.cards-square .card-media{aspect-ratio:1/1}
+.cards-wide .card-media{aspect-ratio:16/9}
+.cards-tall{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cards-tall .card-media{aspect-ratio:9/14}
+.cards-tall .card-body{padding:18px}
+.cards-tall h3{font-size:17px}
+.cards-tall p{font-size:14px}
+.gallery-phones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery-phones .shot a{border-radius:22px}
+.gallery-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
 /* ---------- kind: side ---------- */
 .kind-side .hero-frame,.kind-side .card,.kind-side .split-item{border-radius:26px}
 
@@ -410,7 +432,10 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
   .team-mine{position:static}
 }
 @media (max-width:900px){
-  .home-hero-inner,.hero-industry,.hero-side,.exhibit,.prose.has-figure{grid-template-columns:1fr}
+  .home-hero-inner,.hero-industry,.hero-side,.hero-poster,.exhibit,.prose.has-figure{grid-template-columns:1fr}
+  .gallery-phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .poster-back{inset:6% -18% auto auto}
   .exhibit-anchor:nth-child(even) .exhibit-media{order:0}
   .collage{min-height:0;max-width:560px;width:100%;margin-inline:auto}
   .flow{grid-template-columns:1fr}
@@ -427,7 +452,8 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
 }
 @media (max-width:640px){
   :root{--pad:20px;--nav-h:64px}
-  .works,.caps,.gallery,.footer-cols{grid-template-columns:1fr}
+  .works,.caps,.gallery,.gallery-three,.footer-cols{grid-template-columns:1fr}
+  .gallery-phones{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pager{grid-template-columns:1fr 1fr}
   .pager .pager-hub{grid-column:1/-1;order:3}
   .pager a{padding:18px 20px}
