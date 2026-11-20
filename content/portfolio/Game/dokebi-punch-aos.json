@@ -1,0 +1,105 @@
+{
+ "title": "DOKEBI PUNCH AOS",
+ "cardLine": "서울의 명소가 5:5 전장이 되는 한국 판타지 AOS",
+ "category": "5:5 AOS · ACTION STRATEGY",
+ "kicker": "도깨비 펀치(가제) · 전투왕 대잔치",
+ "tagline": "서울의 명소가 **5:5 전장**이 된다",
+ "summary": "DDP, 청계천, 한양도성, 서울식물원… 서울의 실제 장소를 단순 배경이 아니라 라인·정글·전투 오브젝트로 재해석한 한국 판타지 AOS 프로토타입입니다. 영웅 10종과 다섯 역할이 청팀과 홍팀으로 나뉘어 상대 코어를 노립니다.",
+ "stack": ["Unity 6000.4.7f1", "C#", "Input System", "AI Navigation", "URP · Toon Shader", "WebSocket 클라이언트"],
+ "card": {"image": "assets/portfolio/game/aos/card.webp", "alt": "광화문과 벚꽃을 배경으로 흰 해태 신수 옆에 선 해태 영웅 키아트"},
+ "hero": {"image": "assets/portfolio/game/aos/hero.webp", "alt": "산 능선을 따라 이어지는 한양도성 전장 조감도, 멀리 서울 전경"},
+ "facts": [
+  {"label": "장르", "value": "5:5 AOS (3라인 + 정글)"},
+  {"label": "플랫폼", "value": "Windows x64 우선 · 모바일/패드 입력 구조"},
+  {"label": "영웅 · 전장", "value": "10종 · 서울 9곳 + 기본 전장"},
+  {"label": "상태", "value": "프로토타입 · 플레이어 1 + AI 9 연습 대전"}
+ ],
+ "links": [
+  {"label": "영웅 보기", "href": "#heroes"},
+  {"label": "스크린샷", "href": "#screens"}
+ ],
+ "theme": {"mode": "dark", "bg": "#0b1220", "surface": "#111c2e", "soft": "#182640", "line": "#2c3d5c", "ink": "#f6efe1", "muted": "#aab4c6", "accent": "#e8b04a", "accent2": "#e2552d", "on-accent": "#0b1220", "glow": "rgba(232,176,74,.24)", "cardLight": "#a3460f", "cardDark": "#f0bf5f"},
+ "blocks": [
+  {"type": "prose", "id": "world", "nav": "세계관", "eyebrow": "CONCEPT", "title": "궁궐 마당에서 시작해 서울 전역으로", "body": [
+   "기획 의도는 서울의 장소를 전장 구조·영웅 역할·전투 오브젝트로 바꾸는 것입니다. 기본 전장은 성벽으로 둘러싸인 궁궐 마당, 좌우 누각이 청팀과 홍팀의 본진입니다.",
+   "역할 이름에도 한국적 색을 입혔습니다. 상단을 지키는 수문장, 중앙의 어도술사, 숲길의 비원척후, 남문을 지키는 남문사수, 아군을 보좌하는 호위별감.",
+   "UI는 금색 테두리와 문양을 쓴 한국 판타지 양식이고, 로딩 화면에서는 명소에서 영웅을 구경하는 관광객 같은 장난기 있는 장면을 보여 줍니다."
+  ], "image": "assets/portfolio/game/aos/logo.webp", "alt": "금색 도깨비, 주홍 펀치 입체 로고와 황금 용, 전투왕 대잔치 현판", "caption": "게임 로고 — 도깨비 펀치 · 전투왕 대잔치"},
+  {"type": "cards", "id": "heroes", "nav": "영웅", "variant": "square", "eyebrow": "HEROES", "title": "열 명의 영웅", "lead": "선택 화면의 공격·방어·지원·기동 수치와 연관 명소입니다. 영웅마다 Q/W/E/R 네 기술이 정의되어 있습니다.", "items": [
+   {"image": "assets/portfolio/game/aos/hero-haetae.webp", "alt": "해태 초상", "tag": "경복궁 · SUPPORT/TOP", "title": "해태", "body": "정의를 지키는 수호수. 아군을 보호하고 전선을 지킵니다.", "meta": ["공 65", "방 85", "지 90", "기 70"]},
+   {"image": "assets/portfolio/game/aos/hero-cheongryu.webp", "alt": "청류 도깨비 초상", "tag": "청계천 · MID", "title": "청류 도깨비", "body": "물속성 마법사.", "meta": ["공 80", "방 55", "지 40", "기 85"]},
+   {"image": "assets/portfolio/game/aos/hero-lumina.webp", "alt": "루미나 초상", "tag": "DDP · SUPPORT/MID", "title": "루미나", "body": "회복과 보호의 서포터.", "meta": ["공 75", "방 45", "지 70", "기 80"]},
+   {"image": "assets/portfolio/game/aos/hero-talnori.webp", "alt": "탈놀이꾼 초상", "tag": "서울광장 · JUNGLE/MID", "title": "탈놀이꾼", "body": "암살과 기습.", "meta": ["공 60", "방 60", "지 75", "기 65"]},
+   {"image": "assets/portfolio/game/aos/hero-river.webp", "alt": "강 라이더 초상", "tag": "한강 · BOT", "title": "강 라이더", "body": "원거리 지속 화력.", "meta": ["공 85", "방 50", "지 35", "기 95"]},
+   {"image": "assets/portfolio/game/aos/hero-mountain.webp", "alt": "산신령 초상", "tag": "서울식물원 · JUNGLE/TOP", "title": "산신령", "body": "정글 탱커.", "meta": ["공 55", "방 80", "지 85", "기 45"]},
+   {"image": "assets/portfolio/game/aos/hero-finance.webp", "alt": "금융귀 초상", "tag": "여의도 · MID/SUPPORT", "title": "금융귀", "body": "디버프와 경제 견제.", "meta": ["공 70", "방 65", "지 80", "기 55"]},
+   {"image": "assets/portfolio/game/aos/hero-goal.webp", "alt": "골문 감시자 초상", "tag": "월드컵경기장 · TOP/BOT", "title": "골문 감시자", "body": "방어와 포킹.", "meta": ["공 50", "방 90", "지 60", "기 40"]},
+   {"image": "assets/portfolio/game/aos/hero-seongho.webp", "alt": "성호대장군 초상", "tag": "한양도성 · TOP/JUNGLE", "title": "성호대장군", "body": "돌진 브루저.", "meta": ["공 90", "방 75", "지 45", "기 60"]},
+   {"image": "assets/portfolio/game/aos/hero-graffiti.webp", "alt": "그래피티 초상", "tag": "서울로 7017 · BOT/MID", "title": "그래피티", "body": "기동형 딜러.", "meta": ["공 78", "방 48", "지 52", "기 88"]}
+  ]},
+  {"type": "cards", "id": "roles", "nav": "역할", "eyebrow": "FIVE ROLES", "title": "다섯 역할, 다섯 임무", "items": [
+   {"tag": "TOP", "title": "수문장", "body": "홀로 전선을 지키는 방패. 상단 라인 유지와 탱킹."},
+   {"tag": "MID", "title": "어도술사", "body": "중앙의 흐름을 장악하는 술사. 광역 피해와 빠른 합류."},
+   {"tag": "JUNGLE", "title": "비원척후", "body": "숲길을 누비는 기습 담당. 정글 몬스터와 오브젝트."},
+   {"tag": "BOT", "title": "남문사수", "body": "후반 전투를 끝내는 주 화력. 구조물 철거."},
+   {"tag": "SUPPORT", "title": "호위별감", "body": "아군을 보호하는 전장 보좌. 시야와 보조."}
+  ]},
+  {"type": "cards", "id": "maps", "nav": "전장", "variant": "wide", "eyebrow": "BATTLEFIELDS", "title": "서울 아홉 전장", "lead": "아홉 전장 모두 진입·플레이까지 구현되어 있습니다. 전장별 고유 목표물 효과는 기획 단계의 구상이 포함되어 있습니다.", "items": [
+   {"image": "assets/portfolio/game/aos/map-ddp.webp", "alt": "DDP 전장 조감도", "tag": "테크 허브", "title": "DDP", "body": "곡선형 금속 외피 아래의 빠른 교전."},
+   {"image": "assets/portfolio/game/aos/map-cheonggyecheon.webp", "alt": "청계천 전장 조감도", "tag": "수로형", "title": "청계천", "body": "물길과 좁은 다리 주변의 시야 싸움."},
+   {"image": "assets/portfolio/game/aos/map-plaza.webp", "alt": "서울광장 전장 조감도", "tag": "광장형", "title": "서울광장", "body": "중앙 오브젝트를 둔 넓은 시야 교전."},
+   {"image": "assets/portfolio/game/aos/map-hangang.webp", "alt": "한강공원 전장 조감도", "tag": "수평형", "title": "한강공원", "body": "강변 동선을 따라 길게 이어지는 교전."},
+   {"image": "assets/portfolio/game/aos/map-botanic.webp", "alt": "서울식물원 전장 조감도", "tag": "생태형", "title": "서울식물원", "body": "온실 돔과 중앙 생명의 나무."},
+   {"image": "assets/portfolio/game/aos/map-worldcup.webp", "alt": "월드컵공원 전장 조감도", "tag": "자연형", "title": "월드컵공원", "body": "하늘공원 억새밭과 바람 코어."},
+   {"image": "assets/portfolio/game/aos/map-yeouido.webp", "alt": "여의도공원 전장 조감도", "tag": "도시 공원형", "title": "여의도공원", "body": "빌딩 축과 공원 동선."},
+   {"image": "assets/portfolio/game/aos/map-hanyang.webp", "alt": "한양도성 전장 조감도", "tag": "방어형", "title": "한양도성", "body": "성곽과 문루를 따라 진격하는 수제 성곽 지형."},
+   {"image": "assets/portfolio/game/aos/map-7017.webp", "alt": "서울로7017 전장 조감도", "tag": "루트 탐색형", "title": "서울로 7017", "body": "고가 보행길과 계단을 잇는 동선."}
+  ]},
+  {"type": "cards", "id": "systems", "nav": "시스템", "eyebrow": "GAME SYSTEMS", "title": "한 판의 규칙", "items": [
+   {"tag": "VICTORY", "title": "코어 파괴 · 10분 제한", "body": "상대 코어를 파괴하면 승리. 기본 설정은 600초 제한 시간."},
+   {"tag": "MINIONS", "title": "3라인 미니언 웨이브", "body": "검·궁수·방패 아키타입, 30초 간격 웨이브, 180초 이후 공성 유닛. 오브젝트 풀 사용."},
+   {"tag": "STRUCTURES", "title": "포탑과 코어", "body": "팀당 포탑 6개와 코어, 코어 주변 기지 회복 오라."},
+   {"tag": "COMBAT", "title": "스킬 · 상태효과 · 피해 공식", "body": "기본 공격 + Q/W/E/R, 마나·쿨다운, 물리/마법/고정 피해와 저항 기반 감쇠."},
+   {"tag": "GROWTH", "title": "전투 중 성장", "body": "영웅·스킬·미니언·포탑·아이템 강화, 기여도 기반 경험치 분배."},
+   {"tag": "BOTS", "title": "역할 기반 AI 9명", "body": "라인·정글·오브젝트 행동 분리, 3단계 난이도. 봇도 플레이어와 같은 명령 API를 씁니다."}
+  ]},
+  {"type": "keys", "id": "controls", "nav": "조작", "eyebrow": "CONTROLS", "title": "PC 기본 조작", "groups": [
+   {"title": "전투", "rows": [
+    {"keys": ["우클릭"], "action": "지면: 이동 · 적: 기본 공격"},
+    {"keys": ["Q", "W", "E", "R"], "action": "스킬 (누른 뒤 지면·적을 클릭해 방향·대상 지정)"},
+    {"keys": ["S"], "action": "정지"}
+   ]},
+   {"title": "카메라와 메뉴", "rows": [
+    {"keys": ["Space"], "action": "카메라를 영웅 위치로"},
+    {"keys": ["Y"], "action": "카메라 모드 전환"},
+    {"keys": ["Esc"], "action": "설정"}
+   ]}
+  ], "note": "키보드 프리셋 3종(`Q/W/E/R + S`, `A/S/D/F + Shift`, `1/2/3/4 + X`), 게임패드 레이아웃 2종, 모바일 가상 조이스틱 레이아웃 2종을 설정에서 고를 수 있습니다."},
+  {"type": "gallery", "id": "screens", "nav": "스크린샷", "eyebrow": "SCREENSHOTS", "title": "실제 플레이 화면", "lead": "Unity Editor의 Game View 자동 검증 캡처입니다(2026-11). 홈 화면의 닉네임·레벨·서버 표시는 데모 데이터입니다.", "items": [
+   {"image": "assets/portfolio/game/aos/shot-home.webp", "alt": "단풍 궁궐 배경의 홈 화면, 대전 모드와 연습 모드 카드", "date": "2026-11-15", "caption": "홈 — 대전 모드 · 연습 모드."},
+   {"image": "assets/portfolio/game/aos/shot-select.webp", "alt": "캐릭터와 역할 선택 화면", "date": "2026-11-04", "caption": "캐릭터 & 역할 선택 — 스탯 바와 스킬 아이콘, 역할 카드."},
+   {"image": "assets/portfolio/game/aos/shot-playfields.webp", "alt": "아홉 서울 전장과 연습 모드의 실제 Game View 12칸 모음", "date": "2026-11-03", "caption": "아홉 전장과 연습 모드 — 실제 Game View 모음.", "wide": true},
+   {"image": "assets/portfolio/game/aos/shot-tutorial.webp", "alt": "기본 전장 튜토리얼, 기본 공격을 적중시키라는 안내", "date": "2026-11-15", "caption": "튜토리얼 2/3 — 이동 → 기본 공격 → 목표 파괴."},
+   {"image": "assets/portfolio/game/aos/shot-battle.webp", "alt": "5:5 시작 화면과 한양도성 전장", "date": "2026-11-04", "caption": "5:5 시작과 한양도성 전장."},
+   {"image": "assets/portfolio/game/aos/shot-before-after.webp", "alt": "DDP, 서울광장, 콤보 연습의 수정 전후 비교", "date": "2026-11-03", "caption": "수정 전/후 — 임시 캡슐·깨진 재질을 실제 텍스처로."},
+   {"image": "assets/portfolio/game/aos/shot-roster.webp", "alt": "3D 영웅 10종 탑뷰 로스터", "caption": "인게임 3D 영웅 로스터."},
+   {"image": "assets/portfolio/game/aos/mood-gyeongbokgung.webp", "alt": "경복궁 해태상을 촬영하는 관광객과 부끄러워하는 해태 영웅 로딩 일러스트", "caption": "로딩 일러스트 — 경복궁."},
+   {"image": "assets/portfolio/game/aos/mood-botanic.webp", "alt": "서울식물원 분수에서 솟아오르는 산신령 로딩 일러스트", "caption": "로딩 일러스트 — 서울식물원."}
+  ]},
+  {"type": "list", "id": "tech", "nav": "기술", "variant": "tech", "eyebrow": "ENGINEERING NOTES", "title": "개발자로서 강조하는 구현", "items": [
+   "**입력 통합 커맨드 패턴** — PC·패드·모바일 입력을 `BattleCommand`(Move/Attack/CastSkill/Stop/Recall)로 정규화하고, 같은 명령을 WebSocket JSON으로 서버에 보내는 브리지",
+   "**서버 권위 설계** — 서버는 원시 입력 대신 명령을 받아 소유권·쿨다운·마나·rate limit·replay를 검증하도록 계약을 설계",
+   "**5:5 전투 런타임** — 미니언 웨이브(오브젝트 풀), 포탑·코어, 아군 전환 몬스터, 상태효과·투사체, 킬·어시스트, 결과 점수표",
+   "**전장 자동 빌더** — 서울 전장 9종 AutoBuilder와 경로 규칙 기반 런타임 에셋 교체 매니페스트",
+   "**자동 플레이 검증** — EditMode 테스트 99개 통과(2026-11-15), Editor를 띄워 홈 → 전장 → 이동 → 공격 → 목표 파괴를 실행하고 PNG와 report.json을 남기는 검증기",
+   "**측정 기반 리소스 정리** — 2D PNG 629개 중 SHA-256 동일 중복 170개 식별, 29만 삼각형 깃발 모델을 1,600개로 축소"
+  ]},
+  {"type": "notice", "icon": "info", "title": "아트·에셋 출처", "body": "저장소 문서 기준 2D 이미지는 ChatGPT 이미지 생성, 3D 모델은 VARCO 3D, 사운드는 VARCO Sound로 제작했습니다. 일부 셰이더·환경·애니메이션은 서드파티 Unity 에셋을 사용하며, 이 사이트에는 스크린샷만 싣고 원본 에셋은 배포하지 않습니다."}
+ ],
+ "pending": [
+  "실시간 온라인 5:5는 클라이언트 연동 코드와 프로토콜 문서까지이며, 실제 서버에 두 클라이언트를 연결한 검증은 남아 있습니다. 매치 서버 소스는 이 저장소에 없습니다.",
+  "Android 실기 검증, 서울 7개 맵의 고유 포탑·미니언 아트, 맵별 고유 목표물 효과 구현은 남은 작업입니다.",
+  "아이템 상점 전체, 포그 오브 워, 랭크전은 설계 문서에만 있습니다.",
+  "공개 빌드·시연 영상이 없고, GitHub 원격에는 초기 파일만 있다고 저장소 문서에 적혀 있어 링크하지 않았습니다."
+ ]
+}

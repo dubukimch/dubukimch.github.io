@@ -1,0 +1,100 @@
+{
+ "title": "RHYTHM SEOUL",
+ "cardLine": "한지 위의 서울, 달빛 아래 3·5·7레인 리듬",
+ "category": "MOBILE RHYTHM · 9:16",
+ "kicker": "리듬 서울 · 세로형 모바일 리듬 게임",
+ "tagline": "한지 위의 서울, **달빛 아래 리듬**",
+ "summary": "낮에는 한지 아이보리와 벚꽃이 피는 메뉴, 밤에는 보름달 아래 한옥 골목과 루프톱 무대. 원근으로 깔린 3·5·7레인 위로 꽃과 매듭 문양의 노트가 떨어지는 세로형 리듬 게임입니다. 홈부터 곡 선택·플레이·결과·상점까지 로컬 싱글플레이로 전 흐름을 즐길 수 있습니다.",
+ "stack": ["Unity 6000.0.76f1", "C#", "URP", "uGUI 커스텀 Graphic", "AudioSettings.dspTime", "FFT 자동 채보", "Windows · Android"],
+ "card": {"image": "assets/portfolio/game/rhythm/card.webp", "alt": "리듬 서울 실제 실행 화면 네 장. 홈, EDM 곡 목록, 5레인 플레이, 캐릭터 세트 홈"},
+ "hero": {"layout": "poster", "image": "assets/portfolio/game/rhythm/shot-home.webp", "back": "assets/portfolio/game/rhythm/hero.webp", "alt": "리듬 서울 홈 화면. 한지 배경, 한복 캐릭터 서울 아씨, 리듬 서울 로고와 보름달, 벚꽃, PLAY 버튼", "caption": "실제 Windows 실행 화면(540×960) · 뒤는 밤의 한옥 골목 무대 원화"},
+ "facts": [
+  {"label": "장르", "value": "세로형 낙하 리듬 게임 (3·5·7레인)"},
+  {"label": "수록", "value": "106곡 · 318채보 (EASY / NORMAL / HARD)"},
+  {"label": "플랫폼", "value": "Windows x64 · Android APK (개발용)"},
+  {"label": "상태", "value": "로컬 싱글플레이 전 흐름 플레이 가능 · 모바일 실기기 검증 전"}
+ ],
+ "links": [
+  {"label": "무대 보기", "href": "#stages"},
+  {"label": "스크린샷", "href": "#screens"}
+ ],
+ "theme": {"mode": "light", "bg": "#F7F0E5", "surface": "#FFFBF4", "soft": "#EEE0CF", "line": "#E2D3BD", "ink": "#232B55", "muted": "#585d7c", "accent": "#5b4fb3", "accent2": "#E9A8AD", "on-accent": "#ffffff", "glow": "rgba(233,168,173,.45)", "cardLight": "#5b4fb3", "cardDark": "#f2b8c6"},
+ "blocks": [
+  {"type": "prose", "id": "concept", "nav": "컨셉", "eyebrow": "CONCEPT", "title": "낮의 메뉴, 밤의 무대", "body": [
+   "메뉴는 한지 질감의 아이보리 배경에 남청색 글씨, 연분홍 벚꽃과 얇은 금색 선. 수채화풍 한복 캐릭터 뒤로 N서울타워와 한옥, 보름달이 산수화처럼 옅게 깔립니다.",
+   "PLAY를 누르면 밤이 됩니다. 보라~남색 밤하늘과 보름달 아래 한옥 골목이나 루프톱 위로 원근 레인이 펼쳐지고, 장르별 문(한옥 문·쇼지·커튼·창)이 닫혔다 열리며 3-2-1 카운트다운이 시작됩니다.",
+   "캐릭터 PNG를 바꾸지 않고 소매·옷자락·머리카락 끝만 바람에 흔들고, 눈은 세 단계로 깜빡입니다. 배경도 커튼·수면·잎처럼 고른 영역만 움직입니다."
+  ], "image": "assets/portfolio/game/rhythm/concept-home.webp", "alt": "홈 화면 기획 목업. 한복 캐릭터와 리듬서울 로고, 달과 N서울타워, 벚꽃", "caption": "기획 목업(Examples) — 실제 구현의 기준이 된 컨셉 이미지"},
+  {"type": "cards", "id": "stages", "nav": "무대", "variant": "tall", "eyebrow": "STAGES", "title": "장르가 곧 무대", "lead": "음악 라이브러리는 전체 + 14개 장르 탭이며, 탭과 곡의 장르에 따라 배경이 0.55초에 걸쳐 교차 전환됩니다.", "items": [
+   {"image": "assets/portfolio/game/rhythm/stage-kpop.webp", "alt": "벚꽃 루프톱 무대", "tag": "K-POP", "title": "벚꽃 루프톱", "body": "꽃잎·광채와 무대 조명의 호흡."},
+   {"image": "assets/portfolio/game/rhythm/stage-edm.webp", "alt": "한강의 네온 무대", "tag": "EDM", "title": "한강 네온 무대", "body": "프리즘과 원형 조명, 물결."},
+   {"image": "assets/portfolio/game/rhythm/stage-rnb.webp", "alt": "달빛 테라스", "tag": "R&B", "title": "달빛 테라스", "body": "흔들리는 커튼과 조명."},
+   {"image": "assets/portfolio/game/rhythm/stage-rock.webp", "alt": "붉은 누각 콘서트 무대", "tag": "ROCK", "title": "붉은 콘서트", "body": "상승하는 불씨와 조명 변화."},
+   {"image": "assets/portfolio/game/rhythm/stage-jazz.webp", "alt": "피아노 재즈 라운지", "tag": "JAZZ", "title": "재즈 라운지", "body": "샹들리에와 램프의 은은한 변화."},
+   {"image": "assets/portfolio/game/rhythm/stage-synthwave.webp", "alt": "보라색 서울 노을", "tag": "SYNTHWAVE", "title": "보라빛 노을", "body": "꽃잎과 태양의 광륜."}
+  ]},
+  {"type": "cards", "id": "characters", "nav": "캐릭터", "variant": "character", "eyebrow": "CHARACTERS", "title": "열일곱 명의 캐릭터", "lead": "한국 기본 캐릭터 6명, 봄빛 하루, 그리고 메카·이세계·아포칼립스·유럽·미국 다섯 세계의 10명. 세트를 적용하면 홈 배경과 노트·판정 패드 문양까지 바뀝니다.", "items": [
+   {"image": "assets/portfolio/game/rhythm/char-default.webp", "alt": "서울 아씨 전신", "tag": "한국 · 기본", "title": "서울 아씨", "body": "따뜻하고 또렷한 존댓말의 대표 캐릭터."},
+   {"image": "assets/portfolio/game/rhythm/char-odette.webp", "alt": "천문 시계사 오데트 전신", "tag": "유럽", "title": "천문 시계사 오데트", "body": "남색 드레스와 금색 천구의."},
+   {"image": "assets/portfolio/game/rhythm/char-iris.webp", "alt": "궤도 정비사 이리스 전신", "tag": "메카 시대", "title": "궤도 정비사 이리스", "body": "작은 체구에 거대한 정비 장갑."},
+   {"image": "assets/portfolio/game/rhythm/char-rune.webp", "alt": "별씨앗 마법사 루네 전신", "tag": "이세계", "title": "별씨앗 마법사 루네", "body": "등불을 든 꼬마 마법사."},
+   {"image": "assets/portfolio/game/rhythm/char-nyx.webp", "alt": "황야 전령 닉스 전신", "tag": "아포칼립스", "title": "황야 전령 닉스", "body": "운동형 전령."},
+   {"image": "assets/portfolio/game/rhythm/char-june.webp", "alt": "네온 롤러 준 전신", "tag": "미국", "title": "네온 롤러 준", "body": "땋은 머리의 롤러스케이터."}
+  ]},
+  {"type": "cards", "id": "systems", "nav": "시스템", "eyebrow": "NOTES & JUDGEMENT", "title": "다섯 가지 노트, 정직한 판정", "items": [
+   {"tag": "TAP", "title": "탭", "body": "색이 찬 노트가 패드에 닿을 때 한 번."},
+   {"tag": "HOLD", "title": "홀드", "body": "빈 시작 노트에서 누르고 색이 찬 종료 노트까지 유지."},
+   {"tag": "HANDOFF", "title": "레인 연결", "body": "PC는 누른 채 옆 키를 이어 누르고, 모바일은 같은 손가락으로 옆 패드로 미끄러집니다."},
+   {"tag": "×2 · ↑", "title": "더블 탭 · 릴리스", "body": "같은 레인을 다시 누르거나, 종료 순간에 정확히 뗍니다."},
+   {"tag": "JUDGE", "title": "PERFECT 55ms", "body": "PERFECT ≤55ms · GREAT ≤95ms · GOOD ≤160ms. 설정에서 ±200ms 판정 보정."},
+   {"tag": "GRADE", "title": "1,000,000점 · 꽃 9등급", "body": "콤보와 곡 길이는 달성도에 가산하지 않습니다. SSS 연꽃부터 F 매화 봉오리까지."}
+  ]},
+  {"type": "keys", "id": "controls", "nav": "조작", "eyebrow": "CONTROLS", "title": "레인별 키 배치", "groups": [
+   {"title": "플레이", "rows": [
+    {"keys": ["D", "F", "J"], "action": "3레인"},
+    {"keys": ["D", "F", "Space", "J", "K"], "action": "5레인"},
+    {"keys": ["S", "D", "F", "Space", "J", "K", "L"], "action": "7레인"}
+   ]},
+   {"title": "진행", "rows": [
+    {"keys": ["P", "Esc"], "action": "일시정지 · 계속 (재개는 카운트다운 후)"},
+    {"keys": ["R"], "action": "재시작"}
+   ]}
+  ], "note": "마우스 클릭과 판정 영역 멀티터치도 지원합니다. 터치는 시작한 레인에 귀속되어, 홀드 중 손가락이 움직여도 다른 레인을 놓치지 않습니다. 패드 아래에 실제 키가 표시됩니다."},
+  {"type": "list", "id": "songs", "nav": "수록곡", "eyebrow": "TRACKS", "title": "106곡 · 318채보", "items": [
+   "**오리지널 스테이지 6장** — 달빛의 시작, 바람의 길, 꽃의 계절, 도성의 밤, 한강의 물결, 꽃잎의 춤. 저장소의 로컬 합성 도구로 만든 데모 음악(115~130초)입니다.",
+   "**추가 컬렉션 100곡** — 봄 노래 모음 25 · J-POP 모음 25 · 겨울 뉴에이지 50. 로컬 FFT 자동 채보로 300개 채보를 만들었습니다.",
+   "화면의 아티스트 표기는 화면 참고용 메타데이터이며 실존 아티스트의 음원을 포함하지 않습니다. 음원 파일은 이 사이트에 싣지 않았습니다."
+  ]},
+  {"type": "gallery", "id": "screens", "nav": "스크린샷", "variant": "phones", "eyebrow": "SCREENSHOTS", "title": "실제 실행 화면", "lead": "실제 Windows 실행 파일의 내장 스모크 테스트가 순회하며 캡처한 화면입니다. 우하단 Development Build 표시와 닉네임·보석 수치는 검증용 값입니다.", "items": [
+   {"image": "assets/portfolio/game/rhythm/shot-play5.webp", "alt": "5레인 플레이, 달빛 테라스 배경과 PERFECT 판정", "date": "2026-10-15", "caption": "5레인 — 달빛 테라스."},
+   {"image": "assets/portfolio/game/rhythm/shot-play7.webp", "alt": "7레인 플레이 화면", "date": "2026-10-15", "caption": "7레인."},
+   {"image": "assets/portfolio/game/rhythm/shot-double.webp", "alt": "한옥 골목 5레인과 최고 가능 등급 SSS 배지, 더블 탭 안내", "date": "2026-10-28", "caption": "다양 노트 — 더블 탭과 최고 가능 등급."},
+   {"image": "assets/portfolio/game/rhythm/shot-guide.webp", "alt": "홀드 노트 튜토리얼 화면", "date": "2026-10-28", "caption": "5단계 튜토리얼 — 홀드."},
+   {"image": "assets/portfolio/game/rhythm/shot-edm.webp", "alt": "EDM 탭 곡 목록", "date": "2026-10-28", "caption": "음악 라이브러리 — EDM 탭."},
+   {"image": "assets/portfolio/game/rhythm/shot-iris.webp", "alt": "궤도 정비사 이리스 세트를 적용한 홈", "caption": "캐릭터 세트 — 이리스."},
+   {"image": "assets/portfolio/game/rhythm/shot-rune.webp", "alt": "루네 세트의 3레인 플레이와 소용돌이 문양 패드", "caption": "세트 문양 — 루네."},
+   {"image": "assets/portfolio/game/rhythm/shot-home.webp", "alt": "서울 아씨 홈 화면", "date": "2026-10-15", "caption": "홈 — 서울 아씨."}
+  ]},
+  {"type": "gallery", "id": "flowshots", "variant": "three", "eyebrow": "FLOW", "title": "흐름 한눈에 보기", "items": [
+   {"image": "assets/portfolio/game/rhythm/shot-flow.webp", "alt": "홈, 곡 목록, 곡 상세, 3·5·7레인 플레이 6컷 모음", "date": "2026-10-15", "caption": "플레이 흐름 — 홈부터 3·5·7레인까지."},
+   {"image": "assets/portfolio/game/rhythm/shot-menus.webp", "alt": "일시정지, 결과, 설정, 상점 등 6컷 모음", "date": "2026-10-15", "caption": "결과와 설정 — 일시정지·결과·상점·환경 설정."},
+   {"image": "assets/portfolio/game/rhythm/shot-labs.webp", "alt": "조작 실험 랩 6개 모드 모음", "date": "2026-10-31", "caption": "조작 실험 랩 — 본 게임과 별개의 6가지 터치 조작 프로토타입."}
+  ]},
+  {"type": "list", "id": "tech", "nav": "기술", "variant": "tech", "eyebrow": "ENGINEERING NOTES", "title": "개발자로서 강조하는 구현", "items": [
+   "**오디오 DSP 시계 판정** — `dspTime`·`PlayScheduled` 예약 재생, 일시정지 동안 음악·노트 시간 보존, 재개는 카운트다운 후 0에서",
+   "**판정·점수를 순수 C#으로 분리** — 실제 플레이와 회귀 테스트가 같은 판정 코드를 공유. 3·5·7레인에서 같은 입력의 판정 이벤트 251개가 바이트 단위로 일치",
+   "**하나의 채보로 3·5·7레인** — 3레인 원본을 마디 단위로 재분배하고, 노트·홀드 리본·터치 경계가 같은 원근 투영 좌표를 사용",
+   "**로컬 FFT 자동 채보** — 에디터 창과 CLI가 같은 엔진을 공유, 100곡 일괄 등록에서 300개 채보·143,018노트 생성(외부 AI 미사용, 초안으로 표기)",
+   "**실행 파일 내장 스모크** — 개발 빌드 인수로 실제 Player가 화면을 순회하며 검사·캡처, 숨김 창의 검은 캡처는 통과로 세지 않음",
+   "**할당 없는 SFX 풀** — AudioSource 12채널을 초기화 때만 생성, 결과 화면 측정 구간 할당 0B (개발 빌드·해당 구간 한정)",
+   "**자체 2D 리그** — 상용 리깅 도구 없이 직접 만든 TRS 계층·키 보간·uGUI 메시 렌더러"
+  ]},
+  {"type": "notice", "icon": "info", "title": "아트와 사운드 출처", "body": "캐릭터·배경·문양·곡 커버는 저장소 문서에 기록된 대로 AI 이미지 생성 도구로 제작했습니다. 효과음은 Sonniss GDC 2026 번들에서 선별했으며 라이선스 문서를 저장소에 동봉했습니다. 글꼴은 Noto Serif KR·Nanum Brush Script(SIL OFL)를 사용합니다."}
+ ],
+ "pending": [
+  "Android·iOS 실기기의 터치·오디오 지연·성능은 검증하지 않았습니다(ADB 기기 미연결).",
+  "온라인 서버·결제·온라인 랭킹은 미구현이며 로컬 Mock API까지만 있습니다. 캐릭터 음성은 대본과 재생 코드만 있고 녹음 파일은 없습니다.",
+  "자동 생성 채보는 초안이며 모든 곡을 사람이 끝까지 검수하지 않았습니다. 추가 100곡 음원의 라이선스 문서는 확인하지 못했습니다.",
+  "GitHub 원격 저장소에는 설계 문서와 공용 라이브러리만 있고 Unity 게임 소스는 포함되어 있지 않아 링크하지 않았습니다."
+ ]
+}
