@@ -268,7 +268,7 @@ a:hover .arrow,.button:hover .arrow{transform:translateX(5px)}
 .split-item:last-child .split-label{color:inherit;opacity:.8}
 .split-label{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .split-item h3{font-size:clamp(21px,2vw,27px);font-weight:700;margin-bottom:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:transform .45s var(--ease-out),border-color .3s,box-shadow .45s}
 .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 26px 50px -34px var(--glow),0 20px 40px -30px rgba(0,0,0,.4)}
 .card-body{padding:26px}
@@ -368,7 +368,7 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
 .hub-Game .exhibit{--accent:var(--accent)}
 
 /* poster hero (portrait mobile games) */
-.hero-poster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(28px,4vw,48px)}
+.hero-poster{overflow-x:clip;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(28px,4vw,48px)}
 .hero-poster .hero-title{font-size:clamp(44px,6.4vw,100px)}
 .poster{position:relative;justify-self:center;width:min(380px,82vw);margin:0}
 .poster-front,.poster-back{border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(35,43,85,.55),0 0 0 1px var(--line)}
@@ -379,6 +379,9 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
 
 /* card + gallery variants */
 .cards-square .card-media{aspect-ratio:1/1}
+.cards-square,.cards-five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cards-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards-wide{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cards-wide .card-media{aspect-ratio:16/9}
 .cards-tall{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .cards-tall .card-media{aspect-ratio:9/14}
@@ -429,6 +432,8 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
   .domain-lead{min-height:0}
   .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team{grid-template-columns:1fr}
+  .cards-four,.cards-five,.cards-wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards-square{grid-template-columns:repeat(3,minmax(0,1fr))}
   .team-mine{position:static}
 }
 @media (max-width:900px){
@@ -464,7 +469,9 @@ kbd{display:inline-block;min-width:34px;margin:2px 4px 2px 0;padding:4px 10px;bo
   .steps li::after{left:21px;top:42px}
   .keys{grid-template-columns:1fr}
   .keys th{white-space:normal}
-  .list-tech,.docs,.cards{grid-template-columns:1fr}
+  .list-tech,.docs,.cards,.cards-four,.cards-five,.cards-wide{grid-template-columns:1fr}
+  .cards-square{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards-square .card-body{padding:16px}
   .cards-character{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards-character .card-body{padding:16px}
   .button{min-height:48px;padding:10px 20px}

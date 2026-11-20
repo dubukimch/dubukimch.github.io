@@ -21,6 +21,19 @@ class Handler(SimpleHTTPRequestHandler):
             return False
         return True
 
+    def send_error(self, code, message=None, explain=None):
+        """Serve the site's 404.html for missing paths, like GitHub Pages does."""
+        page = ROOT / '404.html'
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        body = page.read_bytes()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
+
     def do_GET(self):
         if self.public_path():super().do_GET()
 
