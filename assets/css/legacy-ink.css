@@ -1,0 +1,42 @@
+/* "Ink & Signal" skin for the kept manual / architecture / PDF pages (styles.css + manuals.css).
+   Loaded last by scripts/build-portfolio.py (bridge_legacy). Only colours, surfaces and type weight change;
+   layout and content of those pages stay as they were. */
+:root{color-scheme:dark;--paper:#08080a;--white:#131317;--ink:#efe9dd;--muted:#a8a297;--line:rgba(239,233,221,.15);--accent:#35e0c8;--mint:rgba(53,224,200,.12);--radius:6px;--manual-muted:#a8a297;--manual-line:rgba(239,233,221,.15);--manual-ink:#efe9dd;--manual-accent:#35e0c8}
+html{background:#08080a;scrollbar-color:#3a3a40 #08080a}
+body{background:#08080a!important;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 50vmax at 85% 0%,rgba(53,224,200,.16),transparent 70%),radial-gradient(55vmax 55vmax at 0% 100%,rgba(95,147,255,.14),transparent 70%)}
+::selection{background:var(--accent);color:#08080a}
+h1,h2{letter-spacing:-.045em;font-weight:800}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site-header{background:rgba(8,8,10,.72)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)!important}
+.brand-mark{color:var(--accent)}
+.nav-cta,.button{border-color:rgba(239,233,221,.3);background:transparent;color:var(--ink);border-radius:999px}
+.nav-cta:hover,.button:hover{background:var(--ink);color:#08080a}
+.button.primary,.filter-bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#08080a}
+.hero-visual::before{background:rgba(53,224,200,.07);border-color:var(--line)}
+.project-search,.detailed,.verification-grid article,.system-map,.table-scroll,.suite-capture,.expand-shot,.lightbox-close,.gallery-controls button,.js .nav-toggle,.case-card,.manual-catalog article,.manual-card,.manual-toc,.manual-step,.manual-panel{background:#131317;color:var(--ink);border-color:var(--line)}
+.case-card:hover{border-color:var(--accent);box-shadow:0 24px 48px -28px rgba(53,224,200,.5)}
+.map-source a,.tags span,.evidence-tag,.window-bar,thead th,.project-symbol,.case-card[data-group] .project-symbol,.manual-product-icon,.feature-open{background:#1a1a20;color:var(--muted);border-color:var(--line)}
+.project-symbol,.case-card[data-group] .project-symbol,.manual-product-icon,.summary-strip .ui-icon,.case-title .ui-icon,.map-arrow,.map-branch{color:var(--accent)}
+.map-source a:hover,.map-identity{border-color:var(--accent)}
+.shot,.manual-evidence .shot{background:#131317}
+.feature-preview,.integration-section{background:#0e0e11!important;color:var(--ink)!important;border-color:var(--line)}
+.integration-inner p,.integration-inner .eyebrow,.integration-inner .text-link,.integration-notes p{color:var(--ink)!important}
+.integration-notes article{border-top-color:var(--line)}
+.integration-notes article>span{background:rgba(53,224,200,.14);color:var(--accent)}
+.heading-count,.case-number,.window-dots,.manual-breadcrumb,.manual-capture-date,.manual-search-tools input::placeholder{color:var(--muted)}
+.scope-note,.screen-story-copy .screen-detail{border-left-color:var(--accent)}
+dialog{background:#0e0e11;color:var(--ink);border-color:var(--line)}
+dialog::backdrop{background:rgba(4,4,6,.9)}
+input,select,textarea{color:var(--ink)}
+.manual-search-tools input{background:#131317;border-color:rgba(239,233,221,.3)}
+.case-manual-link{color:var(--accent)}
+.manual-toc a:hover,.manual-toc a[aria-current]{background:rgba(53,224,200,.14);color:var(--accent)}
+.manual-state{background:rgba(53,224,200,.12);border-color:rgba(53,224,200,.45);color:#8ff3e3}
+.manual-state.partial,.manual-state.unverified,.manual-state-partial,.manual-unverified,.manual-caution{background:rgba(255,179,71,.1);border-color:rgba(255,179,71,.45);color:#ffd08a}
+.manual-caution{border-left-color:#ffb347}
+.manual-expected{background:rgba(53,224,200,.08)}
+.manual-expected strong{color:#8ff3e3}
+code,kbd{background:rgba(239,233,221,.08);color:var(--ink)}
+@media print{:root{color-scheme:light}body::before{display:none}}
+.manual-step-number{background:var(--accent);color:#08080a}

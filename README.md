@@ -14,7 +14,9 @@ GitHub Pages는 경로 대소문자를 구분한다. 폴더 이름은 `content/p
 
 - 원본 데이터: `content/portfolio/site.json`(홈·서브 메인·내비게이션·기존 URL 리다이렉트), `content/portfolio/<Game|Industry|side-project>/<저장소명>.json`(프로젝트별 제목·요약·사실·블록·테마·미확인 항목)
 - 이미지: `content/portfolio/image-sources.json`(원본 경로·자르기·최대 폭) → `assets/portfolio/**.webp`와 `content/portfolio/image-manifest.json`
-- 디자인·동작: `assets/css/portfolio.css`, 생성된 `assets/css/portfolio-themes.css`, `assets/js/portfolio.js`(스크롤 등장·헤더·메뉴·필터·틸트·목차·라이트박스), `assets/js/portfolio-boot.js`
+- 디자인·동작: `assets/css/portfolio.css`, 생성된 `assets/css/portfolio-themes.css`, `assets/js/portfolio.js`, `assets/js/portfolio-boot.js`
+- 디자인 컨셉 "Ink & Signal"(2026-11-20 전면 개편): 먹색 바탕 위에 페이지마다 다른 강조색으로 물드는 WebGL 잉크 셰이더 배경(직접 작성한 GLSL, 라이브러리 없음), 대형 가변 폰트 타이포, 필름 그레인. 모션은 글자 단위 등장, 클립 리빌, 패럴랙스, 스크롤 속도에 반응하는 마키, 3D 틸트 인 프레임, 커서 추적 미리보기, 스포트라이트 카드, 마그네틱 버튼, View Transitions 페이지 전환이다. 프레임워크·번들러·외부 요청 없이 동작하고 `prefers-reduced-motion`에서는 모션을 끈다.
+- 기존 매뉴얼·기술 문서 페이지(`styles.css`, `manuals.css`)는 `assets/css/legacy-ink.css`를 마지막에 불러 같은 색 체계로 맞춘다(빌드가 `<head>`에 주입, 레이아웃·내용은 그대로).
 - 생성기: `scripts/build-portfolio.py`(Python 표준 라이브러리만 사용, 생성된 HTML을 커밋)
 - 기존 URL `plc-simulation.html` 등 7개는 새 경로로 이동하는 리다이렉트 페이지다. `manuals.html`, `manual-*.html`, `technical.html`, `presentation.html`과 `assets/docs`의 PDF·PPTX는 그대로 두고 새 구조로 링크를 연결한다.
 - 외부 자산과 라이선스: `LICENSES.md`
