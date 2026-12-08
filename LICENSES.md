@@ -1,31 +1,16 @@
-# 사이트에 사용한 외부 자산과 라이선스
+# 포트폴리오 자산과 출처
 
-갱신 2026-11-20. 이 사이트는 GitHub Pages 정적 호스팅에서 동작하며, 외부 CDN·웹폰트 서비스·분석 스크립트·외부 API에 접속하지 않습니다. 유료 라이선스·유료 템플릿·스톡 이미지는 사용하지 않았습니다.
+## 현재 공개 판
 
-## 사이트에 포함된 외부 자산
+- Pretendard Variable 1.3.9는 SIL Open Font License 1.1로 배포된다. 웹폰트와 함께 `assets/fonts/pretendard/LICENSE.txt`를 제공한다. [Pretendard](https://github.com/orioncactus/pretendard)
+- 홈의 건물, 도로, 전철과 보행자는 이 사이트를 위해 만든 WebGL 모형이다. 낮·노을·밤·새벽의 대체 지도는 같은 모형을 가로·세로 구도로 렌더링했다.
+- 산업 화면은 로컬 예제와 기존 포트폴리오 시연 캡처에서 선별했다. 제품과 예제 데이터를 해당 페이지에 표기했다.
+- 소리빛의 로컬 스크롤 시연과 장면 사진은 팀의 최종 제출 영상 `SORIBIT-시연영상.mp4`에서 가져왔다. 레이싱과 긴장 장면에 등장하는 영상은 제출본에 담긴 감상 예시다. 스마트팜은 기존 프로젝트 기록에서 온실 사진과 대시보드 등 필요한 영역만 추출했다.
+- 게임 페이지는 웹용으로 축소한 시연 장면, 프로토타입 아트와 편집한 키비주얼을 사용한다. 관련 출처와 크레딧은 작품별 페이지에 표기한다.
+- 영상, 썸네일과 재생은 RAKI의 YouTube 게시물을 연결해 제공한다. 동영상 원본을 이 저장소에서 재배포하지 않는다. [RAKI YouTube 채널](https://www.youtube.com/@RAKI-o1c)
 
-| 자산 | 위치 | 라이선스 | 출처 |
-|---|---|---|---|
-| Pretendard Variable 1.3.9 (글꼴) | `assets/fonts/pretendard/` | SIL Open Font License 1.1 — `assets/fonts/pretendard/LICENSE.txt` | https://github.com/orioncactus/pretendard |
-| Lucide 아이콘 (SVG 일부) | `assets/icons/lucide/` | ISC License — `assets/icons/lucide/LICENSE-Lucide.txt`, 출처 기록 `SOURCES.md` | https://lucide.dev |
+## 이전 판 자산
 
-## 빌드 도구 (사이트에 포함되지 않음)
+로컬에 보관한 Unity 3D AOS 데모의 화면 크레딧에는 © Unity Technologies Japan과 Unity-Chan License가 포함된다. [Unity-Chan License](https://unity-chan.com/contents/license_en/)
 
-| 도구 | 용도 | 라이선스 |
-|---|---|---|
-| Python 표준 라이브러리 | `scripts/build-portfolio.py`, `scripts/verify-portfolio.py`, `scripts/serve-local.py` | PSF License |
-| Pillow | `scripts/optimize-portfolio-images.py`의 WebP 리사이즈·압축 (로컬 가상환경에서만 사용) | MIT-CMU (HPND) License |
-
-자바스크립트(`assets/js/portfolio.js`)와 스타일(`assets/css/portfolio.css`)은 이 저장소에서 직접 작성했고 외부 라이브러리를 쓰지 않습니다.
-
-## 이미지 출처
-
-- `assets/portfolio/**` 의 모든 이미지는 작업공간의 각 프로젝트 저장소에 있는 실행 화면 캡처·아트를 웹용으로 줄인 것입니다. 원본 경로는 `content/portfolio/image-sources.json`에 기록되어 있습니다.
-- 산업 제품 화면은 로컬 개발 환경에서 직접 캡처했습니다. 캡처 날짜는 각 페이지 캡션에 적었습니다.
-- 게임 3종의 캐릭터·배경·UI 아트는 각 게임 저장소의 출처 기록대로 AI 이미지 생성 도구(ChatGPT/Codex 내장 이미지 생성, VARCO 3D 등)로 만든 프로토타입 에셋이며, 상용 배포 권리 확인을 뜻하지 않습니다. 게임 스크린샷에 렌더링된 서드파티 Unity 에셋(셰이더·환경·애니메이션)의 원본 파일은 배포하지 않습니다.
-- 게임 효과음(Sonniss GDC 번들)과 음원 파일은 이 사이트에 포함하지 않았습니다.
-- SORIBIT·스마트팜은 팀 프로젝트입니다. 화면 캡처와 슬라이드는 팀 저장소·프로젝트 자료에서 가져왔고, 팀원 실명·내부 서류·시험 영상 원본은 싣지 않았습니다.
-
-## 기존 문서
-
-`assets/docs/` 의 PDF·PPTX는 이전 판의 산업 포트폴리오·사용 매뉴얼·스마트팜 포트폴리오이며 그대로 보존했습니다. 매뉴얼 생성과 아이콘 출처는 `README.md`, `CONTENT_GUIDE.md`, `assets/icons/lucide/SOURCES.md`를 따릅니다.
+과거 산업 매뉴얼과 프레젠테이션은 저장소의 `assets/docs/`에 보관한다. 기존 Lucide 아이콘의 ISC 라이선스와 출처는 `assets/icons/lucide/LICENSE-Lucide.txt`와 `assets/icons/lucide/SOURCES.md`에 있다. 이전 판의 이미지 출처·크롭 기록은 `content/portfolio/`에 있다.

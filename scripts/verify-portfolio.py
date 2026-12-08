@@ -1,105 +1,81 @@
-"""Check every local link, image and anchor in the published HTML (no network).
-
-Root-absolute paths ("/Game/...") are resolved against the repository root, the same way
-https://dubukimch.github.io/ serves them; folder URLs need an index.html. Paths are
-case-sensitive like GitHub Pages. Also checks the required URL list and image alt text.
-Usage: python scripts/verify-portfolio.py
-"""
-import json
-import sys
+"""Check the exact file names, local links and publication surface of the built edition."""
+import runpy
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {'.git', '.local-preview', 'tmp', '작업진행현황', 'node_modules'}
-SITE = json.loads((ROOT / 'content/portfolio/site.json').read_text(encoding='utf-8'))
+spec = runpy.run_path(str(Path(__file__).with_name("build-portfolio.py")))
+PUBLIC = spec["PUBLIC"]
 
 
-class Collector(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.refs, self.ids, self.imgs_without_alt = [], set(), []
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.refs, self.ids, self.errors = [], set(), []
+        self.h1 = 0
+        self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if 'id' in a:
-            self.ids.add(a['id'])
-        if tag == 'a' and 'name' in a:
-            self.ids.add(a['name'])
-        for key in ('href', 'src'):
+        if tag == "h1":
+            self.h1 += 1
+        if "id" in a:
+            if a["id"] in self.ids:
+                self.errors.append(f"duplicate id {a['id']}")
+            self.ids.add(a["id"])
+        if tag == "img" and "alt" not in a:
+            self.errors.append(f"missing alt for {a.get('src')}")
+        if any(key.startswith("on") for key in a):
+            self.errors.append("inline event handler")
+        for key in ("href", "src", "poster"):
             if a.get(key):
-                self.refs.append((tag, a[key]))
-        if a.get('srcset'):
-            for part in a['srcset'].split(','):
-                self.refs.append((tag, part.strip().split(' ')[0]))
-        if tag == 'img' and 'alt' not in a:
-            self.imgs_without_alt.append(a.get('src'))
+                self.refs.append(a[key])
+        self.refs.extend(item.strip().split()[0] for item in a.get("srcset", "").split(",") if item.strip())
+        self.refs.extend(spec["CSS_URL"].findall(a.get("style", "")))
 
 
-def exact_exists(path):
-    """Case-sensitive existence check (Windows file systems are case-insensitive)."""
-    try:
-        rel = path.resolve().relative_to(ROOT.resolve())
-    except ValueError:
-        return False
-    current = ROOT
-    for part in rel.parts:
-        if not current.is_dir() or part not in {p.name for p in current.iterdir()}:
-            return False
-        current = current / part
-    return True
-
-
-def target_file(page, ref):
-    parts = urlsplit(ref)
-    path = unquote(parts.path)
-    if not path:
-        return page, parts.fragment
-    base = ROOT if path.startswith('/') else page.parent
-    target = (base / path.lstrip('/'))
-    if path.endswith('/') or (exact_exists(target) and target.is_dir()):
-        target = target / 'index.html'
-    return target, parts.fragment
-
-
-def main():
-    pages = sorted(p for p in ROOT.rglob('*.html') if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS))
-    parsed = {}
-    for page in pages:
-        c = Collector()
-        c.feed(page.read_text(encoding='utf-8', errors='replace'))
-        parsed[page] = c
-    problems, checked = [], 0
-    for page, c in parsed.items():
-        rel = page.relative_to(ROOT).as_posix()
-        for src in c.imgs_without_alt:
-            problems.append(f'{rel}: <img> without alt ({src})')
-        for tag, ref in c.refs:
-            if ref.startswith(('http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:')):
+def verify():
+    if not (PUBLIC / "index.html").is_file():
+        raise SystemExit("Build the public edition with python scripts/build-portfolio.py first")
+    files = {p.relative_to(PUBLIC).as_posix() for p in PUBLIC.rglob("*") if p.is_file()}
+    by_page = {f: Page((PUBLIC / f).read_text(encoding="utf-8")) for f in files if f.endswith(".html")}
+    main_pages = {u.lstrip("/") + "index.html" for u in spec["page_urls"]()} | {"404.html"}
+    extras = {"favicon.ico", ".nojekyll", "sitemap.xml", "assets/fonts/pretendard/LICENSE.txt"}
+    html_allowed = main_pages | set(spec["ALIASES"]) | {"Game/dokebi-punch-fight/index.html"}
+    errors = []
+    seen = 0
+    for name in files:
+        if name in html_allowed or name in extras:
+            continue
+        if not spec["reviewed_asset"](name):
+            errors.append(f"unexpected public file: {name}")
+    for missing in (main_pages | set(spec["ALIASES"]) | extras) - files:
+        errors.append(f"missing file: {missing}")
+    for name, page in sorted(by_page.items()):
+        errors.extend(f"{name}: {error}" for error in page.errors)
+        if name in main_pages and page.h1 != 1:
+            errors.append(f"{name}: expected one h1")
+        for ref in page.refs:
+            url = urlsplit(urljoin("/" + name, ref))
+            if url.netloc:
+                if url.scheme != "https" or url.hostname not in {
+                    "dubukimch.github.io", "www.youtube.com", "i.ytimg.com"
+                }:
+                    errors.append(f"{name}: unapproved external URL {ref}")
                 continue
-            checked += 1
-            target, fragment = target_file(page, ref)
-            if not exact_exists(target):
-                problems.append(f'{rel}: missing {ref}')
+            if url.scheme == "data":
                 continue
-            if fragment and target.suffix == '.html':
-                ids = parsed[target].ids if target in parsed else set()
-                if fragment not in ids:
-                    problems.append(f'{rel}: missing anchor {ref}')
-    required = ['index.html', '404.html'] + [f'{s["slug"]}/index.html' for s in SITE['sections']]
-    required += [f'{s["slug"]}/{p}/index.html' for s in SITE['sections'] for p in s['projects']]
-    for path in required:
-        if not exact_exists(ROOT / path):
-            problems.append(f'required page missing: {path}')
-    if not (ROOT / '.nojekyll').is_file():
-        problems.append('.nojekyll missing')
-    print(f'{len(pages)} HTML files, {checked} local references, {len(required)} required pages')
-    if problems:
-        print('\n'.join(problems))
-        sys.exit(1)
-    print('OK: no broken local links, images or anchors')
+            path = unquote(url.path).lstrip("/")
+            target = path + "index.html" if url.path.endswith("/") else path
+            seen += 1
+            if target not in files:
+                errors.append(f"{name}: missing or wrong letter case: {ref}")
+            elif url.fragment and target in by_page and unquote(url.fragment) not in by_page[target].ids:
+                errors.append(f"{name}: missing anchor: {ref}")
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"OK: {len(main_pages)-1} pages + 404, {seen} local references, {len(files)} public files")
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    verify()

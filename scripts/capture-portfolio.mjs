@@ -2,27 +2,29 @@
 // report console errors, failed requests and horizontal overflow. No npm packages: it drives
 // a locally installed Chrome/Edge through the DevTools protocol (Node 22+ global WebSocket).
 // Usage: node scripts/capture-portfolio.mjs [baseUrl] [outDir]
-//   (start `python scripts/serve-local.py --port 5190` first)
+//   (run the public edition in Docker first)
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const base = process.argv[2] || 'http://127.0.0.1:5190';
-const out = process.argv[3] || '.local-preview/2026-11-20';
+const out = process.argv[3] || '.local-preview/screens';
 mkdirSync(out, { recursive: true });
 const browsers = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'];
 const exe = browsers.find(existsSync);
-const pages = ['/', '/Game/', '/Game/dokebi-punch-fight/', '/Game/dokebi-punch-aos/', '/Game/Rythm2D_Game/', '/Industry/', '/Industry/PLC_Simulation/', '/Industry/IIoT.Gateway.Solution/', '/Industry/TwinForge/', '/Industry/OEEAnalyzer/', '/Industry/DataNexus-Analytics/', '/Industry/industrial-ai-assistant/', '/Industry/Industrial.AssetHub/', '/side-project/', '/side-project/SORIBIT/', '/side-project/smart-farm/', '/no-such-page/', '/game/', '/plc-simulation.html'];
+const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+if (!pages.length) throw Error('No public pages found in sitemap.xml');
 const viewports = [{ name: 'desktop', width: 1440, height: 900, mobile: false, scale: 0.6 }, { name: 'mobile', width: 390, height: 844, mobile: true, scale: 1 }];
 
-const port = 9333;
-const proc = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${join(tmpdir(), 'portfolio-capture-profile')}`, '--force-prefers-reduced-motion', '--hide-scrollbars', '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const profile = mkdtempSync(join(tmpdir(), 'portfolio-capture-'));
+const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--force-prefers-reduced-motion', '--hide-scrollbars', '--no-first-run', 'about:blank'], { stdio: 'ignore', windowsHide: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {
   for (let i = 0; i < 50; i += 1) {
-    try { const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); const t = list.find((x) => x.type === 'page'); if (t) return t.webSocketDebuggerUrl; } catch { /* starting */ }
+    try { const port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split(/\s+/)[0]; const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); const t = list.find((x) => x.type === 'page'); if (t) return t.webSocketDebuggerUrl; } catch { /* starting */ }
     await sleep(200);
   }
   throw new Error('browser did not start');
@@ -71,3 +73,4 @@ const bad = report.filter((r) => r.broken.length || r.overflow > 0 || r.errors.l
 console.log(`${report.length} captures → ${out}; problems: ${bad.length}`);
 for (const r of bad) console.log(JSON.stringify(r));
 ws.close(); proc.kill();
+if (bad.length) process.exitCode = 1;

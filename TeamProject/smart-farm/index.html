@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17222c">
+  <title>Smart Grow | 모형 온실과 연결한 3D 웹 · RAKI</title>
+  <meta name="description" content="조명과 급수 장치를 한눈에 찾을 수 있도록, 실제 온실의 배치를 웹으로 옮겼습니다. 장비별 센서 차트와 3D 온실을 한 화면 경험으로 묶은 스마트팜 팀 프로젝트입니다.">
+  <link rel="stylesheet" href="/TeamProject/journal.css">
+  <script defer src="/TeamProject/journal.js"></script>
+  <link rel="stylesheet" href="/TeamProject/farm-story.css">
+  <script defer src="/TeamProject/farm-story.js"></script>
+</head>
+<body class="farm">
+  <a href="#main" class="skip">본문으로 바로가기</a>
+  <header class="top"><div class="wrap">
+    <a href="/TeamProject/smart-farm/" class="wordmark"><span class="sg-mark" aria-hidden="true">SG</span>Smart Grow</a>
+    <nav aria-label="포트폴리오 분야">
+      <a href="/">Home</a><a href="/Industry/">Industry</a><a href="/TeamProject/" aria-current="true">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <div class="trail"><a href="/TeamProject/">Team Projects</a><span aria-hidden="true">/</span><span lang="en">Smart Grow</span></div>
+    <section class="grow-story" id="tour" data-tour aria-label="스마트팜 전시 스크롤 시연">
+      <div class="grow-pin">
+        <header class="grow-title"><div><h1 lang="en">Smart <em>Grow.</em></h1><span>모형 온실과 디지털 트윈</span></div><a href="#model">사례 본문으로 ↓</a></header>
+        <div class="grow-stage">
+          <article class="grow-scene scene-greenhouse" data-scene="0" id="grow-scene-1" aria-labelledby="grow-title-1">
+            <div class="grow-copy"><span class="scene-step">실물 전시</span>
+              <h2 id="grow-title-1">모형과 화면을<br> 나란히 놓다.</h2>
+              <p>온실 앞 노트북을 들여다보면 같은 통로가 3D로 펼쳐집니다. 실물 장비와 화면 속 위치를 한자리에서 비교한 팀의 전시입니다.</p>
+            </div>
+            <figure class="grow-media"><div class="photo-mount"><img src="/TeamProject/media/greenhouse.webp" width="675" height="667" alt="조명이 켜진 모형 온실과 노트북의 3D 온실" fetchpriority="high"></div><figcaption>전시장에서 촬영한 모형 온실과 3D 온실 화면</figcaption></figure>
+          </article>
+          <article class="grow-scene scene-hardware" data-scene="1" id="grow-scene-2" aria-labelledby="grow-title-2">
+            <div class="grow-copy"><span class="scene-step">센서·구동부</span>
+              <h2 id="grow-title-2">측정하는 장치,<br> 움직이는 장치.</h2>
+              <p>프레임 안에는 온습도와 토양 수분을 읽는 센서가 있습니다. LED와 서보는 반대 방향으로 제어 명령을 받습니다.</p>
+            </div>
+            <figure class="grow-media"><div class="photo-mount"><img src="/TeamProject/media/farm-hardware.webp" width="581" height="582" alt="온실 프레임과 보드를 나란히 촬영한 배선 사진"></div><figcaption>온실 프레임과 센서·구동부의 배선</figcaption></figure>
+          </article>
+          <article class="grow-scene scene-chart" data-scene="2" id="grow-scene-3" aria-labelledby="grow-title-3">
+            <div class="grow-copy"><span class="scene-step">센서 차트</span>
+              <h2 id="grow-title-3">측정값을<br> 시간으로 읽다.</h2>
+              <p>장비에서 받은 값을 웹에서 온도·습도·토양 수분·이산화탄소로 나눠 봅니다. 전시 자료에 담긴 차트 구성 예시입니다.</p>
+            </div>
+            <figure class="grow-media"><div class="photo-mount"><img src="/TeamProject/media/farm-dashboard.webp" width="598" height="526" alt="온도·습도·토양 수분·이산화탄소의 차트를 보여 주는 전시 대시보드"></div><figcaption>웹 대시보드 · 팀 발표에 사용한 차트 구성 예시</figcaption></figure>
+          </article>
+          <article class="grow-scene scene-space" data-scene="3" id="grow-scene-4" aria-labelledby="grow-title-4">
+            <div class="grow-copy"><span class="scene-step">3D 장비 선택</span>
+              <h2 id="grow-title-4">온실 안에서<br> 장비를 고르다.</h2>
+              <p>3D 통로에서 장비 목록을 열어 위치를 확인합니다. Unity에서 선택한 장비를 Blazor의 웹 제어 창으로 이어 주는 부분을 맡았습니다.</p>
+            </div>
+            <figure class="grow-media"><div class="photo-mount"><img src="/TeamProject/media/farm-visual.webp" width="581" height="274" alt="토마토가 자라는 가상 온실 통로와 화면 위에 열린 장비 목록"></div><figcaption>Unity WebGL · 온실 안에서 열린 실제 장비 목록</figcaption></figure>
+          </article>
+        </div>
+        <div class="grow-control-strip"><div class="grow-steps" role="group" aria-label="전시 장면 선택"><button type="button" aria-controls="grow-scene-1" aria-pressed="true" data-step="0">실물 전시</button><button type="button" aria-controls="grow-scene-2" aria-pressed="false" data-step="1">센서·구동부</button><button type="button" aria-controls="grow-scene-3" aria-pressed="false" data-step="2">센서 차트</button><button type="button" aria-controls="grow-scene-4" aria-pressed="false" data-step="3">3D 장비 선택</button></div>
+          <p class="grow-hint">스크롤하거나 장면을 선택하세요.</p>
+        </div>
+      </div>
+    </section>
+    <dl class="facts"><div><dt>팀</dt><dd>팀 저장소 참여자 3인</dd></div><div><dt>프로젝트 기간</dt><dd>2024년 4월–10월</dd></div><div><dt>내 역할</dt><dd>웹 · Unity 연동과 장치 제어 예제</dd></div></dl>
+    <div class="reading"><nav class="contents" aria-label="사례 목차"><span>이 기록에서</span><a href="#model">모형과 화면</a><a href="#path">두 방향의 데이터 흐름</a><a href="#people">협업과 내 역할</a><a href="#outcome">시연 결과</a><a href="#later">개인 후속 작업</a></nav>
+      <div class="text"><section id="model"><h2>실제 장비를 화면에서 찾는 법</h2>
+<p>온도와 습도, 토양 수분을 보여 주는 차트만으로는 어느 장비가 어디에 있는지 알기 어렵습니다. 팀은 센서와 조명을 설치한 모형을 만들고, 웹에서 3D 온실을 열어 장비를 고르는 흐름을 설계했습니다.</p>
+<figure><div class="plate"><img src="/TeamProject/media/farm-visual.webp" width="581" height="274" alt="토마토 온실 안에서 조명, 온습도, 토양 수분 등의 장비 목록을 연 Unity 화면" loading="lazy"></div><figcaption>2024년 발표 자료 · 가상 온실 안에서 열어 본 장비 목록.</figcaption></figure>
+</section>
+<section id="path"><h2>센서값은 읽고, 명령은 보낸다</h2><p>서로 반대 방향인 두 흐름을 나눠 보면 팀의 구현 경계가 분명해집니다. 웹 화면에서 차트를 여는 동작과 장비에 명령을 보내는 동작에는 서로 다른 확인이 필요합니다.</p><div class="flow-board" aria-label="관찰과 제어 경로">
+  <div class="flow-row"><strong>관찰</strong><ol><li>온실 센서</li><li>장비 중계</li><li>웹 차트</li></ol></div>
+  <div class="flow-row return"><strong>제어</strong><ol><li>3D 장비 선택</li><li>웹 제어 창</li><li>장치 명령</li></ol></div>
+</div><dl class="evidence-list"><div><dt>관찰 · 장비에서 화면으로</dt><dd>센서가 온도·습도 같은 값을 만들면 장비 중계 계층을 거쳐 웹이 표시할 수 있는 형태로 들어옵니다. 화면은 여러 단위를 한 그래프에 겹치지 않고 종류별로 분리합니다.</dd></div><div><dt>조작 · 화면에서 장비로</dt><dd>가상 온실에서 조명이나 급수 장치를 고르면 Blazor의 제어 창이 열립니다. 장비 제어 예제에서는 선택한 장치에 보낼 명령을 MQTT 메시지로 전달합니다.</dd></div><div><dt>분담 · 서로 만나는 지점</dt><dd>Raspberry Pi 중간 서버의 장치 탐색과 메시지 발행은 팀원이 맡았습니다. 저는 Arduino의 센서·구동부 예제와 웹 쪽 장비 목록, Unity에서 웹 제어 창으로 넘어가는 연결을 맡았습니다.</dd></div></dl></section>
+<section id="people"><h2>중간 서버와 화면 사이</h2>
+<p>팀원이 Raspberry Pi에서 장비를 찾고 메시지를 중계하는 서버를 개발했습니다. 저는 센서·구동부 예제를 작성하고, 장비를 고르고 조작하는 화면을 연결했습니다.</p><dl class="role-list"><div><dt>팀의 결과</dt><dd>모형 온실, 장비 중계 서버, 웹 대시보드와 가상 온실을 제작했습니다. 발표 자료에 각 센서와 프레임의 제작 과정을 담았습니다.</dd></div><div><dt>내 역할 · 웹</dt><dd>Blazor 앱에서 Unity WebGL을 여는 연동을 팀 저장소에 올렸습니다. 개인 구현에서는 장비 목록과 센서 차트를 만들고, 가상 온실의 버튼으로 웹 제어 창을 열도록 연결했습니다.</dd></div><div><dt>내 역할 · 장치</dt><dd>Arduino의 온습도 센서와 서보 동작을 시험하는 예제, MQTT로 LED를 제어하는 예제를 구현했습니다.</dd></div></dl>
+</section>
+<section id="outcome"><h2>센서 값에서 온실 안쪽까지</h2>
+<p>팀의 전시 화면에는 온도·습도·토양 수분·이산화탄소 차트와 3D 온실의 장비 목록이 담겼습니다. 모형 옆 노트북에서 가상 온실을 함께 보여 주어, 방문자가 물리 장치와 화면 속 위치를 대조할 수 있게 했습니다.</p>
+<figure><div class="plate"><img src="/TeamProject/media/farm-dashboard.webp" width="598" height="526" alt="온도, 습도, 토양 수분과 이산화탄소 값의 추이를 나눠 보여 주는 Smart Grow 대시보드" loading="lazy"></div><figcaption>2024년 발표 자료 · 차트의 구성 예시. 표시값의 실측 여부는 기록에 남아 있지 않습니다.</figcaption></figure>
+</section>
+<section id="later"><h2>팀 과제 이후의 운영 화면</h2>
+<p>2026년 9월 개인 후속 개발에서는 장비 메시지를 서버가 받아 웹 대시보드와 3D 페이지에 전달하도록 정리했습니다. 샘플 센서 값으로 차트가 갱신되는 것과 웹에서 장비를 등록하는 동작을 브라우저로 확인했습니다.</p>
+<dl class="evidence-list"><div><dt>2024 · 팀 전시</dt><dd>모형 프레임과 배선, 웹 차트, 3D 장비 목록은 발표 자료에 각각 남아 있습니다. 전시 사진으로 장비와 화면의 배치를 확인할 수 있습니다.</dd></div><div><dt>2026 · 개인 후속 구현</dt><dd>센서 데이터를 서버에서 받아 각 웹 화면에 전달하는 방식을 도입했습니다. 여러 화면이 같은 값을 볼 수 있도록 서버가 메시지 연결을 맡고 브라우저는 갱신된 값을 구독합니다.</dd></div><div><dt>확인한 동작</dt><dd>9월 작업 기록에서 온도·습도·토양 수분 샘플을 전달하고 대시보드의 지표와 차트가 갱신된 것을 확인했습니다. 장비 등록 폼을 통해 새 항목을 추가하는 흐름도 확인했습니다.</dd></div><div><dt>다음 현장 검증</dt><dd>모형의 실제 장비별 메시지와 장시간 동작, 센서 정확도, 최신 3D 빌드로 수신값이 반영되는지는 추가 검증 항목으로 남아 있습니다.</dd></div></dl>
+<div class="result"><strong>검증 범위</strong><p>이 후속 검증은 샘플 데이터를 사용했습니다. 실제 온실의 장비를 연결한 장기 운전과 센서 정확도 측정은 별도의 현장 검증 항목입니다.</p></div>
+</section>
+        <a href="/TeamProject/SORIBIT/" class="next-case">다른 팀 프로젝트 · SORIBIT <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><div class="wrap"><span>RAKI · Team Projects</span><a href="/">포트폴리오 홈으로</a></div></footer>
+</body>
+</html>

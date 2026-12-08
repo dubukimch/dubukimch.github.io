@@ -7,13 +7,14 @@ import time
 from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=ROOT/'.local-preview'/'public'
 
 
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.pdf': 'application/pdf', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation'}
 
     def __init__(self,*args,**kwargs):
-        super().__init__(*args,directory=str(ROOT),**kwargs)
+        super().__init__(*args,directory=str(PUBLIC),**kwargs)
 
     def public_path(self):
         if any(part.startswith('.') for part in unquote(urlsplit(self.path).path).split('/') if part):
@@ -23,7 +24,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def send_error(self, code, message=None, explain=None):
         """Serve the site's 404.html for missing paths, like GitHub Pages does."""
-        page = ROOT / '404.html'
+        page = PUBLIC / '404.html'
         if code != 404 or not page.is_file():
             return super().send_error(code, message, explain)
         body = page.read_bytes()
@@ -43,9 +44,9 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Referrer-Policy','no-referrer')
+        self.send_header('Referrer-Policy','strict-origin-when-cross-origin')
         self.send_header('X-Frame-Options','DENY')
-        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
         super().end_headers()
 
     def log_message(self,*args):
@@ -61,6 +62,8 @@ def main():
     stop=stage/f'{args.port}.stop'
     if args.stop:
         stop.touch();print('Requested shutdown of this portfolio preview.');return
+    if not (PUBLIC/'index.html').is_file():
+        parser.error('Run python scripts/build-portfolio.py first.')
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     stop.unlink(missing_ok=True)
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
