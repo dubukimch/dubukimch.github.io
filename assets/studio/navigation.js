@@ -5,7 +5,17 @@
   function nameStills(event) {
     const transition = event.viewTransition;
     if (!transition) return;
-    if (reduce.matches) { transition.skipTransition(); return; }
+    // The outgoing transition's ready promise rejects as the browser hides the page.
+    transition.ready.catch(() => {});
+    if (reduce.matches) {
+      transition.skipTransition();
+      return;
+    }
+    const from = event.type === 'pagereveal' && window.navigation?.activation?.from?.url;
+    if (from && new URL(from).pathname === '/' && /^\/(Industry|TeamProject|Game|Vedio)\/$/.test(location.pathname)) {
+      transition.types?.add('city-arrival');
+      return;
+    }
     const tagged = [], names = new Set();
     for (const image of document.querySelectorAll('main img')) {
       if (tagged.length === 3) break;
@@ -19,7 +29,8 @@
       names.add(name);tagged.push(image);
       image.style.viewTransitionName = name;
     }
-    transition.finished.finally(()=>{for (const image of tagged) image.style.removeProperty('view-transition-name');});
+    const clearNames = () => { for (const image of tagged) image.style.removeProperty('view-transition-name'); };
+    transition.finished.then(clearNames, clearNames);
   }
   window.addEventListener('pageswap',nameStills);
   window.addEventListener('pagereveal',nameStills);

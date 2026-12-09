@@ -5,6 +5,10 @@
   ::view-transition-new(root) { animation: page-enters .30s ease-out both; }
   @keyframes page-leaves { to { opacity: 0; translate: 0 -5px; } }
   @keyframes page-enters { from { opacity: 0; translate: 0 8px; } }
+  :root:active-view-transition-type(city-arrival)::view-transition-old(root) { animation: city-recedes .27s ease-out both; }
+  :root:active-view-transition-type(city-arrival)::view-transition-new(root) { animation: district-settles .32s cubic-bezier(.18,.75,.29,1) both; }
+  @keyframes city-recedes { to { opacity: 0; scale: 1.06; } }
+  @keyframes district-settles { from { opacity: 0; scale: 1.025; } }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s; }

@@ -12,7 +12,9 @@
     tri(a,b,c,color){
       const n=unit(cross(sub(b,a),sub(c,a))),base=color.color ?? color;
       const shade=typeof base==="string"?rgb(base):base;
-      for(const p of [a,b,c])this.data.push(...p,...n,...shade,color.glow||0,color.strength??1);
+      // Positive channels emit light, negative channels select a painted material.
+      const channel=color.glow||-(color.finish||0);
+      for(const p of [a,b,c])this.data.push(...p,...n,...shade,channel,color.strength??1);
     }
     quad(a,b,c,d,color){this.tri(a,b,c,color);this.tri(a,c,d,color)}
     // Profile vertices run clockwise, looking down. Horizontal tops always face the light.
@@ -66,12 +68,26 @@
   const colorFS = `precision highp float;
     varying vec3 tone, norm, world;
     varying vec2 surface;
-    uniform sampler2D shadeMap;
+    uniform sampler2D shadeMap, surfaceAtlas;
     uniform vec3 sun, eye, shadowSun, shadowRight, shadowUp, ambient, direct, air;
     uniform float opacity, night, texel;
     float shadow(vec2 uv, float depth){
       vec2 sampleDepth=texture2D(shadeMap,uv).rg;
       return step(depth,sampleDepth.r+sampleDepth.g/255.);
+    }
+    vec3 paintedSurface(vec3 base, vec3 n){
+      if(surface.x>-.5)return base;
+      float index=-surface.x-1.;
+      vec2 tile=vec2(mod(index,2.),floor(index*.5));
+      vec3 axis=abs(n);
+      vec2 plane=axis.y>.62 ? world.xz : (axis.x>axis.z ? world.zy : world.xy);
+      float repeatScale=index<.5 ? .41 : (index<1.5 ? .58 : (index<2.5 ? .46 : .70));
+      // Mirror across each repeat to filter continuously, including in the distance.
+      vec2 mirrored=1.-abs(mod(plane*repeatScale,2.)-1.);
+      vec2 uv=tile*.5+mix(vec2(.004),vec2(.496),mirrored);
+      float value=dot(texture2D(surfaceAtlas,uv).rgb,vec3(.2126,.7152,.0722));
+      float relief=clamp((value-128./255.)*2.,-.36,.36);
+      return base*(1.+relief*(index<.5 ? .83 : .64));
     }
     void main(){
       if(opacity<.999) {
@@ -80,19 +96,20 @@
       }
       if(surface.x>3.5 && surface.x<4.5){
         float falloff=smoothstep(.02,1.,surface.y);
-        gl_FragColor=vec4(tone*.36*falloff*falloff*night,1.);
+        gl_FragColor=vec4(tone*(.15*falloff+.29*falloff*falloff*falloff)*night,1.);
         return;
       }
       vec3 n=normalize(norm);
       vec2 uv=vec2(dot(world,shadowRight),dot(world,shadowUp))/72.+.5;
       float facing=max(0.,dot(n,sun));
       float depth=.5-dot(world,shadowSun)/160.-.00040-.00085*(1.-max(0.,dot(n,shadowSun)));
-      float d=1.30*texel;
-      float light=.25*(shadow(uv+vec2(d,d),depth)+shadow(uv+vec2(-d,d),depth)
+      float d=mix(1.94,1.18,shadowSun.y)*texel;
+      float light=.20*(shadow(uv,depth)+shadow(uv+vec2(d,d),depth)+shadow(uv+vec2(-d,d),depth)
                       +shadow(uv+vec2(d,-d),depth)+shadow(uv-vec2(d,d),depth));
       if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))light=1.;
       float skyView=.79+.21*max(0.,n.y);
-      vec3 lit=tone*(ambient*skyView + direct*facing*mix(.13,1.,light));
+      float contact=(1.-abs(n.y))*(1.-smoothstep(.58,1.54,world.y));
+      vec3 lit=paintedSurface(tone,n)*(ambient*(skyView-.075*contact)+direct*facing*mix(.13,1.,light));
       if(surface.x>.5){
         vec3 emission=vec3(1.,.70,.32);
         if(surface.x>1.5)emission=vec3(1.,.86,.60);
@@ -101,9 +118,14 @@
         // Tiny variations in room temperatures leave broad lit facades legible.
         float warmth=.94+.06*sin(world.x*.90+world.z*.7);
         float levels=clamp(night*surface.y,0.,1.);
+        bool glass=surface.x<1.5||surface.x>4.5;
+        if(glass){
+          float glint=pow(max(dot(n,normalize(sun+eye)),0.),12.);
+          lit+=direct*glint*light*.22*(1.-night);
+        }
         lit=mix(lit,emission*warmth,levels);
       }
-      float haze=.16*smoothstep(13.,42.,-dot(world,eye));
+      float haze=mix(.21,.13,night)*smoothstep(10.,41.,-dot(world,eye));
       gl_FragColor=vec4(mix(lit,air,haze),1.);
     }`;
 
@@ -111,7 +133,7 @@
     sun:unit([-.54,.99,.49]), ambient:[.63,.67,.72], direct:[.53,.48,.41],
     night:0, sky:[.77,.84,.86]
   };
-  function engine(canvas){
+  function engine(canvas,onMaterialReady){
     const gl=canvas.getContext("webgl",{antialias:true,alpha:false,powerPreference:"low-power",preserveDrawingBuffer:false});
     if(!gl)return null;
     function program(fragment){
@@ -125,7 +147,7 @@
       if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
       const uniforms={};
       for(const key of ["right","up","eye","move","scale","offset","rotation","sun","shadowSun","shadowRight",
-                         "shadowUp","ambient","direct","air","opacity","night","texel","shadeMap"]){
+                         "shadowUp","ambient","direct","air","opacity","night","texel","shadeMap","surfaceAtlas"]){
         uniforms[key]=gl.getUniformLocation(pr,key);
       }
       return {pr,uniforms,attrs:["position","normal","pigment","material"].map(k=>gl.getAttribLocation(pr,k))};
@@ -143,6 +165,31 @@
     gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,size,size);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)return null;
+    const atlas=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlas);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));
+    for(const dir of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,dir,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.activeTexture(gl.TEXTURE0);
+    const artwork=new Image();
+    artwork.onload=()=>{
+      if(gl.isContextLost() || artwork.width!==artwork.height || artwork.width>gl.getParameter(gl.MAX_TEXTURE_SIZE))return;
+      gl.activeTexture(gl.TEXTURE1);
+      try{
+        gl.bindTexture(gl.TEXTURE_2D,atlas);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,artwork);
+        if((artwork.width&(artwork.width-1))===0){
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        }
+        canvas.dataset.materials="ready";
+      }catch{
+        // The neutral pixel keeps the original pigments when image uploads are unavailable.
+        return;
+      }finally{gl.activeTexture(gl.TEXTURE0)}
+      onMaterialReady?.();
+    };
+    artwork.src="/assets/studio/city-materials.webp";
     function uploadBuffer(data){
       const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
@@ -207,6 +254,7 @@
         gl.uniform3fv(u.sun,sky.sun);gl.uniform3fv(u.ambient,sky.ambient);gl.uniform3fv(u.direct,sky.direct);
         gl.uniform3fv(u.air,sky.sky);gl.uniform1f(u.night,sky.night);gl.uniform1f(u.texel,1/size);
         gl.uniform3fv(u.shadowSun,shadowSun);gl.uniform3fv(u.shadowRight,shadowRight);gl.uniform3fv(u.shadowUp,shadowUp);
+        gl.uniform1i(u.surfaceAtlas,1);
         gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(u.shadeMap,0);draw(lighting,parts);
         if(sky.night>.002){
           gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);

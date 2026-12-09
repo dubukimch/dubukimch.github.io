@@ -27,13 +27,28 @@
     [[-2.4,4,-1.1],[2.4,4,-1.1],[2.9,1.85,1.4]]
   ];
   const rims=[[4.4,3.4],[3.95,3.15],[4.25,3.5],[3.7,3.05]];
+  // Local points of interest: the works entrance, greenhouse, wheel hub and cinema screen.
+  const entrances = [
+    {point:[.89,1.16,1.44], paper:"#c83b27"},
+    {point:[.85,1.68,1.31], paper:"#f4f3ec"},
+    {point:[-.72,3.65,-.05], paper:"#eeeae1"},
+    {point:[0,2.67,-.885], paper:"#19131c"}
+  ];
+  const entryDuration=620;
+  const entryTint=.66;
   const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2], clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   let engine=null;
-  try{engine=window.ParkArt.engine(canvas)}catch{ /* Rendered city views provide the same destinations. */ }
+  try{engine=window.ParkArt.engine(canvas,request)}catch{ /* Rendered city views provide the same destinations. */ }
   let positions,parts=[],props=[],mobile=null,width=1,height=1,density=1,sceneVisible=true,frame=0,last=0,elapsed=0;
   let aim=0,yaw=0,dragYaw=0,pointerY=0,zoom=1,scale=1,scroll=0,pause=reduce.matches,drag=null;
+  let entry=null;
   const more=map.querySelector("[data-zoom='in']"),less=map.querySelector("[data-zoom='out']"),motion=map.querySelector("[data-motion]");
+  const mast=document.querySelector(".mast");
   const reset=()=>{width=map.clientWidth;height=map.clientHeight;density=Math.min(devicePixelRatio||1,1.65);
+    if(entry){
+      if(width!==entry.width||height!==entry.height)finishEntry();
+      return;
+    }
     if(canvas.width!==Math.round(width*density)||canvas.height!==Math.round(height*density)){canvas.width=Math.round(width*density);canvas.height=Math.round(height*density)}
     if(mobile!==small.matches){
       mobile=small.matches;positions=window.ParkModel.layout(mobile);zoom=scale=1;dragYaw=yaw=aim=pointerY=0;
@@ -98,6 +113,80 @@
     const pixels=(engine?fit:Math.max(fit,width/(mobile?36:76),height/(mobile?60:40)))*scale;
     return {right:[ca,0,-sa],up:[-sa*se,ce,-ca*se],eye:[sa*ce,se,ca*ce],scale:[2*pixels/width,2*pixels/height],offset:[0,-(mobile?1.04:1.32)*2*pixels/height],pixels}
   }
+  function finishEntry(){
+    if(!entry||entry.navigating)return;
+    entry.navigating=true;
+    cancelAnimationFrame(entry.frame);
+    clearTimeout(entry.deadline);
+    map.style.setProperty("--entry-cover",String(entryTint));
+    location.assign(entry.url);
+  }
+  function clearEntry(){
+    if(!entry)return;
+    cancelAnimationFrame(entry.frame);
+    clearTimeout(entry.deadline);
+    entry=null;
+    map.classList.remove("city-entering");
+    document.body.classList.remove("city-leaving");
+    for(const property of ["--entry-paper","--entry-cover","--entry-depth","--entry-transform"]){
+      map.style.removeProperty(property);
+    }
+    last=0;
+    reset();
+  }
+  function paintEntry(now){
+    if(!entry||entry.navigating)return;
+    const progress=clamp((now-entry.started)/entryDuration,0,1);
+    // Early travel is legible; the final approach accelerates into the landmark.
+    const travel=.24*progress+.76*progress**2.5;
+    const magnification=1+(entry.magnification-1)*travel;
+    const [shiftX,shiftY]=entry.shift.map(value=>value*travel);
+    const c=entry.camera;
+    if(engine){
+      engine.paint(parts,{
+        ...c,
+        scale:c.scale.map(value=>value*magnification),
+        offset:[c.offset[0]*magnification+shiftX,c.offset[1]*magnification+shiftY]
+      },elapsed,entry.light);
+    }else{
+      const x=shiftX*entry.width/2,y=-shiftY*entry.height/2;
+      map.style.setProperty("--entry-transform",`translate(${x}px,${y}px) scale(${magnification})`);
+    }
+    const cover=clamp((progress-.60)/.40,0,1);
+    map.style.setProperty("--entry-cover",String(entryTint*cover*cover*(3-2*cover)));
+    map.style.setProperty("--entry-depth",String(2.8*progress*(1-progress)));
+    if(progress<1)entry.frame=requestAnimationFrame(paintEntry);
+    else finishEntry();
+  }
+  function enterDistrict(event){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest("a[href]");
+    if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
+    if(entry){event.preventDefault();return;}
+    const index=pins.findIndex(pin=>pin.href===link.href);
+    if(index<0||reduce.matches)return;
+    const destination=entrances[index],c=camera();
+    const point=destination.point.map((value,axis)=>value+positions[index][axis]);
+    const center=[dot(point,c.right)*c.scale[0]+c.offset[0],dot(point,c.up)*c.scale[1]+c.offset[1]];
+    const magnification=mobile?3.8:4.4;
+    // Pan as the view grows so an off-center focus never reveals the plate's edges.
+    const shift=center.map(value=>clamp(-value*magnification,1-magnification,magnification-1));
+    event.preventDefault();
+    entry={
+      camera:c,light:climate.sample(hour),url:link.href,width,height,shift,magnification,
+      started:performance.now(),deadline:setTimeout(finishEntry,entryDuration+150)
+    };
+    map.style.setProperty("--entry-paper",destination.paper);
+    map.classList.add("city-entering");
+    document.body.classList.add("city-leaving");
+    entry.frame=requestAnimationFrame(paintEntry);
+  }
+  map.addEventListener("click",enterDistrict);
+  mast.addEventListener("click",enterDistrict);
+  window.addEventListener("pageshow",clearEntry);
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&entry&&!entry.navigating)clearEntry();
+  });
   let lastProjection="";
   function draw(){
     const c=camera();
@@ -123,7 +212,7 @@
     }else installPrints();
   }
   function tick(now){
-    frame=0;if(!sceneVisible||document.hidden)return;
+    frame=0;if(entry||!sceneVisible||document.hidden)return;
     const delta=last?Math.max(0,(now-last)/1000):0;last=now;
     if(!pause){
       hour=(hour+delta*24/climate.dayLength)%24;
@@ -135,7 +224,7 @@
     if(!pause||Math.abs(target-yaw)>.001||Math.abs(zoom-scale)>.001)request();
   }
   function request(){
-    if(frame||!sceneVisible||document.hidden)return;
+    if(entry||frame||!sceneVisible||document.hidden)return;
     // A printed view only has to advance the clock, not paint traffic at frame rate.
     frame=engine?requestAnimationFrame(tick):setTimeout(()=>tick(performance.now()),200);
   }
@@ -148,7 +237,7 @@
     hour=Number(button.dataset.hour); last=0; draw();request();
   });
   motion.addEventListener("click",()=>{pause=!pause;last=0;if(pause)aim=pointerY=0;controls();request()});
-  reduce.addEventListener("change",()=>{pause=reduce.matches;last=0;aim=pointerY=0;controls();request()});
+  reduce.addEventListener("change",()=>{pause=reduce.matches;last=0;aim=pointerY=0;controls();if(pause&&entry)finishEntry();request()});
   map.classList.add("clock-ready");
   if(engine){
     map.classList.add("map-ready");

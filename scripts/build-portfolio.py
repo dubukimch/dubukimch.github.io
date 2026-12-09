@@ -44,7 +44,7 @@ ASSET_ROOTS = ("assets/studio/", "assets/fonts/pretendard/", "Industry/", "Game/
 SORIBIT_SCREENING = "TeamProject/media/soribit-screening.mp4"
 HOST = "https://dubukimch.github.io"
 NAVIGATION = ('<link rel="stylesheet" href="/assets/studio/navigation.css">\n'
-              '<script defer src="/assets/studio/navigation.js"></script>')
+              '<script src="/assets/studio/navigation.js"></script>')
 
 
 def page_urls():

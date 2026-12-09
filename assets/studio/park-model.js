@@ -9,6 +9,8 @@
     return blocks.map(([x,z])=>[x,0,z]);
   }
   const glow=(color,channel)=>({color,glow:channel});
+  const asphalt={color:"#555760",finish:1},stone=color=>({color,finish:2});
+  const cladding=color=>({color,finish:3}),foliage=color=>({color,finish:4});
   const litGlass=glow("#729495",1),bulb=glow("#fff0c1",2),redLamp=glow("#d86450",3),tramGlass=glow("#648c94",5);
   function roundRect(x,z,w,d,r){
     const points=[];for(const [cx,cz,a] of [[w/2-r,-d/2+r,-90],[w/2-r,d/2-r,0],[-w/2+r,d/2-r,90],[-w/2+r,-d/2+r,180]]){
@@ -19,8 +21,8 @@
     const positions=layout(narrow), mesh=new Mesh(),moving=[],ground=.66;
     const solid=(...args)=>mesh.box(...args);
     const pipe=(from,to,r,color,sides=10)=>mesh.tube(from,to,r,color,sides);
-    const bush=(x,z,size=1)=>{mesh.tube([x,ground,z],[x,ground+1.25*size,z],.105*size,"#806c50",7);mesh.ball(x,ground+1.15*size,z,.67*size,.9*size,.62*size,"#75aa6f",10,6);mesh.ball(x-.18*size,ground+1.58*size,z-.06*size,.45*size,.56*size,.46*size,"#91b776",9,5)};
-    const fir=(x,z,s=1)=>{mesh.tube([x,.63,z],[x,1.4*s,z],.11*s,"#7e6855",8);for(let i=0;i<3;i++)mesh.tube([x,.8+i*.44*s,z],[x,1.83*s+i*.38*s,z],(.62-i*.105)*s,["#4e8879","#5b9780","#78a487"][i],9,.02)};
+    const bush=(x,z,size=1)=>{mesh.tube([x,ground,z],[x,ground+1.25*size,z],.105*size,"#806c50",7);mesh.ball(x,ground+1.15*size,z,.67*size,.9*size,.62*size,foliage("#75aa6f"),10,6);mesh.ball(x-.18*size,ground+1.58*size,z-.06*size,.45*size,.56*size,.46*size,foliage("#91b776"),9,5)};
+    const fir=(x,z,s=1)=>{mesh.tube([x,.63,z],[x,1.4*s,z],.11*s,"#7e6855",8);for(let i=0;i<3;i++)mesh.tube([x,.8+i*.44*s,z],[x,1.83*s+i*.38*s,z],(.62-i*.105)*s,foliage(["#4e8879","#5b9780","#78a487"][i]),9,.02)};
     function bench(x,z){
       for(const a of [-.43,.43])solid(x+a,.65,z,.12,.26,.34,iron);
       for(const d of [-.13,.1])solid(x,.91,z+d,1.08,.09,.17,"#ae7852");
@@ -34,7 +36,7 @@
     function parcel(i,w,d,paving){
       const [x,,z]=positions[i];mesh.place(x,0,z);
       mesh.slab(roundRect(0,0,w,d,.28),.56,ground,"#a6a49b","#c1bfb0");
-      mesh.slab(roundRect(0,0,w-.47,d-.47,.22),ground,ground+.035,paving);
+      mesh.slab(roundRect(0,0,w-.47,d-.47,.22),ground,ground+.035,stone(paving));
     }
     function windows(x,z,w,y,cols){
       for(let i=0;i<cols;i++){const xx=x-w/2+(i+.5)*w/cols;solid(xx,y,z,w/cols-.14,.74,.055,i===1?"#52767b":litGlass);solid(xx,y+.33,z+.035,w/cols-.14,.06,.035,cream);solid(xx,y,z+.035,.055,.74,.035,cream);}
@@ -51,8 +53,8 @@
     }
     // The process hall has clerestories, an overhead crane and a pair of banded chimneys.
     parcel(0,8.9,6.85,"#cdb9a1");
-    solid(-.65,.7,-.05,4.65,2.15,2.75,"#cf9d74");
-    for(let i=0;i<3;i++){const off=-1+i*1.02;roof(-.65,2.84,off,4.9,1.12,.55,blue);solid(-.65,2.82,off+.47,4.62,.17,.1,"#accbd1")}
+    solid(-.65,.7,-.05,4.65,2.15,2.75,cladding("#cf9d74"));
+    for(let i=0;i<3;i++){const off=-1+i*1.02;roof(-.65,2.84,off,4.9,1.12,.55,cladding(blue));solid(-.65,2.82,off+.47,4.62,.17,.1,"#accbd1")}
     solid(-.64,1.12,1.33,4.69,.1,.07,cream);windows(-.65,1.35,4.5,1.65,5);
     solid(.89,.72,1.40,.86,.88,.075,iron);awning(.9,1.70,1.60,1.20,gold);
     for(let i=0;i<2;i++){const xx=-2.25+i*1.38,zz=-1.98,ht=i?4.55:5.5;
@@ -119,7 +121,7 @@
     const streetZ=narrow?[-28,-16.4,.0,18.1,29]:[-23,-13.8,-4.6,4.6,13.8,23];
     const railwayZ=narrow?0:-4.6;
     const roadY=.45,walkY=.58,lane=narrow?.48:.64, halfStreet=narrow?.9:1.12;
-    const asphalt="#555760",curb="#b9b3a9",pavement="#d0c7b9",paint="#e7d9b4";
+    const curb=stone("#b9b3a9"),pavement=stone("#d0c7b9"),paint="#e7d9b4";
     solid(0,-.35,0,170,.79,170,"#999497",asphalt);
 
     function pane(x,y,z,w,h,material,east=false){
@@ -139,7 +141,7 @@
     function building(x,z,w,d,stories,seed){
       const tone=streetscape[seed%streetscape.length],trim=sills[seed%sills.length],h=.86+stories*.79,top=walkY+h;
       const style=seed%4,office=stories>2&&style===2;
-      solid(x,walkY,z,w,h,d,office?"#667e86":tone);solid(x,top-.10,z,w+.13,.16,d+.13,"#c9c6af");solid(x,top+.06,z,w-.24,.09,d-.24,trim);
+      solid(x,walkY,z,w,h,d,cladding(office?"#667e86":tone));solid(x,top-.10,z,w+.13,.16,d+.13,"#c9c6af");solid(x,top+.06,z,w-.24,.09,d-.24,cladding(trim));
       if(style===0){
         const xx=x-.18*w,zz=z-.13*d;
         for(const k of [-.21,.21])solid(xx+k,top+.12,zz,.07,.32,.45,iron);
@@ -147,10 +149,10 @@
         for(const yy of [.50,.93])mesh.tube([xx,top+yy,zz],[xx,top+yy+.042,zz],.402,iron,12);
         mesh.tube([xx,top+1.08,zz],[xx,top+1.32,zz],.47,"#667977",12,.035);
       }else if(style===1){
-        solid(x-.12,top+.15,z,w*.73,.69,d*.71,tone);solid(x-.12,top+.84,z,w*.77,.09,d*.76,cream);
+        solid(x-.12,top+.15,z,w*.73,.69,d*.71,cladding(tone));solid(x-.12,top+.84,z,w*.77,.09,d*.76,cream);
         for(let j=0;j<3;j++)pane(x-.12+(j-1)*w*.19,top+.38,z+d*.355+.012,w*.12,.31,j===0?litGlass:"#688185");
       }else if(style===3&&stories<4){
-        roof(x,top+.14,z,w+.12,d+.09,Math.min(.76,w*.23),"#987c69");
+        roof(x,top+.14,z,w+.12,d+.09,Math.min(.76,w*.23),cladding("#987c69"));
         solid(x+w*.24,top+.30,z-.17,.29,.64,.25,"#987057");
       }else{
         solid(x-w*.16,top+.15,z-.18,w*.38,.31,d*.36,"#acb2a8");solid(x-w*.16,top+.46,z-.18,w*.4,.07,d*.38,"#d3cdb8");
