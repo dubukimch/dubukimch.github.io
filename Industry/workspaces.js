@@ -62,8 +62,22 @@
       });
       meter.style.width = ((index + 1) / links.length * 100) + "%";
     }
+    // With scroll scenes running the steps share one pinned viewport and
+    // /assets/studio/scroll-scenes.js reports the step; otherwise the copy scrolls
+    // past the board and the nearest article decides.
+    const tall = matchMedia("(min-height: 600px)");
+    const pinned = () => document.documentElement.classList.contains("scroll-scenes") && tall.matches;
+    function travel(index, smooth) {
+      const box = study.getBoundingClientRect();
+      const top = scrollY + box.top + (box.height - innerHeight) * (index + .5) / links.length;
+      scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+    }
+    study.addEventListener("scenestep", event => {
+      if (event.detail.scene === study && pinned()) show(event.detail.step);
+    });
     function onPosition() {
       pending = false;
+      if (pinned()) return;
       const mobile = matchMedia("(max-width:690px)").matches;
       const target = mobile ? Math.min(innerHeight * .75, board.offsetHeight + innerHeight * .22) : innerHeight * .55;
       let index = 0;
@@ -87,8 +101,18 @@
           links[dest].click();
         }
       });
-      link.addEventListener("click", () => show(index));
+      link.addEventListener("click", event => {
+        if (!pinned()) return show(index);
+        event.preventDefault();
+        travel(index, true);
+      });
     });
+    function arrive() {
+      const index = steps.findIndex(step => "#" + step.id === location.hash);
+      if (index >= 0 && pinned()) travel(index, false);
+    }
+    addEventListener("hashchange", arrive);
+    addEventListener("load", arrive);
     onPosition();
   }
 
@@ -120,14 +144,22 @@
   const metrics = [...document.querySelectorAll("[data-metric]")];
   if (metrics.length) {
     const samples = document.querySelector("#oee-samples");
+    // Outputs keep the number in its own element so it can count up when the calculator appears.
+    function write(output, value, percent) {
+      const number = output.querySelector("b");
+      if (!number) return void (output.textContent = value + (percent ? "%" : ""));
+      number.textContent = value;
+      const unit = output.querySelector("i");
+      if (unit) unit.hidden = !percent;
+    }
     function calculate() {
       let total = 100;
       for (const slider of metrics) {
         const raw = Number(slider.value);
         total *= raw / 100;
-        document.querySelector('[data-metric-value="' + slider.dataset.metric + '"]').textContent = raw.toFixed(1) + "%";
+        write(document.querySelector('[data-metric-value="' + slider.dataset.metric + '"]'), raw.toFixed(1), true);
       }
-      document.querySelector("[data-total]").textContent = samples.checked ? total.toFixed(1) + "%" : "—";
+      write(document.querySelector("[data-total]"), samples.checked ? total.toFixed(1) : "—", samples.checked);
       document.querySelector(".calc-state").textContent = samples.checked ? "계산 가능" : "NoData · 표본 없음";
     }
     for (const slider of metrics) { slider.disabled = false; slider.addEventListener("input", calculate); }

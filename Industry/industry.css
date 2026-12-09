@@ -178,3 +178,12 @@ em {font-style:normal}
  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .stage.assistant {aspect-ratio:auto;min-height:260px;padding-block:24px}
+
+/* Shared with /assets/studio/scroll-scenes.css. A fully clipped element never reports
+   as intersecting, so the clip reveal starts from a sliver; finished reveals drop the
+   clip so focus rings are not cut. */
+@media screen {
+ .scroll-scenes [data-reveal="clip"] {opacity:0;clip-path:inset(0 0 78% 0);transition:opacity .3s ease,clip-path 1s cubic-bezier(.2,.7,.2,1)}
+ .scroll-scenes [data-reveal="clip"].is-in {opacity:1;clip-path:inset(-.4em -.4em -.4em -.4em)}
+ .scroll-scenes [data-reveal]:not([data-reveal="clip"]).is-in {clip-path:none}
+}

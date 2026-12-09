@@ -6,17 +6,19 @@
 <meta name="color-scheme" content="light">
 <title>OEEAnalyzer · dubukimch</title>
 <meta name="description" content="생산 맥락에 맞춰 OEE를 계산하고 계산 구간의 품질을 확인합니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
 <link rel="stylesheet" href="/Industry/industry.css">
 <link rel="stylesheet" href="/Industry/workspaces.css">
 <script src="/Industry/workspaces.js" defer></script>
 <link rel="stylesheet" href="/Industry/product.css">
 <script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
 </head>
 <body class="product-page">
 <a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
 <a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
-</div></header><main id="main" class="product-work oee-product"><section class="product-launch launch-oee" aria-labelledby="product-name">
-  <div class="product-layout">
+</div></header><main id="main" class="product-work oee-product"><section class="product-launch launch-oee scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
     <div class="product-pitch">
       <h1 id="product-name" lang="en">OEEAnalyzer</h1>
       <h2>가동한 시간에서<br>생산의 효율까지.</h2>
@@ -28,10 +30,20 @@
       <figure class="product-front"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="세 비율과 선택한 구간의 OEE를 표시한 운영 창" decoding="async"><figcaption>구간 계산</figcaption></figure>
       <figure class="product-detail"><img src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="OEE 게이지와 수집 범위를 보여주는 결과 뷰어" decoding="async"><figcaption>확정 결과</figcaption></figure>
     </div>
-  </div>
+  </div></div>
 </section>
 <nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
-<section id="instrument" class="instrument oee-desk"><div class="wrap">
+<section class="product-role launch-oee scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>Gateway의 운전·생산 값과 ForgeTwin의 작업지시를 기준으로 구간의 OEE를 계산합니다.</p>
+<div class="role-flow" data-in="2" data-out="1">
+<div class="role-side role-in"><h3>입력</h3><ul><li><a class="role-chip" href="/Industry/IIoT.Gateway.Solution/"><small>설비 태그 수집</small><strong lang="en">IIoT Gateway</strong></a></li><li><a class="role-chip" href="/Industry/TwinForge/"><small>3D 제조 공간</small><strong lang="en">ForgeTwin</strong></a></li></ul></div>
+<p class="role-self"><small>설비종합효율</small><strong lang="en">OEEAnalyzer</strong></p>
+<div class="role-side role-out"><h3>출력</h3><ul><li><a class="role-chip" href="/Industry/TwinForge/"><small>3D 제조 공간</small><strong lang="en">ForgeTwin</strong></a></li></ul></div>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument oee-desk"><div class="wrap">
 <div class="oee-bar">
 <div class="panel-brand">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M3 26h26 M6 22v-8h4v8 M14 22V8h4v14 M22 22V4h4v18"></path></svg><strong>OEEAnalyzer</strong>
@@ -51,8 +63,8 @@
 <label class="sample-check"><input type="checkbox" checked disabled id="oee-samples"> 계산에 필요한 표본 있음</label>
 </div>
 <div class="oee-lab">
-<label class="metric"><span>가동률<small lang="en">Availability</small></span><output data-metric-value="a">100.0%</output><input type="range" disabled min="0" max="100" step="0.1" value="100.0" data-metric="a" aria-label="가동률 퍼센트"></label><label class="metric"><span>성능<small lang="en">Performance</small></span><output data-metric-value="p">88.7%</output><input type="range" disabled min="0" max="100" step="0.1" value="88.7" data-metric="p" aria-label="성능 퍼센트"></label><label class="metric"><span>품질<small lang="en">Quality</small></span><output data-metric-value="q">96.4%</output><input type="range" disabled min="0" max="100" step="0.1" value="96.4" data-metric="q" aria-label="품질 퍼센트"></label><div class="metric total">
-<span>설비종합효율<small>OEE</small></span><output data-total aria-live="polite">85.5%</output><span class="calc-state">계산 가능</span>
+<label class="metric"><span>가동률<small lang="en">Availability</small></span><output data-metric-value="a"><b data-count-to="100" data-count-decimals="1">100.0</b>%</output><input type="range" disabled min="0" max="100" step="0.1" value="100.0" data-metric="a" aria-label="가동률 퍼센트"></label><label class="metric"><span>성능<small lang="en">Performance</small></span><output data-metric-value="p"><b data-count-to="88.7" data-count-decimals="1">88.7</b>%</output><input type="range" disabled min="0" max="100" step="0.1" value="88.7" data-metric="p" aria-label="성능 퍼센트"></label><label class="metric"><span>품질<small lang="en">Quality</small></span><output data-metric-value="q"><b data-count-to="96.4" data-count-decimals="1">96.4</b>%</output><input type="range" disabled min="0" max="100" step="0.1" value="96.4" data-metric="q" aria-label="품질 퍼센트"></label><div class="metric total">
+<span>설비종합효율<small>OEE</small></span><output data-total aria-live="polite"><b data-count-to="85.5" data-count-decimals="1">85.5</b><i>%</i></output><span class="calc-state">계산 가능</span>
 </div>
 </div>
 <p>가동률 × 성능 × 품질. 비율을 조정하거나 표본을 해제해 계산값과 결측 상태를 비교하세요.</p></section>
@@ -60,19 +72,19 @@
 <span>구간 원장</span><span>설비 / 자동차 조립 셀</span><span>데이터 / 시뮬레이터 예제</span>
 </div>
 </div></section><div class="wrap">
-<section id="workflow" class="study"><div class="study-head">
-<h2>생산 구간 하나를 해석하는 법</h2>
-<p>위젯에서 발견한 변화가 어떤 구간의 계산과 기록으로 이어지는지 살펴봅니다.</p>
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">생산 구간 하나를 해석하는 법</h2>
+<p data-reveal>위젯에서 발견한 변화가 어떤 구간의 계산과 기록으로 이어지는지 살펴봅니다.</p>
 </div>
- <div class="study-layout">
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
 <div class="study-board" aria-label="선택한 단계의 해설 화면">
 <nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 모니터</a><a href="#chapter-2" data-step-link="1"><b>02</b> 계산 구간</a><a href="#chapter-3" data-step-link="2"><b>03</b> 계산 원장</a></nav><div class="study-plates">
-<figure class="study-shot"><img src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="합성 데이터로 만든 설비 상태 위젯" decoding="async" loading="lazy"><figcaption><span>합성 데이터로 만든 설비 상태 위젯</span><a href="/Industry/media/oee-viewer.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="로컬 연동 예제의 Final 계산 구간" decoding="async" loading="lazy"><figcaption><span>로컬 연동 예제의 Final 계산 구간</span><a href="/Industry/media/oee-window.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/oee-ledger.webp" width="1138" height="236" alt="예제 원장의 Final과 Invalid 구간" decoding="async" loading="lazy"><figcaption><span>예제 원장의 Final과 Invalid 구간</span><a href="/Industry/media/oee-ledger.webp">화면 확대</a></figcaption></figure>
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="합성 데이터로 만든 설비 상태 위젯" decoding="async" loading="lazy"><figcaption><span>합성 데이터로 만든 설비 상태 위젯</span><a href="/Industry/media/oee-viewer.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="로컬 연동 예제의 Final 계산 구간" decoding="async" loading="lazy"><figcaption><span>로컬 연동 예제의 Final 계산 구간</span><a href="/Industry/media/oee-window.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/oee-ledger.webp" width="1138" height="236" alt="예제 원장의 Final과 Invalid 구간" decoding="async" loading="lazy"><figcaption><span>예제 원장의 Final과 Invalid 구간</span><a href="/Industry/media/oee-ledger.webp">화면 확대</a></figcaption></figure>
 </div>
 <div class="study-meter" aria-hidden="true"><i></i></div>
 </div>
 <div class="study-copy">
-<article id="chapter-1" data-step="0"><div class="step-meta">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
 <span>01</span>모니터</div>
 <h3>게이지의 변화에서 질문을 찾습니다</h3>
 <p>조회 전용 위젯은 가동률, 전류 추세 등 여러 지표를 한 화면에 모읍니다. 수치가 달라지면 먼저 설비와 시간을 좁혀 비교할 구간을 고릅니다.</p>
@@ -80,7 +92,7 @@
 <dt>확인 단위</dt>
 <dd>설비와 조회 시간</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="합성 데이터로 만든 설비 상태 위젯" decoding="async" loading="lazy"><figcaption><span>합성 데이터로 만든 설비 상태 위젯</span><a href="/Industry/media/oee-viewer.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="합성 데이터로 만든 설비 상태 위젯" decoding="async" loading="lazy"><figcaption><span>합성 데이터로 만든 설비 상태 위젯</span><a href="/Industry/media/oee-viewer.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
 <span>02</span>계산 구간</div>
 <h3>세 비율과 수집 범위를 대조합니다</h3>
 <p>가동률은 계획 시간 중 실제 운전 시간, 성능은 기준 사이클 대비 생산 속도, 품질은 전체 생산 중 양품 비율입니다. OEE는 세 비율을 곱한 값입니다.</p>
@@ -88,7 +100,7 @@
 <dt>계산 기록</dt>
 <dd>100.0% × 88.7% × 96.4% ≈ 85.5%</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="로컬 연동 예제의 Final 계산 구간" decoding="async" loading="lazy"><figcaption><span>로컬 연동 예제의 Final 계산 구간</span><a href="/Industry/media/oee-window.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="로컬 연동 예제의 Final 계산 구간" decoding="async" loading="lazy"><figcaption><span>로컬 연동 예제의 Final 계산 구간</span><a href="/Industry/media/oee-window.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
 <span>03</span>계산 원장</div>
 <h3>어떤 버전의 결과를 보는지 확인합니다</h3>
 <p>새 표본이나 생산 맥락으로 재계산할 수 있어 같은 구간의 결과도 리비전이 다를 수 있습니다. 상태와 수집 범위를 함께 보며 확정, 무효 구간을 구분합니다.</p>
@@ -98,8 +110,8 @@
 </dl>
 <div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/oee-ledger.webp" width="1138" height="236" alt="예제 원장의 Final과 Invalid 구간" decoding="async" loading="lazy"><figcaption><span>예제 원장의 Final과 Invalid 구간</span><a href="/Industry/media/oee-ledger.webp">화면 확대</a></figcaption></figure></div></article>
 </div>
-</div></section>
- <section class="field-table"><h2>계산 결과의 판정표</h2>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">계산 결과의 판정표</h2>
 <table>
 <thead><tr>
 <th>구분</th>
@@ -107,44 +119,48 @@
 <th>판정과 동작</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr data-reveal>
 <th scope="row">잠정</th>
 <td>진행 중 구간의 최신 마감 표본이 허용 범위 안에 있습니다.</td>
 <td>계산 가능한 비율을 Provisional 상태로 표시할 수 있습니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">표본 공백</th>
 <td>종료 경계의 표본이 너무 오래되었습니다.</td>
 <td>Incomplete 상태에 공백 원인을 남기고 OEE 결과를 비웁니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">중복 전달</th>
 <td>같은 생산 표본이 같은 내용으로 두 번 도착합니다.</td>
 <td>한 건의 생산을 두 건으로 세지 않습니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">카운터 초기화</th>
 <td>계수기가 구간 중간에 초기화됩니다.</td>
 <td>기존 카운터와 새 값을 단순 차감해 정상 효율로 표시하지 않습니다.</td>
 </tr>
 </tbody>
-</table></section><section id="evidence" class="findings"><h2>설계와 검증 기록</h2>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
 <div>
-<div>
+<div data-reveal>
 <h3>설계 결정</h3>
 <p>Gateway의 상태·카운터를 읽고 ForgeTwin의 작업지시 맥락을 결합합니다. OEE 계산은 한 제품이 맡아 소비 화면마다 결과가 달라지는 것을 줄였습니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>검증 기록</h3>
-<p>2026.11 개선 기록에서 기존 계산과 무작위 400개 구간의 결과가 일치했습니다. 중복 전달된 표본이 생산 수량을 두 번 올리지 않는지도 계산기 테스트에서 확인합니다.</p>
+<p>2026.11 개선 기록에서 기존 계산과 무작위 <span data-count-to="400">400</span>개 구간의 결과가 일치했습니다. 중복 전달된 표본이 생산 수량을 두 번 올리지 않는지도 계산기 테스트에서 확인합니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>해석 범위</h3>
 <p>누락된 자료로 계산할 수 없는 NoData와 실제로 생산 성과가 0인 구간을 구분합니다. 예제 수치는 공장의 성과 개선율이 아닙니다.</p>
 </div>
 </div></section>
- <nav class="adjacent" aria-label="다른 제품"><a href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a><a href="/Industry/DataNexus-Analytics/"><small>다음 제품</small>DataNexus Analytics <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a></nav>
-</div></main><footer class="foot"><div class="wrap foot-inner">
+</div>
+<nav class="adjacent launch-data" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/DataNexus-Analytics/"><span class="next-copy"><small>다음 제품 · 데이터 탐색·보고서</small><strong lang="en">DataNexus Analytics</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/data-observe.webp" width="640" height="397" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
 <a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
 </div></footer>
 </body>

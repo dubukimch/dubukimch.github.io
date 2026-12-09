@@ -6,17 +6,19 @@
 <meta name="color-scheme" content="light">
 <title>Industrial AssetHub · dubukimch</title>
 <meta name="description" content="자산과 계측 지점의 관계를 편집하고 개념 후보의 근거를 비교합니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
 <link rel="stylesheet" href="/Industry/industry.css">
 <link rel="stylesheet" href="/Industry/workspaces.css">
 <script src="/Industry/workspaces.js" defer></script>
 <link rel="stylesheet" href="/Industry/product.css">
 <script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
 </head>
 <body class="product-page">
 <a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
 <a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
-</div></header><main id="main" class="product-work asset-product"><section class="product-launch launch-asset" aria-labelledby="product-name">
-  <div class="product-layout">
+</div></header><main id="main" class="product-work asset-product"><section class="product-launch launch-asset scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
     <div class="product-pitch">
       <h1 id="product-name" lang="en">Industrial AssetHub</h1>
       <h2>태그에 설비의<br>맥락을 더하세요.</h2>
@@ -28,10 +30,19 @@
       <figure class="product-front"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="라인과 설비의 관계를 편집하는 자산 스튜디오" decoding="async"><figcaption>자산 스튜디오</figcaption></figure>
       <figure class="product-detail"><img src="/Industry/media/asset-review.webp" width="759" height="506" alt="측정 개념 후보와 근거를 비교하는 검토 화면" decoding="async"><figcaption>개념 후보 검토</figcaption></figure>
     </div>
-  </div>
+  </div></div>
 </section>
 <nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
-<section id="instrument" class="instrument asset-desk"><div class="wrap">
+<section class="product-role launch-asset scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>Gateway 등에서 쓰는 태그를 참고해 자산과 계측 지점의 의미를 독립 스튜디오에서 정리합니다.</p>
+<div class="role-flow" data-in="1" data-out="0">
+<div class="role-side role-in"><h3>입력</h3><ul><li class="is-reference"><a class="role-chip" href="/Industry/IIoT.Gateway.Solution/"><small>의미 모델 참조</small><strong lang="en">IIoT Gateway</strong></a></li></ul></div>
+<p class="role-self"><small>자산 의미 모델</small><strong lang="en">Industrial AssetHub</strong></p>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument asset-desk"><div class="wrap">
 <div class="asset-top">
 <div class="panel-brand">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M13 4h6v6h-6z M4 23h6v6H4z M21 23h6v6h-6z M16 10v6 M7 23v-7h17v7"></path></svg><strong>Industrial AssetHub</strong>
@@ -58,7 +69,7 @@
 <p>같은 모의 태그에서 발견된 두 후보의 근거를 비교하세요.</p>
 <div class="case-set" aria-label="조건별 예시">
 <details class="case" open><summary>진동 속도</summary><div class="case-answer">
-<h3>진동 속도 · 60점</h3>
+<h3>진동 속도 · <span data-count-to="60">60</span>점</h3>
 <p>모의 자산명 “3호기 진동 속도”가 이름과 일치하는 후보입니다. 적용 전에 계측 위치와 허용 단위를 확인합니다.</p>
 <dl>
 <dt>근거</dt>
@@ -67,7 +78,7 @@
 <dd>mm/s, m/s</dd>
 </dl>
 </div></details><details class="case"><summary>압력</summary><div class="case-answer">
-<h3>압력 · 40점</h3>
+<h3>압력 · <span data-count-to="40">40</span>점</h3>
 <p>원본 소스 키의 단어가 압력 개념의 별칭과 일치합니다. 이름만 보고 선택하면 물리량이 다른 계측을 연결할 수 있습니다.</p>
 <dl>
 <dt>근거</dt>
@@ -79,19 +90,19 @@
 </div></section>
 </div>
 </div></section><div class="wrap">
-<section id="workflow" class="study"><div class="study-head">
-<h2>프레스 한 대의 자산 관계 만들기</h2>
-<p>표시명만으로 합치기 어려운 태그를 계측 위치와 단위, 검토 근거에 연결합니다.</p>
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">프레스 한 대의 자산 관계 만들기</h2>
+<p data-reveal>표시명만으로 합치기 어려운 태그를 계측 위치와 단위, 검토 근거에 연결합니다.</p>
 </div>
- <div class="study-layout">
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
 <div class="study-board" aria-label="선택한 단계의 해설 화면">
 <nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 자산 초안</a><a href="#chapter-2" data-step-link="1"><b>02</b> 개념 후보</a><a href="#chapter-3" data-step-link="2"><b>03</b> 관계 검토</a></nav><div class="study-plates">
-<figure class="study-shot"><img src="/Industry/media/asset-form.webp" width="539" height="730" alt="모의 자산의 이름·소유자·유효기간 초안 입력" decoding="async" loading="lazy"><figcaption><span>모의 자산의 이름·소유자·유효기간 초안 입력</span><a href="/Industry/media/asset-form.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록" decoding="async" loading="lazy"><figcaption><span>진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록</span><a href="/Industry/media/asset-studio.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/asset-review.webp" width="759" height="506" alt="자산별 검토 상태와 편집 버전 목록" decoding="async" loading="lazy"><figcaption><span>자산별 검토 상태와 편집 버전 목록</span><a href="/Industry/media/asset-review.webp">화면 확대</a></figcaption></figure>
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/asset-form.webp" width="539" height="730" alt="모의 자산의 이름·소유자·유효기간 초안 입력" decoding="async" loading="lazy"><figcaption><span>모의 자산의 이름·소유자·유효기간 초안 입력</span><a href="/Industry/media/asset-form.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록" decoding="async" loading="lazy"><figcaption><span>진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록</span><a href="/Industry/media/asset-studio.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/asset-review.webp" width="759" height="506" alt="자산별 검토 상태와 편집 버전 목록" decoding="async" loading="lazy"><figcaption><span>자산별 검토 상태와 편집 버전 목록</span><a href="/Industry/media/asset-review.webp">화면 확대</a></figcaption></figure>
 </div>
 <div class="study-meter" aria-hidden="true"><i></i></div>
 </div>
 <div class="study-copy">
-<article id="chapter-1" data-step="0"><div class="step-meta">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
 <span>01</span>자산 초안</div>
 <h3>자산 이름과 원본을 같이 보존합니다</h3>
 <p>원본 소유 제품과 소스 키를 기록합니다. 비슷한 이름을 가진 다른 장비가 있을 수 있어 표시명을 고유 식별자로 사용하지 않습니다.</p>
@@ -99,7 +110,7 @@
 <dt>입력</dt>
 <dd>표시명 · 소유 제품 · 원본 키 · 유효기간</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/asset-form.webp" width="539" height="730" alt="모의 자산의 이름·소유자·유효기간 초안 입력" decoding="async" loading="lazy"><figcaption><span>모의 자산의 이름·소유자·유효기간 초안 입력</span><a href="/Industry/media/asset-form.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/asset-form.webp" width="539" height="730" alt="모의 자산의 이름·소유자·유효기간 초안 입력" decoding="async" loading="lazy"><figcaption><span>모의 자산의 이름·소유자·유효기간 초안 입력</span><a href="/Industry/media/asset-form.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
 <span>02</span>개념 후보</div>
 <h3>이름과 근거를 보고 후보를 선택합니다</h3>
 <p>“3호기 진동 속도”라는 이름은 진동 속도 개념을, 원본 키에 들어 있는 단어는 다른 후보를 제안할 수 있습니다. 점수와 허용 단위를 비교하고 계측 위치를 명시합니다.</p>
@@ -107,7 +118,7 @@
 <dt>판독 기준</dt>
 <dd>추천 점수는 문자열 일치의 순위</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록" decoding="async" loading="lazy"><figcaption><span>진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록</span><a href="/Industry/media/asset-studio.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록" decoding="async" loading="lazy"><figcaption><span>진동 속도와 압력의 서로 다른 근거를 설명하는 후보 목록</span><a href="/Industry/media/asset-studio.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
 <span>03</span>관계 검토</div>
 <h3>라인·설비·계측 지점의 상하 관계를 정합니다</h3>
 <p>계측 지점이 어느 설비에 속하는지 연결합니다. 소스나 자산 정보를 수정하면 검토 상태가 바뀌므로 목록에서 초안과 검토 통과 버전을 다시 구분합니다.</p>
@@ -117,8 +128,8 @@
 </dl>
 <div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/asset-review.webp" width="759" height="506" alt="자산별 검토 상태와 편집 버전 목록" decoding="async" loading="lazy"><figcaption><span>자산별 검토 상태와 편집 버전 목록</span><a href="/Industry/media/asset-review.webp">화면 확대</a></figcaption></figure></div></article>
 </div>
-</div></section>
- <section class="field-table"><h2>자산 검토에서 달라지는 판정</h2>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">자산 검토에서 달라지는 판정</h2>
 <table>
 <thead><tr>
 <th>구분</th>
@@ -126,44 +137,48 @@
 <th>판정과 동작</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr data-reveal>
 <th scope="row">개념 단위</th>
 <td>선택한 개념의 물리량과 맞지 않는 단위를 입력합니다.</td>
 <td>의미 연결을 거절합니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">계측 위치</th>
 <td>계측 지점 등록 시 위치를 비워 둡니다.</td>
 <td>위치 누락을 표시해 어느 지점을 관측했는지 보완하게 합니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">수정 후 검토</th>
 <td>검토를 마친 자산의 일반 정보를 수정합니다.</td>
 <td>선언한 관계는 보존하고 검토 상태는 초안으로 되돌립니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">다시 열기</th>
 <td>저장한 로컬 작업공간을 다시 시작합니다.</td>
 <td>자산 ID와 상위 관계, 계측 위치를 다시 읽어 같은 모델을 복원합니다.</td>
 </tr>
 </tbody>
-</table></section><section id="evidence" class="findings"><h2>설계와 검증 기록</h2>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
 <div>
-<div>
+<div data-reveal>
 <h3>설계 결정</h3>
 <p>의미 모델을 수집기나 제어기와 분리했습니다. 후보 점수가 높아도 단위와 위치는 사람이 명시하고 검토합니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>검증 기록</h3>
 <p>온톨로지 검사에서는 이름·소스 근거가 함께 있는 후보와 여러 후보의 순위를 대조합니다. 잘못된 단위, 비어 있는 계측 위치, 허용되지 않는 상위 관계도 거절하는지 확인합니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>적용 범위</h3>
 <p>로컬 스튜디오의 초안 검토가 구현된 범위입니다. 운영 승인, 표준 AAS 런타임과 표준 적합성 시험은 별도 과제입니다.</p>
 </div>
 </div></section>
- <nav class="adjacent" aria-label="다른 제품"><a href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a><a href="/Industry/industrial-ai-assistant/"><small>다음 제품</small>Industrial AI Assistant <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a></nav>
-</div></main><footer class="foot"><div class="wrap foot-inner">
+</div>
+<nav class="adjacent launch-ai" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/industrial-ai-assistant/"><span class="next-copy"><small>다음 제품 · 근거 기반 조회</small><strong lang="en">Industrial AI Assistant</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/assistant-query.webp" width="792" height="570" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
 <a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
 </div></footer>
 </body>

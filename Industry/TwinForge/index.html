@@ -6,17 +6,19 @@
 <meta name="color-scheme" content="light">
 <title>ForgeTwin · dubukimch</title>
 <meta name="description" content="3D 제조 공간에 설비를 배치하고 공정과 설비의 상태를 살펴봅니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
 <link rel="stylesheet" href="/Industry/industry.css">
 <link rel="stylesheet" href="/Industry/workspaces.css">
 <script src="/Industry/workspaces.js" defer></script>
 <link rel="stylesheet" href="/Industry/product.css">
 <script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
 </head>
 <body class="product-page">
 <a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
 <a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
-</div></header><main id="main" class="product-work twin-product"><section class="product-launch launch-twin" aria-labelledby="product-name">
-  <div class="product-layout">
+</div></header><main id="main" class="product-work twin-product"><section class="product-launch launch-twin scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
     <div class="product-pitch">
       <h1 id="product-name" lang="en">ForgeTwin</h1>
       <h2>공장을 짓고,<br>그 안을 들여다보세요.</h2>
@@ -28,10 +30,20 @@
       <figure class="product-front"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="로봇과 공정 장비를 배치한 자동차 조립 셀" decoding="async"><figcaption>자동차 조립 셀</figcaption></figure>
       <figure class="product-detail"><img src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="운영 화면에서 자재 랙을 선택해 본 3D 시점" decoding="async"><figcaption>자재 랙 시점</figcaption></figure>
     </div>
-  </div>
+  </div></div>
 </section>
 <nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
-<section id="instrument" class="instrument twin-desk"><div class="wrap">
+<section class="product-role launch-twin scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>Gateway의 태그를 공간 속 설비에 연결합니다. OEEAnalyzer와 작업지시 맥락과 확정된 OEE 결과를 주고받습니다.</p>
+<div class="role-flow" data-in="2" data-out="1">
+<div class="role-side role-in"><h3>입력</h3><ul><li><a class="role-chip" href="/Industry/IIoT.Gateway.Solution/"><small>설비 태그 수집</small><strong lang="en">IIoT Gateway</strong></a></li><li><a class="role-chip" href="/Industry/OEEAnalyzer/"><small>설비종합효율</small><strong lang="en">OEEAnalyzer</strong></a></li></ul></div>
+<p class="role-self"><small>3D 제조 공간</small><strong lang="en">ForgeTwin</strong></p>
+<div class="role-side role-out"><h3>출력</h3><ul><li><a class="role-chip" href="/Industry/OEEAnalyzer/"><small>설비종합효율</small><strong lang="en">OEEAnalyzer</strong></a></li></ul></div>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument twin-desk"><div class="wrap">
 <div class="twin-toolbar">
 <div class="panel-brand">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="m16 3 12 7-12 7-12-7z M4 10v13l12 7 12-7V10 M16 17v13"></path></svg><strong>ForgeTwin</strong>
@@ -57,25 +69,25 @@
 <dt>예시 공간</dt>
 <dd>자동차 조립</dd>
 <dt>배치 설비</dt>
-<dd>6개</dd>
+<dd><span data-count-to="6">6</span>개</dd>
 <dt>주요 장비</dt>
 <dd>산업용 로봇<br>컨베이어<br>자율 운반차</dd>
 </dl></aside>
 </div>
 </div></section><div class="wrap">
-<section id="workflow" class="study"><div class="study-head">
-<h2>설계 공간에서 생산 맥락까지</h2>
-<p>자동차 조립 셀을 설계하고, 설비에 초점을 맞춘 뒤 작업지시를 확인합니다.</p>
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">설계 공간에서 생산 맥락까지</h2>
+<p data-reveal>자동차 조립 셀을 설계하고, 설비에 초점을 맞춘 뒤 작업지시를 확인합니다.</p>
 </div>
- <div class="study-layout">
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
 <div class="study-board" aria-label="선택한 단계의 해설 화면">
 <nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 공간 조립</a><a href="#chapter-2" data-step-link="1"><b>02</b> 설비 초점</a><a href="#chapter-3" data-step-link="2"><b>03</b> 생산 맥락</a></nav><div class="study-plates">
-<figure class="study-shot"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="실행한 3D 스튜디오에서 캡처한 자동차 조립 셀" decoding="async" loading="lazy"><figcaption><span>실행한 3D 스튜디오에서 캡처한 자동차 조립 셀</span><a href="/Industry/media/assembly-floor.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="자재 랙을 선택해 가까이 이동한 3D 시점" decoding="async" loading="lazy"><figcaption><span>자재 랙을 선택해 가까이 이동한 3D 시점</span><a href="/Industry/media/twin-monitor.webp">화면 확대</a></figcaption></figure><figure class="study-shot"><img src="/Industry/media/twin-orders.webp" width="1375" height="314" alt="모의 자동차 작업지시와 공정별 대기 상태" decoding="async" loading="lazy"><figcaption><span>모의 자동차 작업지시와 공정별 대기 상태</span><a href="/Industry/media/twin-orders.webp">화면 확대</a></figcaption></figure>
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="실행한 3D 스튜디오에서 캡처한 자동차 조립 셀" decoding="async" loading="lazy"><figcaption><span>실행한 3D 스튜디오에서 캡처한 자동차 조립 셀</span><a href="/Industry/media/assembly-floor.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="자재 랙을 선택해 가까이 이동한 3D 시점" decoding="async" loading="lazy"><figcaption><span>자재 랙을 선택해 가까이 이동한 3D 시점</span><a href="/Industry/media/twin-monitor.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/twin-orders.webp" width="1375" height="314" alt="모의 자동차 작업지시와 공정별 대기 상태" decoding="async" loading="lazy"><figcaption><span>모의 자동차 작업지시와 공정별 대기 상태</span><a href="/Industry/media/twin-orders.webp">화면 확대</a></figcaption></figure>
 </div>
 <div class="study-meter" aria-hidden="true"><i></i></div>
 </div>
 <div class="study-copy">
-<article id="chapter-1" data-step="0"><div class="step-meta">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
 <span>01</span>공간 조립</div>
 <h3>템플릿에서 시작해 설비를 배치합니다</h3>
 <p>자동차 조립 템플릿에는 로봇, 이송 장치, 검사 센서가 배치되어 있습니다. 라이브러리에서 설비를 추가하고 바닥 격자에 맞춰 위치와 회전을 조정합니다.</p>
@@ -83,7 +95,7 @@
 <dt>작업 결과</dt>
 <dd>저장하거나 다시 편집할 수 있는 공간 배치</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="실행한 3D 스튜디오에서 캡처한 자동차 조립 셀" decoding="async" loading="lazy"><figcaption><span>실행한 3D 스튜디오에서 캡처한 자동차 조립 셀</span><a href="/Industry/media/assembly-floor.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="실행한 3D 스튜디오에서 캡처한 자동차 조립 셀" decoding="async" loading="lazy"><figcaption><span>실행한 3D 스튜디오에서 캡처한 자동차 조립 셀</span><a href="/Industry/media/assembly-floor.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
 <span>02</span>설비 초점</div>
 <h3>선택한 자산을 공간에서 찾습니다</h3>
 <p>공장이 커지면 목록만으로 장비 위치를 판별하기 어렵습니다. 설비를 선택하면 카메라가 대상을 향하고 주변 적재대와 이송 라인을 함께 읽을 수 있습니다.</p>
@@ -91,7 +103,7 @@
 <dt>확인할 정보</dt>
 <dd>주변 설비와의 공간 관계 · 선택 자산 상태</dd>
 </dl>
-<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="자재 랙을 선택해 가까이 이동한 3D 시점" decoding="async" loading="lazy"><figcaption><span>자재 랙을 선택해 가까이 이동한 3D 시점</span><a href="/Industry/media/twin-monitor.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2"><div class="step-meta">
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="자재 랙을 선택해 가까이 이동한 3D 시점" decoding="async" loading="lazy"><figcaption><span>자재 랙을 선택해 가까이 이동한 3D 시점</span><a href="/Industry/media/twin-monitor.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
 <span>03</span>생산 맥락</div>
 <h3>운영 대시보드에서 공정과 작업을 연결합니다</h3>
 <p>작업지시별 제품과 공정, 계획·실적을 나란히 봅니다. 대시보드의 생산 맥락은 OEE 계산에 사용되고, 확정한 외부 OEE 결과는 다시 현장 화면에서 읽습니다.</p>
@@ -101,8 +113,8 @@
 </dl>
 <div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/twin-orders.webp" width="1375" height="314" alt="모의 자동차 작업지시와 공정별 대기 상태" decoding="async" loading="lazy"><figcaption><span>모의 자동차 작업지시와 공정별 대기 상태</span><a href="/Industry/media/twin-orders.webp">화면 확대</a></figcaption></figure></div></article>
 </div>
-</div></section>
- <section class="field-table"><h2>화면에서 확정할 수 있는 것</h2>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">화면에서 확정할 수 있는 것</h2>
 <table>
 <thead><tr>
 <th>구분</th>
@@ -110,44 +122,48 @@
 <th>판정과 동작</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr data-reveal>
 <th scope="row">공간 편집</th>
 <td>라이브러리의 장비를 설계 공간에 추가합니다.</td>
 <td>가상 배치 위치와 회전을 확인할 수 있습니다. 물리 처리량은 별도 검증 대상입니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">시점 전환</th>
 <td>자산 목록에서 장비 하나를 선택합니다.</td>
 <td>카메라와 자산 속성에서 같은 대상을 찾을 수 있습니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">외부 모드</th>
 <td>연결은 되었지만 해당 태그의 값은 아직 없습니다.</td>
 <td>연결 가능 여부와 현재 관측값을 구분합니다. 임의 수치를 채우지 않습니다.</td>
 </tr>
-<tr>
+<tr data-reveal>
 <th scope="row">생산 맥락</th>
 <td>작업지시와 현재 공정을 확인합니다.</td>
 <td>생산 맥락은 이 제품에서 읽고 구간별 효율은 분석 제품이 계산한 결과를 사용합니다.</td>
 </tr>
 </tbody>
-</table></section><section id="evidence" class="findings"><h2>설계와 검증 기록</h2>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
 <div>
-<div>
+<div data-reveal>
 <h3>설계 결정</h3>
 <p>가상 설비 배치를 만드는 편집기와 외부 신호를 보는 운영 모니터를 분리했습니다. 공간 편집이 현장에 제어 명령을 보내지 않습니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>실행 확인</h3>
 <p>이 페이지의 자동차 조립 셀은 2026.12.08 로컬 빌드의 공간 조립 스튜디오에서 직접 렌더링했습니다. 연동 기록에서는 태그 값과 원본·수신 시각을 별도로 확인했습니다.</p>
 </div>
-<div>
+<div data-reveal>
 <h3>해석 범위</h3>
 <p>공간 배치는 처리량 예측이나 충돌 검사 결과가 아닙니다. 외부 값이 도착하지 않은 구간은 미수신 상태로 표시합니다.</p>
 </div>
 </div></section>
- <nav class="adjacent" aria-label="다른 제품"><a href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a><a href="/Industry/OEEAnalyzer/"><small>다음 제품</small>OEEAnalyzer <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a></nav>
-</div></main><footer class="foot"><div class="wrap foot-inner">
+</div>
+<nav class="adjacent launch-oee" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/OEEAnalyzer/"><span class="next-copy"><small>다음 제품 · 설비종합효율</small><strong lang="en">OEEAnalyzer</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/oee-window.webp" width="948" height="363" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
 <a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
 </div></footer>
 </body>
