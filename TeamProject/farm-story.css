@@ -1,99 +1,476 @@
-/* The exhibit uses the team's four surviving views, each in its original aspect ratio. */
-.grow-story {
-  --forest: #112b25;
-  --rice: #f2eddb;
-  --leaf: #bde37a;
-  background: var(--forest);
-  color: var(--rice);
-  margin: .8rem 0 2.5rem;
-  scroll-margin-top: .5rem;
-}
-.grow-pin { background: var(--forest); padding: clamp(.85rem,2.6vw,2.7rem); }
-.grow-title,.grow-title > div,.grow-control-strip { display: flex; align-items: center; justify-content: space-between; gap: .65rem 1.6rem; }
-.grow-title { padding-bottom: clamp(.65rem,1.5vw,1.5rem); border-bottom: 1px solid #637568; }
-.grow-title > div { justify-content: start; align-items: baseline; flex-wrap: wrap; }
-.grow-title h1 { font: 750 clamp(2.25rem,4.8vw,5.8rem)/.89 Pretendard,sans-serif; letter-spacing: -.085em; }
+/* Smart Grow: 온실 → 측정 → 제어.
+   Scroll state comes from /assets/studio/scroll-scenes.js. Every animated starting state sits
+   under html.scroll-scenes (and @media screen), so without scripts, with reduced motion or in
+   print the page reads as a plain document with the drawings shown complete. */
+/* The library writes these on every scene root each frame. Unregistered they would inherit and
+   restyle the whole scene; farm-story.js hands progress only to the elements that use it. */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --enter { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --exit { syntax: "<number>"; inherits: false; initial-value: 0; }
+body.farm { --forest: #112b25; --deep: #0c211c; --rice: #f2eddb; --leaf: #bde37a; --moss: #637568; --console: #141d26; --bar-h: 3rem; }
+.farm main { overflow-x: clip; }
+.farm .hide-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Exhibit: opening + four views ─────────────────────────────────────── */
+.grow-story { position: relative; background: var(--forest); color: var(--rice); --o: 0; --l1: 1; --l2: 1; --l3: 1; --l4: 1; }
+.grow-story :focus-visible, .flow-scene :focus-visible, .outcome-scene :focus-visible, .next-band :focus-visible, .farm .contents :focus-visible { outline: 3px solid #d1fc97; outline-offset: 3px; }
+.tour-anchor { display: block; height: 0; }
+.grow-pin { position: relative; display: flex; flex-direction: column; padding-block: .9rem clamp(1rem,2.4vh,1.5rem); }
+.grow-bloom, .grow-pin > .sprig { display: none; }
+.grow-top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2rem; }
+.farm .grow-top .trail { padding: 0; color: #b6c7b9; font-size: .8rem; }
+.farm .grow-top .trail a:hover { color: var(--leaf); }
+.grow-skip { color: #e4eecc; font-size: clamp(.78rem,1vw,.92rem); text-underline-offset: .25rem; white-space: nowrap; padding-block: .35rem; }
+.grow-title { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.6rem; padding-block: .5rem .9rem; border-bottom: 1px solid var(--moss); }
+.grow-title h1 { font: 750 clamp(2.6rem,7vw,5.4rem)/.89 Pretendard,sans-serif; letter-spacing: -.085em; white-space: nowrap; }
 .grow-title h1 em { font-family: Georgia,"Times New Roman",serif; font-weight: 500; }
-.grow-title span,.grow-title a { font-size: clamp(.75rem,1vw,.96rem); }
-.grow-title span { color: #cbd6c4; }
-.grow-title a { color: #e4eecc; text-decoration: underline; text-underline-offset: .25rem; white-space: nowrap; }
-.grow-stage { padding-block: clamp(.8rem,2.2vw,2rem); }
-.grow-scene { display: grid; grid-template-columns: minmax(12rem,.86fr) minmax(0,1.4fr); gap: clamp(1.1rem,3vw,3.8rem); align-items: center; margin-bottom: 1rem; }
+.grow-title p { color: #cbd6c4; font-size: clamp(.78rem,1vw,.96rem); }
+.grow-stage { order: 2; position: relative; z-index: 1; display: grid; gap: clamp(1.8rem,4vw,3.4rem); padding-block: clamp(1rem,2.4vw,2rem) .4rem; }
+.grow-scene { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.4fr); gap: clamp(1.1rem,3vw,3.4rem); align-items: center; scroll-margin-top: 1rem; }
 .grow-copy { padding-left: clamp(.1rem,1.2vw,1.4rem); }
-.grow-copy .scene-step { color: var(--leaf); font-size: clamp(.83rem,1vw,1.15rem); font-weight: 650; }
-.grow-copy h2 { font-size: clamp(2.1rem,3.8vw,5.1rem); font-weight: 740; line-height: 1.05; letter-spacing: -.077em; margin-block: .6rem .9rem; }
+.grow-copy .scene-step { display: block; color: var(--leaf); font-size: clamp(.83rem,1vw,1.1rem); font-weight: 650; }
+.grow-copy h2 { font-size: clamp(2.1rem,3.8vw,4.9rem); font-weight: 740; line-height: 1.05; letter-spacing: -.077em; margin-block: .6rem .9rem; }
 .grow-copy p { color: #d6ddd0; font-size: clamp(.87rem,1.09vw,1.18rem); line-height: 1.62; max-width: 30em; }
-.grow-media { min-width: 0; padding: 0; margin: 0; }
-.photo-mount { background: #244136; height: clamp(15rem,51svh,34rem); position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
-.photo-mount::before,.photo-mount::after { content: ""; position: absolute; width: 1.05rem; height: 1.05rem; border: 1px solid #c2d6b4; pointer-events: none; opacity: .88; z-index: 1; }
-.photo-mount::before { top: .58rem; left: .58rem; border-bottom: 0; border-right: 0; }
-.photo-mount::after { bottom: .58rem; right: .58rem; border-top: 0; border-left: 0; }
-.photo-mount img { width: 100%; height: 100%; display: block; object-fit: contain; min-height: 0; padding: clamp(.76rem,1.6vw,1.7rem); }
-.scene-greenhouse .photo-mount { background: #374234; }
+.grow-media, .wipe { min-width: 0; margin: 0; padding: 0; }
+.grow-media figcaption { color: #cad7c8; font-size: .78rem; padding: .38rem 0 0; }
+
+/* The mount keeps each source picture at its own ratio; .shot is sized from the space left by the rig. */
+.photo-mount {
+  --pad: clamp(.7rem,1.5vw,1.5rem); --rig-gap: .7rem; --rig-h: 3.9rem; --mount-h: clamp(15rem,56svh,36rem);
+  --inner-h: calc(var(--mount-h) - 2 * var(--pad));
+  --avail-w: 100%; --avail-h: calc(var(--inner-h) - var(--rig-h) - var(--rig-gap));
+  position: relative; isolation: isolate; overflow: hidden; height: var(--mount-h); padding: var(--pad);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--rig-gap); background: #244136;
+}
+.photo-mount::before, .photo-mount::after { content: ""; position: absolute; width: 1.05rem; height: 1.05rem; border: 1px solid #c2d6b4; pointer-events: none; opacity: .88; z-index: 1; }
+.photo-mount::before { top: .45rem; left: .45rem; border-bottom: 0; border-right: 0; }
+.photo-mount::after { bottom: .45rem; right: .45rem; border-top: 0; border-left: 0; }
+.scene-greenhouse .photo-mount { --avail-h: var(--inner-h); background: #374234; }
 .scene-hardware .photo-mount { background: #343b36; }
 .scene-chart .photo-mount { background: #202830; }
 .scene-space .photo-mount { background: #264434; }
-.grow-media figcaption { color: #cad7c8; font-size: .78rem; padding-top: .38rem; }
-.grow-control-strip { border-top: 1px solid #637568; padding-top: .65rem; }
-.grow-steps,.grow-hint { display: none; }
-.enhanced .grow-steps { display: flex; gap: .35rem; }
-.grow-steps button { padding: .54rem .8rem; min-height: 2.65rem; border: 1px solid #779078; border-radius: 2px; background: transparent; color: var(--rice); font: 610 .85rem/1.2 Pretendard,sans-serif; cursor: pointer; }
+.shot { position: relative; flex: none; overflow: hidden; width: min(var(--avail-w), calc(var(--avail-h) * var(--ratio))); aspect-ratio: var(--ratio); }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Drawn rigs: sensor kinds and actuators as symbols only. No readings are shown anywhere. */
+.rig { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem .9rem; width: 100%; height: var(--rig-h); padding-inline: 1rem; color: #d5e2cf; font-size: .72rem; font-weight: 600; line-height: 1.2; }
+.rig svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rig-group { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.rig-head { display: none; color: var(--leaf); font-size: .7rem; font-weight: 650; }
+.rig-chips { display: grid; gap: .25rem; }
+.chip, .shot-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .26rem .5rem; border: 1px solid #6f8a72; border-radius: 2px; background: #10261fd9; color: var(--rice); white-space: nowrap; }
+.pulse { position: relative; flex: none; width: .46rem; height: .46rem; border-radius: 50%; background: var(--leaf); }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--leaf); opacity: 0; }
+.rig-hardware { --m: clamp(0, calc(var(--l2) * 2.4), 1); --c: clamp(0, calc((var(--l2) - .42) * 2.6), 1); }
+.rig-line { width: 5rem; height: 1.7rem; color: var(--leaf); }
+.rig-line path, .trend path { stroke-width: 2; }
+/* A line "draws" as a wipe: the box slides in while its drawing slides back, so only transforms change. */
+.draw { display: block; overflow: hidden; --v: var(--m); transform: translate3d(calc((var(--v) - 1) * 100%), 0, 0); }
+.draw svg { transform: translate3d(calc((1 - var(--v)) * 100%), 0, 0); }
+.gear { display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; }
+.ico { position: relative; display: block; width: 2.1rem; height: 2.1rem; }
+.ico svg { width: 100%; height: 100%; }
+.led-lit { position: absolute; inset: 0; color: var(--leaf); opacity: var(--c); }
+.led .led-fill { fill: var(--leaf); stroke: none; }
+.servo-arm { position: absolute; left: calc(50% - 1px); top: 12.5%; width: 2px; height: 35%; border-radius: 1px; background: var(--leaf); transform-origin: 50% 100%; transform: rotate(calc(-58deg + 116deg * var(--c))); }
+.servo-arm::before { content: ""; position: absolute; left: -2px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+.rig-trend { --d: clamp(0, calc(var(--l3) * 1.7), 1); gap: .5rem; }
+.trend { display: grid; gap: .2rem; flex: 1; min-width: 0; }
+.trend b { font-weight: 600; white-space: nowrap; }
+.trend svg { width: 100%; height: 1.75rem; color: var(--leaf); }
+.trend:nth-child(1) .draw { --v: clamp(0, calc(var(--d) * 1.8), 1); }
+.trend:nth-child(2) .draw { --v: clamp(0, calc(var(--d) * 1.8 - .25), 1); color: #9fd6c4; }
+.trend:nth-child(3) .draw { --v: clamp(0, calc(var(--d) * 1.8 - .5), 1); color: #e3d98a; }
+.trend:nth-child(4) .draw { --v: clamp(0, calc(var(--d) * 1.8 - .75), 1); color: #c9c4f0; }
+.trend:nth-child(n+2) svg { color: inherit; }
+.rig-link { justify-content: center; gap: .6rem; --w: clamp(0, calc((var(--l4) - .3) * 2.4), 1); }
+.wire { position: relative; flex: 1; max-width: 9rem; height: 2px; background: #5c755f; }
+.wire::after { content: ""; position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(var(--w)); }
+.chip-end { border-color: #9fc46a; opacity: calc(.5 + .5 * var(--w)); }
+.led-glow { position: absolute; inset: 0 0 60% 0; pointer-events: none; opacity: .3; background: radial-gradient(62% 78% at 42% 20%, #fff3b84d, transparent 72%); }
+.shot-tag { position: absolute; font-size: .7rem; font-weight: 650; border-color: #9fc46a; }
+.tag-model { left: 7%; top: 9%; opacity: clamp(0, calc((var(--l1) - .1) * 6), 1); }
+.tag-screen { left: 47%; top: 60%; opacity: clamp(0, calc((var(--l1) - .38) * 6), 1); }
+.sweep { position: absolute; inset: 0; pointer-events: none; border-right: 2px solid var(--leaf); background: linear-gradient(90deg, transparent 72%, #bde37a26); transform: translate3d(calc((var(--l3) - 1) * 100%), 0, 0); opacity: clamp(0, calc((1 - var(--l3)) * 8), 1); }
+.pick { --k: clamp(0, calc(var(--l4) * 2.2), 1); position: absolute; left: 28.5%; top: 28%; width: 38.5%; height: 46%; border: 2px solid var(--leaf); border-radius: 3px; box-shadow: 0 0 0 22rem #08181452; pointer-events: none; opacity: var(--k); transform: scale(calc(1.5 - .5 * var(--k))); }
+
+.grow-control-strip { order: 1; display: none; align-items: center; justify-content: space-between; gap: .65rem 1.6rem; padding-top: .8rem; position: relative; z-index: 2; }
+.enhanced .grow-control-strip { display: flex; flex-direction: row-reverse; }
+.grow-steps { display: flex; gap: .35rem; }
+.grow-steps button { position: relative; overflow: hidden; padding: .54rem .8rem; min-height: 2.65rem; border: 1px solid #779078; border-radius: 2px; background: transparent; color: var(--rice); font: 610 .85rem/1.2 Pretendard,sans-serif; cursor: pointer; }
 .grow-steps button[aria-pressed=true] { background: var(--leaf); color: #19331c; border-color: var(--leaf); }
 .grow-steps button:hover { border-color: var(--leaf); }
-.enhanced .grow-hint { display: block; color: #c0cfc1; font-size: .8rem; text-align: end; }
-.grow-story.tracking { height: calc(var(--pin-height,82svh) + min(230svh,130rem)); }
-.tracking .grow-pin { position: sticky; top: 0; }
-.enhanced .grow-stage { display: grid; }
-.enhanced .grow-scene { grid-area: 1 / 1; margin: 0; pointer-events: none; }
-.enhanced .grow-scene .grow-copy { visibility: hidden; }
-.enhanced .grow-scene.current .grow-copy { visibility: visible; }
-.enhanced .grow-media { opacity: var(--exposure,0); }
-.enhanced .grow-scene.current { z-index: 1; }
-.grow-story :focus-visible { outline: 3px solid #d1fc97; outline-offset: 3px; }
-.flow-board { margin: 1.35rem 0; padding: .4rem clamp(.7rem,2vw,1.6rem); background: #18352c; color: #e4eddf; }
-.flow-row { display: flex; gap: .65rem; align-items: center; padding: .75rem 0; }
-.flow-row + .flow-row { border-top: 1px solid #536d5c; }
-.flow-row strong { font-size: .85rem; width: 2.6em; color: #bde37a; }
-.flow-row ol { display: flex; align-items: center; justify-content: space-between; flex: 1; margin: 0; padding: 0; list-style: none; }
-.flow-row.return ol { flex-direction: row-reverse; }
-.flow-row li { display: flex; align-items: center; gap: .3rem; flex: 1; min-width: 0; font-size: clamp(.69rem,.98vw,.96rem); }
-.flow-row li:last-child { flex: 0 0 auto; }
-.flow-row li:not(:last-child)::after { content: "→"; text-align: center; flex: 1; color: #d2e696; }
-.flow-row.return li { flex-direction: row-reverse; }
-.flow-row.return li:not(:last-child)::after { content: "←"; }
-@media (min-width:1450px) { .grow-title h1 { font-size: 5.1rem; } }
-@media (max-width:760px) {
-  .grow-story { margin-inline: calc(50% - 50vw); }
-  .grow-pin { padding: .95rem max(.85rem,4vw); }
-  .grow-title { align-items: start; }
-  .grow-title > div { display: grid; gap: .26rem; }
-  .grow-title h1 { font-size: clamp(2.35rem,8vw,3.7rem); }
-  .grow-title a { padding-block: .35rem; }
-  .grow-scene { grid-template-columns: minmax(0,1fr); gap: .66rem; }
-  .grow-media { grid-row: 1; }
-  .photo-mount { height: clamp(10rem,34svh,23rem); }
-  .photo-mount img { padding: .7rem; }
+.grow-steps button::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: #2f5a2c; transform-origin: left; transform: scaleX(0); }
+.grow-hint { color: #c0cfc1; font-size: .8rem; }
+
+@media (min-width: 1100px) {
+  .scene-hardware .photo-mount, .scene-chart .photo-mount { flex-direction: row; --rig-w: 12.5rem; --rig-gap: 1.3rem; --avail-w: calc(100% - var(--rig-w) - var(--rig-gap)); --avail-h: var(--inner-h); }
+  .scene-chart .photo-mount { --rig-w: 9.5rem; }
+  .rig-hardware, .rig-trend { width: var(--rig-w); height: auto; padding-inline: 0; flex-direction: column; align-items: stretch; justify-content: center; gap: 1.5rem; font-size: .8rem; }
+  .rig-trend { gap: .9rem; }
+  .rig-hardware .rig-group { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; justify-items: start; }
+  .rig-hardware .rig-head { display: block; grid-column: 1 / -1; font-size: .78rem; }
+  .rig-hardware .rig-chips, .rig-hardware .draw { grid-column: 1 / -1; }
+  .rig-hardware .draw { width: 100%; }
+  .rig-hardware .rig-chips { display: flex; gap: .35rem; }
+  .rig-line { width: 100%; height: 2.6rem; }
+  .ico { width: 3.3rem; height: 3.3rem; }
+  .trend { flex: none; }
+  .trend svg { height: 2.3rem; }
+}
+@media (max-width: 760px) {
+  .grow-scene { grid-template-columns: minmax(0,1fr); gap: .6rem; }
+  .grow-media, .wipe { grid-row: 1; }
+  .photo-mount { --pad: .5rem; --rig-h: 3.5rem; --rig-gap: .45rem; --mount-h: clamp(13rem,42svh,22rem); }
   .grow-copy { padding: 0; }
-  .grow-copy h2 { font-size: clamp(1.55rem,4vw,2.4rem); margin: .2rem 0 .3rem; }
+  .grow-copy h2 { font-size: clamp(1.55rem,6.3vw,2.4rem); margin: .2rem 0 .35rem; word-spacing: .14em; }
   .grow-copy h2 br { display: none; }
-  .grow-copy p { font-size: .87rem; line-height: 1.4; max-width: 44em; }
-  .grow-copy .scene-step,.grow-media figcaption { font-size: .74rem; }
-  .grow-control-strip { display: block; }
-  .grow-steps { display: grid; }
-  .enhanced .grow-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .grow-copy p { font-size: .87rem; line-height: 1.45; max-width: 44em; }
+  .grow-copy .scene-step, .grow-media figcaption { font-size: .74rem; }
+  .rig { font-size: .66rem; gap: .35rem .5rem; }
+  .chip, .shot-tag { padding: .2rem .38rem; gap: .3rem; }
+  .rig-line { width: 3.6rem; }
+  .ico { width: 1.8rem; height: 1.8rem; }
+  .enhanced .grow-control-strip { display: block; }
+  .grow-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
   .grow-steps button { min-height: 2.55rem; padding: .4rem .18rem; font-size: .76rem; }
-  .grow-hint { margin-top: .28rem; text-align: left; }
+  .grow-hint { margin: .3rem 0 0; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .grow-story.tracking .photo-mount img { transform: scale(var(--zoom,1)); transform-origin: 50% 51%; }
-  .grow-scene.current .grow-copy h2 { animation: grow-focus .38s cubic-bezier(.2,.65,.2,1) both; }
-  .flow-board.in-view li:not(:last-child)::after { animation: flow .9s ease-out both; }
-  .flow-board.in-view .return li:not(:last-child)::after { animation-name: reverse-flow; }
-  .flow-board.in-view li:nth-child(2)::after { animation-delay: .17s; }
-  @keyframes grow-focus { from { opacity: .25; transform: translateY(.25em); } }
-  @keyframes flow { from { opacity: .15; transform: translateX(-.6em); } }
-  @keyframes reverse-flow { from { opacity: .15; transform: translateX(.6em); } }
+
+/* ── Facts strip ───────────────────────────────────────────────────────── */
+.farm .facts { margin: 0 auto; padding: clamp(2.6rem,7vh,5rem) 0 clamp(2rem,5vh,3.6rem); gap: 1.4rem clamp(1rem,3vw,3rem); background: none; border: 0; }
+.farm .facts > div { position: relative; padding: 1rem 0 0; border: 0; }
+.farm .facts > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--ink); transform-origin: left; }
+.farm .facts dd { margin-top: .5rem; font-size: clamp(1.15rem,2.1vw,1.9rem); font-weight: 680; letter-spacing: -.04em; line-height: 1.25; }
+
+/* ── Reading: slim sticky contents bar + full-width chapters ───────────── */
+.farm .reading { display: block; margin: 0; }
+.farm .contents { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: nowrap; align-items: center; gap: 0 clamp(1rem,2.4vw,2.2rem); height: var(--bar-h); margin: 0; padding: 0 max(6vw, calc((100% - 1260px) / 2)); border: 0; border-radius: 0; background: #17222cf5; color: #dbe6df; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.farm .contents::-webkit-scrollbar { display: none; }
+.farm .contents > span { flex: none; margin: 0; width: auto; color: #9fb3ab; font-size: .78rem; }
+.farm .contents a { position: relative; flex: none; width: auto; padding: .5rem 0; font-size: .88rem; text-decoration: none; color: #dbe6df; }
+.farm .contents a:hover { color: var(--leaf); text-decoration: none; }
+.farm .contents a[aria-current=location] { color: var(--leaf); font-weight: 650; text-decoration: none; }
+.farm .contents a::after { content: ""; position: absolute; inset: auto 0 .2rem; height: 2px; background: var(--leaf); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.farm .contents a[aria-current=location]::after { transform: none; }
+.farm .contents :focus-visible { outline-offset: -2px; }
+.farm .text { max-width: none; }
+.farm .text section { padding: clamp(4.5rem,12vh,8.5rem) 0; border: 0; scroll-margin-top: calc(var(--bar-h) - 2px); }
+.farm .text h2 { font-size: clamp(2rem,4.4vw,4.1rem); font-weight: 740; letter-spacing: -.065em; line-height: 1.1; margin-bottom: clamp(1rem,2vw,1.6rem); }
+.farm .text p { font-size: clamp(1.02rem,1.25vw,1.2rem); line-height: 1.8; max-width: 34em; }
+.farm .text figure { margin: 0; }
+.farm .text .evidence-list > div { animation: none; }
+.split { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(2rem,5vw,5rem); align-items: center; }
+.split-top { align-items: start; }
+
+/* #model */
+.model-figure .plate { position: relative; background: var(--forest); padding: clamp(.6rem,1.4vw,1.4rem); }
+.model-figure .plate-window { overflow: hidden; aspect-ratio: 581 / 274; }
+.model-figure .plate-window img { width: 100%; height: 100%; object-fit: cover; }
+
+/* #path */
+.farm .text section.flow-scene { padding: 0; background: var(--forest); color: var(--rice); --a: 1; --b: 1; }
+.flow-frame { display: grid; align-content: center; gap: clamp(1rem,4.2vh,3.2rem); padding-block: clamp(3.5rem,9vh,6rem); }
+.flow-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .6rem clamp(1.5rem,4vw,4rem); align-items: end; }
+.farm .text .flow-head h2 { margin: 0; }
+.farm .text .flow-head p { color: #d0dbcd; font-size: clamp(.95rem,1.12vw,1.1rem); line-height: 1.7; }
+.flow-board { margin: 0; padding: .3rem clamp(1rem,3vw,2.6rem); background: var(--deep); border: 1px solid #2c4a3f; color: #e4eddf; }
+.flow-row { display: grid; grid-template-columns: 5.2rem minmax(0,1fr); gap: 1rem; align-items: start; padding: clamp(1.1rem,4.4vh,2.8rem) 0 clamp(1rem,3.6vh,2.3rem); }
+.flow-row + .flow-row { border-top: 1px dashed #33574a; }
+.flow-row strong { color: var(--leaf); font-size: clamp(.9rem,1.15vw,1.12rem); line-height: .8rem; white-space: nowrap; }
+.flow-row strong::after { content: " →"; }
+.flow-row.return strong::after { content: none; }
+.flow-row.return strong::before { content: "← "; }
+.flow-track { position: relative; }
+.flow-track::before, .flow-track::after { content: ""; position: absolute; left: .4rem; right: .4rem; top: calc(.4rem - 1px); height: 2px; background: #3f6152; }
+.flow-track::after { background: var(--leaf); transform-origin: left; transform: scaleX(var(--a)); }
+.return .flow-track::after { transform-origin: right; transform: scaleX(var(--b)); }
+.flow-pulse { position: absolute; left: .4rem; right: .4rem; top: .4rem; height: 0; z-index: 2; pointer-events: none; transform: translate3d(calc(var(--a) * 100%), 0, 0); }
+.return .flow-pulse { transform: translate3d(calc((1 - var(--b)) * 100%), 0, 0); }
+.flow-pulse::before { content: ""; position: absolute; left: -.45rem; top: -.45rem; width: .9rem; height: .9rem; border-radius: 50%; background: #f4ffd6; box-shadow: 0 0 0 .3rem #bde37a40, 0 0 1.3rem .35rem #bde37a8c; }
+.flow-row ol { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 1.45rem 0 0; list-style: none; }
+.flow-row li { position: relative; grid-row: 1; font-size: clamp(.78rem,1.3vw,1.3rem); font-weight: 600; line-height: 1.3; --t: -.06; opacity: clamp(.5, calc(.5 + (var(--a) - var(--t)) * 9), 1); }
+.flow-row li::before { content: ""; position: absolute; top: -1.45rem; left: 0; width: .8rem; height: .8rem; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 3px var(--deep); }
+.flow-row li:nth-child(2) { text-align: center; --t: .44; }
+.flow-row li:nth-child(2)::before { left: calc(50% - .4rem); }
+.flow-row li:nth-child(3) { text-align: right; --t: .93; }
+.flow-row li:nth-child(3)::before { left: auto; right: 0; }
+.flow-row.return li { opacity: clamp(.5, calc(.5 + (var(--b) - var(--t)) * 9), 1); }
+.flow-row.return li:nth-child(1) { grid-column: 3; text-align: right; --t: .02; }
+.flow-row.return li:nth-child(1)::before { left: auto; right: 0; }
+.flow-row.return li:nth-child(3) { grid-column: 1; text-align: left; }
+.flow-row.return li:nth-child(3)::before { left: 0; right: auto; }
+.farm .flow-scene .evidence-list { margin: 0; border-top: 2px solid var(--leaf); }
+.farm .flow-scene .evidence-list > div { grid-template-columns: minmax(9rem,.42fr) minmax(0,1.58fr); padding: 1.1rem 0; border-bottom: 1px solid #2c4a3f; }
+.farm .flow-scene .evidence-list dt { color: var(--leaf); }
+.farm .flow-scene .evidence-list dt { font-size: clamp(1rem,1.25vw,1.2rem); }
+.farm .flow-scene .evidence-list dd { color: #d6ddd0; max-width: 42em; font-size: clamp(1rem,1.25vw,1.2rem); }
+
+/* #people */
+.farm .role-list { margin: 0; }
+.farm .role-list > div { position: relative; grid-template-columns: minmax(7rem,.5fr) 1.5fr; padding: 1.5rem 0 1.5rem 1.3rem; border-top: 1px solid var(--rule); }
+.farm .role-list > div::before { content: ""; position: absolute; left: 0; top: -1px; bottom: 0; width: 3px; background: var(--rule); transform-origin: top; }
+.farm .role-list .role-mine::before { background: #136752; }
+.role-list dt span { position: relative; z-index: 0; display: inline-block; }
+.role-mine dt span::before { content: ""; position: absolute; z-index: -1; left: -.2em; right: -.2em; bottom: .08em; height: .62em; background: var(--leaf); transform-origin: left; }
+
+/* #outcome */
+.farm .text section.outcome-scene { background: var(--console); color: var(--rice); }
+.outcome-head { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: .6rem clamp(2rem,5vw,5rem); align-items: end; }
+.farm .text .outcome-head h2 { margin: 0; }
+.farm .text .outcome-head p { color: #c5d1cd; }
+.outcome-figure { max-width: 44rem; margin: clamp(2.4rem,6vw,4.5rem) auto 0 !important; perspective: 1400px; }
+.farm .text .outcome-figure .plate { background: #1b2030; border: 1px solid #36465a; padding: clamp(.5rem,1.2vw,1.1rem); transform-origin: 50% 100%; box-shadow: 0 2.4rem 4rem -1.6rem #000a; }
+.outcome-figure figcaption { color: #a9b9b4; }
+
+/* #later */
+.later-copy { position: sticky; top: calc(var(--bar-h) + 2rem); }
+.timeline { position: relative; margin: 0; padding-left: clamp(2.2rem,4vw,3.4rem); --fill: 1; --rail: .6rem; }
+.timeline::before, .timeline::after { content: ""; position: absolute; left: calc(var(--rail) - 1px); top: 1.4rem; bottom: 0; width: 2px; background: var(--rule); }
+.timeline::after { background: #136752; transform-origin: top; transform: scaleY(var(--fill)); }
+.tl-item { position: relative; padding-bottom: clamp(1.8rem,4vw,3rem); }
+.tl-mark { position: absolute; z-index: 1; left: calc(var(--rail) - clamp(2.2rem,4vw,3.4rem) - .6rem); top: calc(clamp(2.4rem,5.4vw,4.6rem) / 2 - .6rem); width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--paper); border: 3px solid #136752; }
+.tl-solo .tl-mark { background: var(--leaf); }
+.tl-note .tl-mark { left: calc(var(--rail) - clamp(2.2rem,4vw,3.4rem) - .35rem); top: .45rem; width: .7rem; height: .7rem; border-width: 2px; background: #136752; }
+.tl-open .tl-mark { background: var(--paper); border-style: dashed; }
+.timeline dt { font-weight: 680; line-height: 1.5; }
+.tl-year { display: block; font: 760 clamp(2.4rem,5.4vw,4.6rem)/1 Pretendard,sans-serif; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.tl-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tl-what { display: inline-block; margin-top: .55rem; padding: .22rem .6rem; border: 1px solid var(--ink); border-radius: 2px; font-size: .85rem; }
+.tl-solo .tl-what { background: var(--forest); border-color: var(--forest); color: var(--leaf); }
+.timeline dd { margin-top: .55rem; color: #3b5050; line-height: 1.75; max-width: 36em; }
+.farm .later-line .result { margin-top: .6rem; padding: clamp(1.2rem,2.4vw,1.9rem); border: 0; border-top: 3px solid var(--leaf); background: var(--forest); color: var(--rice); transform-origin: 50% 0; }
+.farm .text .later-line .result p { color: #d6ddd0; font-size: 1rem; line-height: 1.7; }
+.later-line .result strong { color: var(--leaf); }
+
+/* Closing band */
+.next-band { position: relative; overflow: hidden; background: var(--forest); color: var(--rice); }
+.farm .next-case { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: center; align-items: end; gap: .4rem 1.5rem; min-height: clamp(21rem,74svh,42rem); padding-block: clamp(3rem,8vh,6rem); color: var(--rice); text-decoration: none; }
+.next-label { grid-column: 1 / -1; color: var(--leaf); font-size: clamp(.95rem,1.4vw,1.3rem); font-weight: 650; }
+.next-name { font: 850 clamp(3.6rem,16.5vw,15.5rem)/.86 Pretendard,sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+.next-go { display: grid; place-items: center; width: clamp(3.4rem,8vw,7rem); aspect-ratio: 1; margin-bottom: .6vw; border: 2px solid var(--leaf); border-radius: 50%; color: var(--leaf); transition: background-color .3s, color .3s, transform .45s cubic-bezier(.2,.7,.2,1); }
+.next-go .arrow { margin: .35rem .35rem 0 0; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.next-case:hover .next-go, .next-case:focus-visible .next-go { background: var(--leaf); color: #19331c; }
+.next-case:hover .arrow, .next-case:focus-visible .arrow { transform: translate(.25rem,-.25rem); }
+.next-case::after { content: ""; grid-column: 1 / -1; height: 2px; margin-top: 1rem; background: var(--leaf); transform-origin: left; transform: scaleX(.12); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.next-case:hover::after, .next-case:focus-visible::after { transform: none; }
+
+/* Leaves (drawn here as SVG paths) */
+.sprig { position: absolute; z-index: 0; width: clamp(4.5rem,8vw,8.5rem); height: auto; overflow: visible; pointer-events: none; transform-origin: 50% 100%; }
+.sprig .stem { fill: none; stroke: #7fa35a; stroke-width: 2.2; stroke-linecap: round; }
+.sprig .lf { fill: var(--leaf); transform-box: fill-box; transform-origin: 0 50%; }
+.sprig g:nth-of-type(even) .lf { fill: #8fb964; }
+.sprig-c { right: .5vw; bottom: -1.2rem; width: clamp(3rem,5.2vw,6rem); opacity: .55; }
+
+@media (max-width: 860px) {
+  .split, .flow-head, .outcome-head { grid-template-columns: minmax(0,1fr); }
+  .later-copy { position: static; }
+  .farm .contents { padding-inline: 5vw; gap: 0 1.15rem; }
+  .farm .contents > span { display: none; }
+  .farm .contents a { text-decoration: none; }
 }
-@media (max-height:560px) and (min-width:761px) {
-  .photo-mount { height: 13rem; }
+@media (max-width: 600px) {
+  .farm .facts > div { padding-top: .8rem; }
+  .flow-row { grid-template-columns: minmax(0,1fr); gap: .75rem; padding: .85rem 0 .8rem; }
+  .flow-board { padding-inline: .9rem; }
+  .farm .text .flow-head p { font-size: .92rem; line-height: 1.55; }
+  .farm .flow-scene .evidence-list > div { grid-template-columns: minmax(0,1fr); gap: .3rem; padding: .8rem 0; }
+  .farm .flow-scene .evidence-list dd { font-size: .92rem; line-height: 1.55; }
+  .farm .role-list > div { grid-template-columns: 1fr; padding-left: 1rem; }
+  .sprig-c { opacity: .32; }
+}
+
+/* ── Ambient motion, independent of scroll ─────────────────────────────── */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sprig { animation: farm-sway 5.6s ease-in-out infinite alternate; }
+  .sprig-b { animation-duration: 6.8s; animation-delay: -2s; }
+  .pulse::after { animation: farm-ping 2.2s ease-out infinite; }
+  .chip:nth-child(2) .pulse::after, .tag-screen .pulse::after { animation-delay: -1.1s; }
+  .led-glow { animation: farm-flicker 4.6s linear infinite; }
+  .led-lit svg { animation: farm-led 3.1s linear infinite; }
+  /* Loops rest while their scene is off screen or their view is not the current one. */
+  .is-away .sprig, .is-away .pulse::after, .is-away .led-glow, .is-away .led-lit svg, .is-away .flow-pulse,
+  .scroll-scenes .grow-scene:not(.is-current) .pulse::after, .scroll-scenes .grow-scene:not(.is-current) .led-lit svg,
+  .scroll-scenes .grow-story:not([data-step="0"]):not([data-step="1"]) .led-glow { animation-play-state: paused; }
+  @keyframes farm-sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.6deg); } }
+  @keyframes farm-ping { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes farm-flicker { 0%, 100% { opacity: .3; } 8% { opacity: .42; } 11% { opacity: .26; } 14% { opacity: .4; } 52% { opacity: .34; } 55% { opacity: .46; } 60% { opacity: .3; } }
+  @keyframes farm-led { 0%, 100% { opacity: 1; } 8% { opacity: .78; } 11% { opacity: 1; } 52% { opacity: .84; } 56% { opacity: 1; } }
+  @keyframes farm-run { from { transform: translate3d(0,0,0); } to { transform: translate3d(100%,0,0); } }
+  @keyframes farm-run-back { from { transform: translate3d(100%,0,0); } to { transform: translate3d(0,0,0); } }
+}
+
+/* ── Scroll-linked states that need no pinning ─────────────────────────── */
+@media screen {
+  .scroll-scenes .facts > div[data-reveal] { transition-delay: calc(var(--reveal-order,0) * 170ms); }
+  .scroll-scenes .facts > div::before { transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--reveal-order,0) * 170ms + 120ms); }
+  .scroll-scenes .facts > div.is-in::before { transform: none; }
+
+  /* #model: the plate rises out of a clip while the picture drifts inside it */
+  .scroll-scenes .model-figure { --rv: clamp(0, calc(var(--enter,1) * 2.1 - .12), 1); }
+  .scroll-scenes .plate-rise { overflow: hidden; transform: translate3d(0, calc((1 - var(--rv)) * 100%), 0); will-change: transform; }
+  .scroll-scenes .model-figure .plate { transform: translate3d(0, calc((1 - var(--rv)) * (5rem - 100%)), 0); will-change: transform; }
+  .scroll-scenes .model-figure img[data-drift] { transform: translate3d(0, var(--drift,0px), 0) scale(1.14); }
+  .scroll-scenes .model-figure figcaption { opacity: var(--rv); will-change: opacity; }
+
+  /* #people: rows slide in one by one, then the accent line and marker draw */
+  .scroll-scenes .role-list > div[data-reveal] { transition-delay: calc(var(--reveal-order,0) * 220ms); }
+  .scroll-scenes .role-list > div::before { transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--reveal-order,0) * 220ms + 350ms); }
+  .scroll-scenes .role-list > div.is-in::before { transform: none; }
+  .scroll-scenes .role-mine dt span::before { transform: scaleX(0); transition: transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--reveal-order,0) * 220ms + 700ms); }
+  .scroll-scenes .role-mine.is-in dt span::before { transform: none; }
+
+  /* #outcome: the dashboard plate lies back, then stands flat */
+  .scroll-scenes .outcome-figure { --fl: clamp(0, calc(var(--enter,1) * 1.75 - .2), 1); }
+  .scroll-scenes .outcome-figure .plate { transform: rotateX(calc((1 - var(--fl)) * 46deg)) scale(calc(.76 + .24 * var(--fl))); opacity: calc(.3 + .7 * var(--fl)); will-change: transform, opacity; }
+  .scroll-scenes .outcome-figure figcaption { opacity: var(--fl); will-change: opacity; }
+
+  /* #later: farm-story.js sets --fill and the reached/landed classes */
+  .scroll-scenes.farm-live .timeline { --fill: 0; }
+  .scroll-scenes.farm-live .timeline::after { will-change: transform; }
+  .scroll-scenes.farm-live .tl-mark { transform: scale(0); transition: transform .55s cubic-bezier(.3,1.9,.5,1); }
+  .scroll-scenes.farm-live .is-reached .tl-mark { transform: none; }
+  .scroll-scenes.farm-live .tl-item > dd, .scroll-scenes.farm-live .tl-item > dt > span { opacity: .3; transform: translate3d(1.2rem,0,0); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .scroll-scenes.farm-live .tl-item > dt > .tl-year { transform: scale(.88); transform-origin: 0 100%; }
+  .scroll-scenes.farm-live .tl-note > dt { opacity: .3; transition: opacity .5s ease; }
+  .scroll-scenes.farm-live .tl-item.is-reached > dd, .scroll-scenes.farm-live .tl-item.is-reached > dt > span, .scroll-scenes.farm-live .tl-note.is-reached > dt { opacity: 1; transform: none; }
+  .scroll-scenes.farm-live .tl-item.is-reached > dd { transition-delay: .12s; }
+  .scroll-scenes.farm-live .result[data-lands] { opacity: 0; transform: translate3d(0,-2.4rem,0) scale(1.05); transition: opacity .45s ease, transform .7s cubic-bezier(.3,1.5,.5,1); }
+  .scroll-scenes.farm-live .result[data-lands].is-landed { opacity: 1; transform: none; }
+
+  /* Closing band: the next title travels in sideways */
+  .scroll-scenes .next-case { --nx: clamp(0, calc(var(--enter,1) * 1.45 - .12), 1); }
+  .scroll-scenes .next-name { transform: translate3d(calc((1 - var(--nx)) * 42%), 0, 0); will-change: transform; }
+  .scroll-scenes .next-label { transform: translate3d(calc((1 - var(--nx)) * -4rem), 0, 0); opacity: var(--nx); will-change: transform, opacity; }
+  .scroll-scenes .next-go { scale: calc(.4 + .6 * var(--nx)); opacity: var(--nx); will-change: scale, opacity; }
+}
+
+/* ── Pinned scenes (un-pinned below on short viewports) ────────────────── */
+@media screen and (min-height: 621px), screen and (min-height: 561px) and (min-width: 761px) {
+  /* Fallback while farm-story.js has not taken over: derive progress here (restyles the scene). */
+  .scroll-scenes .grow-story:not(.enhanced) {
+    --sp: calc(var(--p,0) * 5);
+    --o: clamp(0, calc(1 - var(--p,0) * 6.25), 1);
+    --l1: clamp(0, calc(var(--sp) - 1), 1); --l2: clamp(0, calc(var(--sp) - 2), 1);
+    --l3: clamp(0, calc(var(--sp) - 3), 1); --l4: clamp(0, calc(var(--sp) - 4), 1);
+  }
+  .scroll-scenes .grow-story {
+    --huge: clamp(4.2rem,15.6vw,15rem); --dock: .3; --title-drop: clamp(1.5rem,8svh,5.5rem);
+    --centre: -33.5%; --lift: 0px; --plate: 1.2; --drop: 10svh; --sx0: .84; --sy0: .72; --arch-v: 47.6%;
+  }
+  @supports (width: 1cqw) { .scroll-scenes .grow-story { --centre: calc(50% - 50cqw); } }
+  .scroll-scenes .tour-anchor { position: absolute; top: calc((var(--scene-length) - 100vh) * .344); }
+  .scroll-scenes .grow-pin { height: 100%; container-type: inline-size; }
+  .scroll-scenes .grow-pin > .sprig { display: block; bottom: -1rem; left: -5.6vw; opacity: calc(.22 + .4 * var(--o)); will-change: transform, opacity; }
+  .scroll-scenes .grow-pin > .sprig-b { left: auto; right: -5.6vw; scale: -1 1; }
+  .scroll-scenes .grow-bloom { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: opacity 1s ease; }
+  .scroll-scenes .grow-story:not([data-step="0"]) .grow-bloom { opacity: .3; }
+  /* Painted once at a quarter of its shown size, then only scaled and faded. */
+  .scroll-scenes .grow-bloom i { position: absolute; left: 50%; top: 56%; width: min(31.25vmin,18.5rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #bde37a52, #bde37a17 50%, transparent 74%); opacity: calc(1 - .45 * var(--o)); transform: scale(calc(4.2 - 1.8 * var(--o))); will-change: transform, opacity; }
+
+  /* Title: huge and centred at load, docks into the header row as the photo opens */
+  .scroll-scenes .grow-title { min-height: calc(var(--huge) * var(--dock) * .89 + 1.4rem); border-bottom-color: transparent; }
+  .scroll-scenes .grow-title::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--moss); opacity: calc(1 - var(--o)); }
+  /* farm-story.js sets .is-opening only while the opening is being scrubbed, so the title and
+     plate are composited while they move and re-rastered sharp once they rest. */
+  .scroll-scenes .is-opening .grow-title h1, .scroll-scenes .is-opening .open-mask, .scroll-scenes .is-opening .scene-greenhouse .photo-mount { will-change: transform; }
+  .scroll-scenes .is-opening .grow-title::after, .scroll-scenes .is-opening .grow-control-strip, .scroll-scenes .is-opening .scene-greenhouse figcaption { will-change: opacity; }
+  .scroll-scenes .grow-title p { margin-left: auto; }
+  .scroll-scenes .grow-title h1 {
+    position: absolute; left: 0; top: .5rem; font-size: var(--huge); transform-origin: 0 0;
+    transform: translate3d(0, calc(var(--o) * var(--title-drop)), 0) scale(calc(var(--dock) + (1 - var(--dock)) * var(--o)));
+    transform: translate3d(calc(var(--o) * (50cqw - 50%)), calc(var(--o) * var(--title-drop)), 0) scale(calc(var(--dock) + (1 - var(--dock)) * var(--o)));
+  }
+
+  /* Stage: the four views share one place */
+  .scroll-scenes .grow-stage { flex: 1; min-height: 0; padding: 0; gap: 0; align-items: center; }
+  .scroll-scenes .grow-scene { grid-area: 1 / 1; }
+  .scroll-scenes .grow-copy { visibility: hidden; transition: visibility 0s .5s; }
+  .scroll-scenes .grow-copy > * { opacity: 0; transform: translate3d(0,2.6rem,0); transition: opacity .32s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+  .scroll-scenes .is-past > .grow-copy > * { transform: translate3d(0,-2.6rem,0); }
+  .scroll-scenes .is-current > .grow-copy { visibility: visible; transition-delay: 0s; }
+  .scroll-scenes .is-current > .grow-copy > * { opacity: 1; transform: none; transition-delay: .2s; }
+  .scroll-scenes .is-current > .grow-copy > h2 { transition-delay: .28s; }
+  .scroll-scenes .is-current > .grow-copy > p { transition-delay: .38s; }
+
+  /* Each view arrives differently: plate settles, wipe, slide, scale */
+  .scroll-scenes .grow-media { opacity: 0; visibility: hidden; transition: opacity .55s ease, transform .95s cubic-bezier(.2,.7,.2,1), visibility 0s .95s; }
+  .scroll-scenes .scene-greenhouse.is-past > .grow-media { transform: scale(.88); }
+  /* The wipe: the box travels one way and the figure the other, so the picture stands still. */
+  .scroll-scenes .wipe { overflow: hidden; transform: translate3d(100%,0,0); transition: transform .95s cubic-bezier(.2,.7,.2,1); }
+  .scroll-scenes .wipe > .grow-media { opacity: 1; transform: translate3d(-100%,0,0); }
+  .scroll-scenes .is-past > .wipe { transform: translate3d(-100%,0,0); }
+  .scroll-scenes .is-past > .wipe > .grow-media { transform: translate3d(100%,0,0); }
+  .scroll-scenes .is-current > .wipe { transform: none; }
+  .scroll-scenes .scene-chart > .grow-media { transform: translate3d(0,18%,0); }
+  .scroll-scenes .scene-chart.is-past > .grow-media { transform: translate3d(0,-12%,0); }
+  .scroll-scenes .scene-space > .grow-media { transform: scale(1.18); }
+  .scroll-scenes .is-current > .grow-media, .scroll-scenes .is-current > .wipe > .grow-media,
+  .scroll-scenes .grow-story[data-step="0"] .scene-greenhouse > .grow-media { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .scroll-scenes .grow-story[data-step="0"] .scene-greenhouse > .grow-media { transform: translate3d(var(--centre), var(--lift), 0) scale(var(--plate)); }
+
+  /* Opening: an arch window that grows into the plate (scrubbed, so no transition) */
+  /* Window scale: arch-sized at --o 1, larger than the plate at --o 0 so its round top clears the corners. */
+  .scroll-scenes .open-mask { --sx: calc(1.4 - var(--sx0) * var(--o)); --sy: calc(1.6 - var(--sy0) * var(--o)); --k: calc(1 - .36 * var(--o)); }
+  .scroll-scenes .grow-story[data-step="0"] .open-mask { overflow: hidden; border-radius: 50% 50% 0 0 / var(--arch-v) var(--arch-v) 0 0; transform: translate3d(0, calc(var(--o) * var(--drop)), 0) scale(calc(var(--k) * var(--sx)), calc(var(--k) * var(--sy))); }
+  .scroll-scenes .grow-story[data-step="0"] .scene-greenhouse .photo-mount { transform: scale(calc(1 / var(--sx)), calc(1 / var(--sy))); }
+  .scroll-scenes .grow-media figcaption { transition: opacity .25s ease; }
+  .scroll-scenes .grow-story:not([data-step="0"]) .grow-scene:not(.is-current) figcaption { opacity: 0; }
+  .scroll-scenes .scene-greenhouse figcaption { opacity: calc(1 - var(--o) * 1.6); }
+  .scroll-scenes .scene-greenhouse .shot img { transform: scale(calc(1 + var(--l1) * .06)); }
+  .scroll-scenes .shot-tag { translate: 0 calc((1 - var(--l1)) * .8rem); }
+  .scroll-scenes .scene-hardware .shot img { transform: scale(calc(1.07 - var(--l2) * .07)); }
+  .scroll-scenes .scene-space .shot img { transform: scale(calc(1 + var(--l4) * .05)); }
+  /* Everything scrubbed inside the current view sits on its own layer; other views hold none. */
+  .scroll-scenes .is-current .shot img, .scroll-scenes .is-current .draw, .scroll-scenes .is-current .draw svg, .scroll-scenes .is-current .servo-arm, .scroll-scenes .is-current .wire::after { will-change: transform; }
+  .scroll-scenes .is-current .shot-tag { will-change: translate, opacity; }
+  .scroll-scenes .is-current .sweep, .scroll-scenes .is-current .pick { will-change: transform, opacity; }
+  .scroll-scenes .is-current .led-lit, .scroll-scenes .is-current .chip-end { will-change: opacity; }
+  .scroll-scenes .grow-steps button[aria-pressed=true]::after { will-change: transform; }
+
+  .scroll-scenes .grow-control-strip { order: 3; flex-direction: row; border-top: 1px solid var(--moss); padding-top: .65rem; opacity: calc(1 - var(--o) * 1.5); }
+  .scroll-scenes .grow-control-strip:focus-within { opacity: 1; }
+  .scroll-scenes .grow-steps button:nth-child(1)::after { transform: scaleX(var(--l1)); }
+  .scroll-scenes .grow-steps button:nth-child(2)::after { transform: scaleX(var(--l2)); }
+  .scroll-scenes .grow-steps button:nth-child(3)::after { transform: scaleX(var(--l3)); }
+  .scroll-scenes .grow-steps button:nth-child(4)::after { transform: scaleX(var(--l4)); }
+  .scroll-scenes .grow-steps button:not([aria-pressed=true])::after { opacity: 0; }
+
+  /* #path: the bar above stays, so the pinned frame starts under it */
+  .scroll-scenes .text section.flow-scene:not(.is-wired) { --a: clamp(0, calc(var(--p,0) * 3.75), 1); --b: clamp(0, calc((var(--p,0) * 3 - 1) * 1.25), 1); }
+  .scroll-scenes .flow-scene > .scene-sticky { top: var(--bar-h); height: calc(100svh - var(--bar-h)); }
+  .scroll-scenes .flow-frame { height: 100%; padding-block: clamp(.8rem,3vh,2.4rem); }
+  .scroll-scenes .flow-scene .evidence-list > div { border-bottom: 0; padding-bottom: 0; }
+  .scroll-scenes .flow-pulse { opacity: clamp(0, calc(var(--a) * 30), 1); will-change: transform, opacity; }
+  .scroll-scenes .flow-track::after { will-change: transform; }
+  .scroll-scenes .return .flow-pulse { opacity: clamp(0, calc(var(--b) * 30), 1); }
+}
+@media screen and (min-height: 621px) and (prefers-reduced-motion: no-preference), screen and (min-height: 561px) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .scroll-scenes .flow-scene[data-step="2"] .flow-pulse { animation: farm-run 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+  .scroll-scenes .flow-scene[data-step="2"] .return .flow-pulse { animation-name: farm-run-back; animation-delay: -1.3s; }
+}
+@media screen and (min-height: 621px) and (max-width: 760px) {
+  .scroll-scenes .grow-story { --huge: clamp(3.4rem,16.4vw,6.4rem); --dock: .42; --title-drop: 9svh; --centre: 0px; --lift: 4.2rem; --plate: 1.05; --drop: 5svh; --sx0: .5; --sy0: .66; --arch-v: 43.8%; }
+  .scroll-scenes .grow-story .photo-mount { --mount-h: clamp(10rem, calc(100svh - 23.5rem), 24rem); }
+  .scroll-scenes .grow-pin { padding-block: .5rem .7rem; }
+  .scroll-scenes .grow-pin > .sprig { left: -1.2rem; opacity: calc(var(--o) * .45); }
+  .scroll-scenes .grow-pin > .sprig-b { left: auto; right: -1.2rem; }
+  .scroll-scenes .grow-control-strip { display: block; padding-top: .5rem; }
+  .scroll-scenes .flow-frame { gap: .8rem; padding-block: .8rem; }
+  .scroll-scenes .flow-scene h2 { font-size: clamp(1.7rem,7.4vw,2.4rem); }
+}
+/* Short viewports: nothing is pinned, every step is stacked and readable. */
+@media (max-height: 560px), (max-width: 760px) and (max-height: 620px) {
+  .scroll-scenes .scene-pin { height: auto; }
+  .scroll-scenes .scene-sticky { position: static; height: auto; overflow: visible; }
+  .scroll-scenes .flow-scene .scene-stack { display: block; }
+  .scroll-scenes .flow-scene .scene-stack > [data-step-item] { opacity: 1; visibility: visible; transform: none; }
+}
+@media print {
+  .farm .contents, .later-copy { position: static; }
+  .enhanced .grow-control-strip { display: none; }
+  /* Progress written inline by farm-story.js must not print a half-drawn state. */
+  .grow-story *, .flow-board { --o: 0 !important; --l1: 1 !important; --l2: 1 !important; --l3: 1 !important; --l4: 1 !important; --a: 1 !important; --b: 1 !important; }
+  /* The shared print rules reveal stacked step items but leave them in one grid cell. */
+  .scroll-scenes .flow-scene .scene-stack { display: block; }
 }

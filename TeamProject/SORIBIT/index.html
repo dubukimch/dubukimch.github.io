@@ -7,10 +7,14 @@
   <title>SORIBIT | 소리를 눈으로 읽는 플레이어 · RAK</title>
   <meta name="description" content="영상 위에는 상황음, 아래에는 대사, 테두리에는 소리의 세기. 농인·난청 관객이 필요한 감각 표현을 직접 고르는 웹·Android 플레이어입니다.">
   <link rel="stylesheet" href="/TeamProject/journal.css">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+  <link rel="stylesheet" href="/TeamProject/soribit-story.css">
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
   <script defer src="/TeamProject/journal.js"></script>
+  <script defer src="/TeamProject/soribit-story.js"></script>
   <script defer src="/TeamProject/screening.js"></script>
 </head>
-<body class="sound">
+<body class="sound story">
   <a href="#main" class="skip">본문으로 바로가기</a>
   <header class="top"><div class="wrap">
     <a href="/TeamProject/SORIBIT/" class="wordmark"><img src="/TeamProject/media/soribit-mark.webp" width="41" height="30" alt="">SORIBIT</a>
@@ -18,30 +22,53 @@
       <a href="/">Home</a><a href="/Industry/">Industry</a><a href="/TeamProject/" aria-current="true">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a>
     </nav>
   </div></header>
-  <main id="main" class="wrap">
-    <div class="trail"><a href="/TeamProject/">Team Journal</a><span aria-hidden="true">/</span><span lang="en">SORIBIT</span></div>
-    <section id="screening" class="screening" data-film aria-labelledby="film-title">
-      <div class="screening-pin">
-        <header class="screening-head">
-          <div><h1 id="film-title" lang="en">SORIBIT</h1><p>소리를 눈으로 읽는 플레이어</p></div>
-          <nav class="film-links" aria-label="주요 장면"><a class="js-control" href="#screening" data-seek="22.45">레이싱</a><a class="js-control" href="#screening" data-seek="30.85">긴장</a><a href="#lab">시연 건너뛰기 <span aria-hidden="true">↓</span></a></nav>
-        </header>
-        <div class="film-viewport" data-shot="opening">
-          <img class="film-still" src="/TeamProject/media/soribit-shot-00.webp" width="1280" height="720" alt="">
-          <video class="film-source" src="/TeamProject/media/soribit-screening.mp4" poster="/TeamProject/media/soribit-shot-00.webp" width="1280" height="720" controls muted playsinline preload="auto" aria-label="소리빛 최종 시연 영상"></video>
+  <main id="main">
+    <div class="trail wrap"><a href="/TeamProject/">Team Journal</a><span aria-hidden="true">/</span><span lang="en">SORIBIT</span></div>
+
+    <section class="sb-hero scene-pin" data-scene aria-labelledby="hero-title">
+      <div class="scene-sticky">
+        <canvas class="sb-wave" aria-hidden="true"></canvas>
+        <div class="sb-hero-title">
+          <h1 id="hero-title" lang="en">SORIBIT</h1>
+          <p>소리를 눈으로 읽는 플레이어</p>
         </div>
-        <div class="film-info">
-          <div class="film-copy"><h2>무음으로 보는 출발선</h2><p>소리를 끈 채 밤의 서킷을 봅니다. 트랙과 피트 크루가 보이지만, 화면 밖에서 들려오는 소리는 알 수 없습니다.</p></div>
-          <div class="film-controls js-control">
-            <div class="film-time"><label for="film-position">시연 위치</label><output for="film-position">00:00 / 01:00</output></div>
-            <input id="film-position" type="range" min="0" max="60.125" value="0" step="0.05" aria-label="시연 시간">
-            <label class="chapter-select"><span>장면 이동</span><select aria-label="시연 장면 선택"></select></label>
-          </div>
+        <div class="sb-frame">
+          <span class="sb-chip sb-chip-top" aria-hidden="true">상황 자막</span>
+          <p class="sb-lines"><span>영상 위에는 <em>상황음</em>,</span> <span>아래에는 <em>대사</em>,</span> <span>테두리에는 <em>소리의 세기</em>.</span></p>
+          <span class="sb-chip sb-chip-bottom" aria-hidden="true">대사 자막</span>
         </div>
-        <p class="film-gesture js-control">스크롤하거나 시간 막대를 움직여 시연을 따라가세요.</p>
+        <p class="sb-lede">농인·난청 관객이 필요한 감각 표현을 직접 고르는 웹·Android 플레이어입니다.</p>
+        <p class="sb-cue" aria-hidden="true">스크롤</p>
       </div>
     </section>
-    <details class="film-transcript">
+
+    <section id="screening" class="screening" data-film aria-labelledby="film-title">
+      <div class="screening-pin">
+        <canvas class="film-aura" width="160" height="100" aria-hidden="true"></canvas>
+        <div class="wrap film-wrap">
+          <header class="screening-head">
+            <div><p id="film-title" class="film-kicker">최종 시연</p><p>약 1분 · 15개 장면</p></div>
+            <nav class="film-links" aria-label="주요 장면"><a class="js-control" href="#screening" data-seek="22.45">레이싱</a><a class="js-control" href="#screening" data-seek="30.85">긴장</a><a href="#lab">시연 건너뛰기 <span aria-hidden="true">↓</span></a></nav>
+          </header>
+          <div class="film-viewport" data-shot="opening">
+            <img class="film-still" src="/TeamProject/media/soribit-shot-00.webp" width="1280" height="720" alt="">
+            <video class="film-source" src="/TeamProject/media/soribit-screening.mp4" poster="/TeamProject/media/soribit-shot-00.webp" width="1280" height="720" controls muted playsinline preload="auto" aria-label="소리빛 최종 시연 영상"></video>
+          </div>
+          <canvas class="film-wave" aria-hidden="true"></canvas>
+          <div class="film-info">
+            <div class="film-copy"><p class="film-count" aria-hidden="true"><b>01</b><span>/ 15</span></p><div class="film-words"><h2>무음으로 보는 출발선</h2><p>소리를 끈 채 밤의 서킷을 봅니다. 트랙과 피트 크루가 보이지만, 화면 밖에서 들려오는 소리는 알 수 없습니다.</p></div></div>
+            <div class="film-controls js-control">
+              <div class="film-time"><label for="film-position">시연 위치</label><output for="film-position">00:00 / 01:00</output></div>
+              <input id="film-position" type="range" min="0" max="60.125" value="0" step="0.05" aria-label="시연 시간">
+              <label class="chapter-select"><span>장면 이동</span><select aria-label="시연 장면 선택"></select></label>
+            </div>
+          </div>
+          <p class="film-gesture js-control">스크롤하거나 시간 막대를 움직여 시연을 따라가세요.</p>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+    <details class="film-transcript" data-reveal>
       <summary>15개 장면을 사진과 글로 보기</summary>
       <ol>
           <li data-start="0" data-frame="0.65" data-shot="opening">
@@ -106,43 +133,93 @@
           </li>
       </ol>
     </details>
-    <section class="scene-review" id="lab" aria-labelledby="lab-title">
-      <header><h2 id="lab-title">레이싱의 속도와 스릴러의 긴장</h2><p>두 장면에서 소리의 어떤 정보가 화면에 남는지 비교해 보세요.</p></header>
-      <div class="scene-pair">
-        <figure>
-          <img src="/TeamProject/media/soribit-racing.webp" loading="lazy" width="1008" height="645" alt="서킷을 달리는 빨간 경주차와 차체를 둘러싼 파형">
-          <figcaption><h3>엔진 소리가 커지는 순간</h3><p>출발등이 켜지고 차가 튀어나오자 빨간 파형이 길어집니다. 이어 차가 지나가는 쪽을 따라 파형의 위치도 바뀝니다.</p><a class="scene-jump" href="#screening" data-seek="22.45">레이싱 장면으로 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <figure>
-          <img src="/TeamProject/media/soribit-tension.webp" loading="lazy" width="1008" height="645" alt="푸른 조명을 받은 인물 옆에 주황색 점과 ‘긴장’이 표시된 감상 화면">
-          <figcaption><h3>심장 박동이 빨라지는 순간</h3><p>인물의 표정 옆에 주황색 ‘긴장’이 남습니다. 상황 자막과 대사 자막을 차례로 켜면 심장 소리와 속삭임을 구분해 읽을 수 있습니다.</p><a class="scene-jump" href="#screening" data-seek="30.85">긴장 장면으로 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-      </div>
+    </div>
+
+    <section class="scene-review scene-pin" id="lab" data-scene data-steps="2" aria-labelledby="lab-title">
+      <div class="scene-sticky"><div class="wrap lab-layout">
+        <header><h2 id="lab-title"><span class="lab-word-race">레이싱의 속도</span>와 <span class="lab-word-tense">스릴러의 긴장</span></h2><p>두 장면에서 소리의 어떤 정보가 화면에 남는지 비교해 보세요.</p></header>
+        <div class="scene-pair">
+          <figure data-step-item="0">
+            <div class="lab-shot"><img src="/TeamProject/media/soribit-racing.webp" loading="lazy" width="1008" height="645" alt="서킷을 달리는 빨간 경주차와 차체를 둘러싼 파형"></div>
+            <figcaption><h3>엔진 소리가 커지는 순간</h3><p>출발등이 켜지고 차가 튀어나오자 빨간 파형이 길어집니다. 이어 차가 지나가는 쪽을 따라 파형의 위치도 바뀝니다.</p><a class="scene-jump" href="#screening" data-seek="22.45">레이싱 장면으로 <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure data-step-item="1">
+            <div class="lab-shot"><img src="/TeamProject/media/soribit-tension.webp" loading="lazy" width="1008" height="645" alt="푸른 조명을 받은 인물 옆에 주황색 점과 ‘긴장’이 표시된 감상 화면"></div>
+            <figcaption><h3>심장 박동이 빨라지는 순간</h3><p>인물의 표정 옆에 주황색 ‘긴장’이 남습니다. 상황 자막과 대사 자막을 차례로 켜면 심장 소리와 속삭임을 구분해 읽을 수 있습니다.</p><a class="scene-jump" href="#screening" data-seek="30.85">긴장 장면으로 <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </div></div>
     </section>
-    <dl class="facts"><div><dt>팀</dt><dd>접근성·영상·개발 3인</dd></div><div><dt>개발 기간</dt><dd>2026년 10월 말–12월 초</dd></div><div><dt>내 역할</dt><dd>소리 분석 · 웹과 Android 개발</dd></div></dl>
+
+    <dl class="facts wrap" data-reveal-group><div data-reveal><dt>팀</dt><dd>접근성·영상·개발 3인</dd></div><div data-reveal><dt>개발 기간</dt><dd>2026년 10월 말–12월 초</dd></div><div data-reveal><dt>내 역할</dt><dd>소리 분석 · 웹과 Android 개발</dd></div></dl>
+
     <div class="reading"><nav class="contents" aria-label="사례 목차"><span>이 기록에서</span><a href="#design">감상 화면</a><a href="#pipeline">제작에서 재생까지</a><a href="#people">협업과 내 역할</a><a href="#field">당사자 체험</a><a href="#outcome">최종 결과</a><a href="#follow">제출 이후의 연구</a></nav>
-      <div class="text"><section id="design"><h2>대사와 소리는 다른 곳에</h2>
-<p>인물이 무슨 말을 하는지와 화면 밖에서 어떤 소리가 나는지는 서로 다른 정보입니다. 팀은 대사는 화면 아래, 상황음은 위에 배치했습니다. 소리의 세기와 방향은 영상 가장자리의 파형으로 전해 화면 중앙을 비웠습니다.</p>
-<p>관객은 대사 자막, 상황 자막, 파형과 진동을 각각 선택합니다. 제작자가 소리를 설명한 자막이나 구간별 표현을 준비하면 그 내용을 재생에 반영할 수 있습니다.</p>
-    <figure><div class="detail-cover cover cover-sound"><div class="sound-sheet"><img src="/TeamProject/media/soribit-player.webp" width="938" height="728" alt="최종 시연에서 확인한 레이싱 감상 화면과 둘레의 파형"></div><div class="phone"><img src="/TeamProject/media/soribit-mobile.webp" width="432" height="787" alt="최종 시연의 휴대폰 화면에 표시된 감상 스위치와 영상"></div></div><figcaption>팀의 최종 시연 영상에서 발췌한 레이싱 플레이어와 휴대폰 감상 화면.</figcaption></figure></section>
-<section id="pipeline"><h2>한 장면이 재생 자료가 되기까지</h2><p>제작자는 자기 영상에 어울리는 표현을 지정하고, 관객은 그 표현을 자신이 편한 방식으로 읽습니다. 이 두 쪽이 서로의 설정을 덮어쓰지 않도록 재생 자료와 기기별 선택을 구분했습니다.</p><dl class="evidence-list"><div><dt>영상에 의도를 싣기</dt><dd>제작자는 영상과 함께 대사 자막·상황 자막, 구간별 파형 모양과 진동 시점을 담은 자료를 선택해 보냅니다. 말하지 않는 장면에도 제작자가 직접 효과음 설명을 붙일 수 있습니다.</dd></div><div><dt>분석과 게시를 잇기</dt><dd>영상이 도착하고 검토가 끝나면 분석 단계에서 소리 종류·대사·구간을 재생 시간에 맞춥니다. 제작자가 준비한 자막이나 표현 기준이 있으면 감상 화면에 반영합니다.</dd></div><div><dt>내 기기에서 조절하기</dt><dd>웹과 Android가 공통 감상 화면을 사용합니다. 관객은 자막과 테두리를 따로 켜고, 제작자가 지정한 파형 모양을 따를지도 영상별로 선택합니다. 기기 진동과 기기 파일 선택은 Android 쪽에서 연결했습니다.</dd></div></dl></section>
-<section id="people"><h2>같은 장면을 세 가지 관점에서</h2>
-<p>팀은 소리 없이 영상을 본 뒤 어느 순간에 어떤 정보가 필요한지 함께 짚었습니다. 제작자가 고른 표현, 현장에서 들은 의견, 실제 앱의 동작을 같은 장면에 놓고 비교했습니다.</p><dl class="role-list"><div><dt>접근성 · 진행</dt><dd>팀장은 테스트 영상과 접근성 조사를 준비하고, 참여자 체험과 의견 수집을 진행했습니다.</dd></div><div><dt>영상 · 시각 설계</dt><dd>영상 담당은 시나리오와 편집, 소리별 시각 표현, 시연·발표 자료를 맡았습니다. 실제 장면에 맞춰 효과음을 설명하는 자막도 준비했습니다.</dd></div><div><dt>내 역할 · 개발</dt><dd>영상의 소리와 음량을 분석하고 재생 시간에 맞춰 파형·자막·진동을 연결했습니다. 웹과 Android의 감상·제작 화면을 구현하고, 팀이 전달한 기기별 오류를 재현해 수정했습니다.</dd></div></dl>
-</section>
-<section id="field"><h2>파형과 수어가 동시에 움직일 때</h2>
-<p>11월 29일 농인 참여자 세 명이 Android 기기로 예시 영상을 감상하고 사용 전후 설문에 응답했습니다. 파형의 색과 움직임이 자주 바뀌면 인물과 수어에 집중하기 어렵고, 새소리를 ‘동물’로만 표시하면 장면을 이해하기 어렵다는 의견이 나왔습니다.</p>
-<p>팀은 같은 장면을 무음으로 다시 보며 파형의 전환 빈도를 살폈습니다. 제작팀은 ‘토끼 발소리’처럼 소리를 구체적으로 적고 대사와 효과음을 두 자막 파일로 나눴습니다. 저는 제작자가 준비한 두 자막을 앱에서 각각 켜고 끌 수 있도록 연결했습니다.</p>
-<dl class="evidence-list"><div><dt>세 명 중 두 명이 고른 단서</dt><dd>가장 도움이 된 요소로 두 명이 막대 길이에 나타난 소리 크기를 골랐습니다. 팀은 처음 보는 관객이 막대 길이를 해석할 수 있도록 사용 안내의 우선순위를 정했습니다.</dd></div><div><dt>세 명 모두 해석하기 어려웠던 색</dt><dd>막대 색의 의미를 묻자 세 명 모두 모르겠다고 답했습니다. 기본 파형은 한 색으로 두고, 분위기 색과 표시 항목을 원하는 관객이 조절할 수 있게 했습니다.</dd></div><div><dt>현장에서 멈춘 과제</dt><dd>개인 영상을 불러오는 ‘만들기’ 체험은 현장에서 끝까지 진행하지 못했습니다. 현장 담당이 기기와 상황을 전달했고, 개발 쪽에서는 영상 선택부터 재생 화면 진입까지 재현할 항목을 정리했습니다.</dd></div></dl>
-</section>
-<section id="outcome"><h2>감상과 제작이 이어지는 시제품</h2>
-<p>관객은 홈에서 영상을 골라 원하는 표현을 켜고 재생합니다. 제작자는 영상을 올릴 때 선택 사항으로 자막과 표현 자료를 첨부하고, 내 게시물에서 진행 상태와 공개 범위를 확인합니다.</p>
-<div class="result"><strong>12월 최종 제출</strong><p>Android 설치본과 웹 버전, 서비스 시나리오, 약 1분 분량의 시연 영상으로 이 흐름을 담았습니다. 체험에서 나온 응답은 참여자 세 명과 당시 시제품에 한해 해석했습니다.</p></div>
-</section>
-        <section id="follow"><h2>최종 제출 이후, 음악의 흐름으로</h2><p>참여자 중에는 공연을 볼 때 곡이 어떻게 흘러가는지 알고 싶다는 의견이 있었습니다. 12월 후속 연구에서는 악기별 소리를 시간축에 놓는 별도 시제품을 만들었습니다. 드럼·베이스·기타·건반을 구분하는 표시와 움직임을 줄여 보는 방식을 시험했습니다.</p>
-<p>12월 7일 개발 기록은 합성 음악을 이용한 통합 확인과 실제 분석기를 연결한 실행 점검을 구분해 남겼습니다. 이 단계의 결과는 후속 시제품의 동작 범위이며, 11월 당사자 체험이나 12월 초 최종 제출본의 평가에는 포함되지 않았습니다.</p></section>
-<a href="/TeamProject/smart-farm/" class="next-case">다른 팀 프로젝트 · Smart Grow <span class="arrow" aria-hidden="true"></span></a>
+      <div class="contents-line" aria-hidden="true"></div>
+      <div class="text">
+<section id="design" class="sb-design scene-pin" data-scene data-steps="2">
+  <div class="scene-sticky"><div class="wrap sb-split">
+    <div class="sb-split-copy">
+      <h2>대사와 소리는<br> 다른 곳에</h2>
+      <div class="sb-paras">
+<p data-step-item="0">인물이 무슨 말을 하는지와 화면 밖에서 어떤 소리가 나는지는 서로 다른 정보입니다. 팀은 대사는 화면 아래, 상황음은 위에 배치했습니다. 소리의 세기와 방향은 영상 가장자리의 파형으로 전해 화면 중앙을 비웠습니다.</p>
+<p data-step-item="1">관객은 대사 자막, 상황 자막, 파형과 진동을 각각 선택합니다. 제작자가 소리를 설명한 자막이나 구간별 표현을 준비하면 그 내용을 재생에 반영할 수 있습니다.</p>
       </div>
     </div>
+    <figure class="sb-devices"><div class="sb-devices-stage"><div class="sb-player"><img src="/TeamProject/media/soribit-player.webp" width="938" height="728" alt="최종 시연에서 확인한 레이싱 감상 화면과 둘레의 파형"></div><div class="sb-phone"><img src="/TeamProject/media/soribit-mobile.webp" width="432" height="787" alt="최종 시연의 휴대폰 화면에 표시된 감상 스위치와 영상"></div></div><figcaption>팀의 최종 시연 영상에서 발췌한 레이싱 플레이어와 휴대폰 감상 화면.</figcaption></figure>
+  </div></div>
+</section>
+<section id="pipeline" class="sb-pipeline">
+  <header class="wrap sb-section-head" data-reveal-group><h2 data-reveal="mask"><span>한 장면이 재생 자료가 되기까지</span></h2><p data-reveal>제작자는 자기 영상에 어울리는 표현을 지정하고, 관객은 그 표현을 자신이 편한 방식으로 읽습니다. 이 두 쪽이 서로의 설정을 덮어쓰지 않도록 재생 자료와 기기별 선택을 구분했습니다.</p></header>
+  <div class="sb-flow scene-pin" data-scene data-steps="3">
+    <div class="scene-sticky"><div class="wrap sb-split">
+      <div class="sb-split-copy">
+        <p class="sb-step-count" aria-hidden="true"><b>1</b><span>/ 3</span></p>
+        <dl class="sb-steps"><div data-step-item="0"><dt>영상에 의도를 싣기</dt><dd>제작자는 영상과 함께 대사 자막·상황 자막, 구간별 파형 모양과 진동 시점을 담은 자료를 선택해 보냅니다. 말하지 않는 장면에도 제작자가 직접 효과음 설명을 붙일 수 있습니다.</dd></div><div data-step-item="1"><dt>분석과 게시를 잇기</dt><dd>영상이 도착하고 검토가 끝나면 분석 단계에서 소리 종류·대사·구간을 재생 시간에 맞춥니다. 제작자가 준비한 자막이나 표현 기준이 있으면 감상 화면에 반영합니다.</dd></div><div data-step-item="2"><dt>내 기기에서 조절하기</dt><dd>웹과 Android가 공통 감상 화면을 사용합니다. 관객은 자막과 테두리를 따로 켜고, 제작자가 지정한 파형 모양을 따를지도 영상별로 선택합니다. 기기 진동과 기기 파일 선택은 Android 쪽에서 연결했습니다.</dd></div></dl>
+      </div>
+      <div class="sb-screens">
+        <figure data-step-item="0"><img src="/TeamProject/media/soribit-shot-12.webp" loading="lazy" width="1280" height="720" alt="‘만들기’에서 영상 파일을 고르자 분석 진행 막대가 차오르고 ‘분석 완료’가 표시된 화면"><figcaption>최종 시연 00:48 · 내 영상 올리기</figcaption></figure>
+        <figure data-step-item="1"><img src="/TeamProject/media/soribit-shot-09.webp" loading="lazy" width="1280" height="720" alt="푸른 조명의 인물 위쪽에 심장 박동 상황 자막, 아래쪽에 속삭이는 대사 자막이 놓인 감상 화면"><figcaption>최종 시연 00:32 · 위에는 상황 자막, 아래에는 대사 자막</figcaption></figure>
+        <figure data-step-item="2"><img src="/TeamProject/media/soribit-shot-10.webp" loading="lazy" width="1280" height="720" alt="세로 휴대폰의 감상 스위치와 휴대폰 양옆으로 번지는 진동 곡선"><figcaption>최종 시연 00:37 · 휴대폰에서 느끼는 진동</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+</section>
+<section id="people" class="sb-people">
+  <div class="wrap">
+    <header class="sb-section-head" data-reveal-group><h2 data-reveal="mask"><span>같은 장면을 세 가지 관점에서</span></h2>
+<p data-reveal>팀은 소리 없이 영상을 본 뒤 어느 순간에 어떤 정보가 필요한지 함께 짚었습니다. 제작자가 고른 표현, 현장에서 들은 의견, 실제 앱의 동작을 같은 장면에 놓고 비교했습니다.</p></header>
+    <dl class="role-list sb-roles" data-scene><div><dt>접근성 · 진행</dt><dd>팀장은 테스트 영상과 접근성 조사를 준비하고, 참여자 체험과 의견 수집을 진행했습니다.</dd></div><div><dt>영상 · 시각 설계</dt><dd>영상 담당은 시나리오와 편집, 소리별 시각 표현, 시연·발표 자료를 맡았습니다. 실제 장면에 맞춰 효과음을 설명하는 자막도 준비했습니다.</dd></div><div class="sb-mine"><dt>내 역할 · 개발</dt><dd>영상의 소리와 음량을 분석하고 재생 시간에 맞춰 파형·자막·진동을 연결했습니다. 웹과 Android의 감상·제작 화면을 구현하고, 팀이 전달한 기기별 오류를 재현해 수정했습니다.</dd></div></dl>
+  </div>
+</section>
+<section id="field" class="sb-field">
+  <div class="wrap">
+    <h2 data-reveal="mask"><span>파형과 수어가<br> 동시에 움직일 때</span></h2>
+    <div class="sb-voices">
+<p data-reveal="left">11월 29일 농인 참여자 세 명이 Android 기기로 예시 영상을 감상하고 사용 전후 설문에 응답했습니다. 파형의 색과 움직임이 자주 바뀌면 인물과 수어에 집중하기 어렵고, 새소리를 ‘동물’로만 표시하면 장면을 이해하기 어렵다는 의견이 나왔습니다.</p>
+<p data-reveal="right">팀은 같은 장면을 무음으로 다시 보며 파형의 전환 빈도를 살폈습니다. 제작팀은 ‘토끼 발소리’처럼 소리를 구체적으로 적고 대사와 효과음을 두 자막 파일로 나눴습니다. 저는 제작자가 준비한 두 자막을 앱에서 각각 켜고 끌 수 있도록 연결했습니다.</p>
+    </div>
+    <dl class="sb-stats" data-reveal-group><div data-reveal><dt><span class="sb-num" aria-hidden="true"><b data-count-to="2">2</b><i>/ 3</i><span class="sb-dots sb-dots-2"><i></i><i></i><i></i></span></span>세 명 중 두 명이 고른 단서</dt><dd>가장 도움이 된 요소로 두 명이 막대 길이에 나타난 소리 크기를 골랐습니다. 팀은 처음 보는 관객이 막대 길이를 해석할 수 있도록 사용 안내의 우선순위를 정했습니다.</dd></div><div data-reveal><dt><span class="sb-num" aria-hidden="true"><b data-count-to="3">3</b><i>/ 3</i><span class="sb-dots sb-dots-3"><i></i><i></i><i></i></span></span>세 명 모두 해석하기 어려웠던 색</dt><dd>막대 색의 의미를 묻자 세 명 모두 모르겠다고 답했습니다. 기본 파형은 한 색으로 두고, 분위기 색과 표시 항목을 원하는 관객이 조절할 수 있게 했습니다.</dd></div><div data-reveal><dt><span class="sb-num sb-paused" aria-hidden="true"><span class="sb-pause"><i></i><i></i></span></span>현장에서 멈춘 과제</dt><dd>개인 영상을 불러오는 ‘만들기’ 체험은 현장에서 끝까지 진행하지 못했습니다. 현장 담당이 기기와 상황을 전달했고, 개발 쪽에서는 영상 선택부터 재생 화면 진입까지 재현할 항목을 정리했습니다.</dd></div></dl>
+    <figure class="sb-palette" data-scene><div class="sb-palette-shot"><img src="/TeamProject/media/soribit-shot-11.webp" loading="lazy" width="1280" height="720" alt="색 고르기에서 파랑을 선택하자 옆의 레이싱 장면을 둘러싼 파형과 분위기 점이 파랗게 바뀐 화면"></div><figcaption>최종 시연 00:42 · 긴장의 색을 관객이 직접 고르는 화면</figcaption></figure>
+  </div>
+</section>
+<section id="outcome" class="sb-outcome">
+  <div class="wrap">
+    <h2 data-reveal="mask"><span>감상과 제작이<br> 이어지는 시제품</span></h2>
+<p data-reveal>관객은 홈에서 영상을 골라 원하는 표현을 켜고 재생합니다. 제작자는 영상을 올릴 때 선택 사항으로 자막과 표현 자료를 첨부하고, 내 게시물에서 진행 상태와 공개 범위를 확인합니다.</p>
+<div class="result" data-reveal><strong>12월 최종 제출</strong><p>Android 설치본과 웹 버전, 서비스 시나리오, 약 1분 분량의 시연 영상으로 이 흐름을 담았습니다. 체험에서 나온 응답은 참여자 세 명과 당시 시제품에 한해 해석했습니다.</p></div>
+  </div>
+</section>
+<section id="follow" class="sb-follow">
+  <div class="wrap" data-reveal-group><h2 data-reveal="mask"><span>최종 제출 이후,<br> 음악의 흐름으로</span></h2><p data-reveal>참여자 중에는 공연을 볼 때 곡이 어떻게 흘러가는지 알고 싶다는 의견이 있었습니다. 12월 후속 연구에서는 악기별 소리를 시간축에 놓는 별도 시제품을 만들었습니다. 드럼·베이스·기타·건반을 구분하는 표시와 움직임을 줄여 보는 방식을 시험했습니다.</p>
+<p data-reveal>12월 7일 개발 기록은 합성 음악을 이용한 통합 확인과 실제 분석기를 연결한 실행 점검을 구분해 남겼습니다. 이 단계의 결과는 후속 시제품의 동작 범위이며, 11월 당사자 체험이나 12월 초 최종 제출본의 평가에는 포함되지 않았습니다.</p></div>
+</section>
+      </div>
+    </div>
+    <section class="sb-close" data-scene aria-label="마무리">
+      <canvas class="sb-close-wave" aria-hidden="true"></canvas>
+      <p class="sb-close-line" data-reveal="scale">소리, 감각으로 이어지다</p>
+      <a href="/TeamProject/smart-farm/" class="next-case" data-reveal>다른 팀 프로젝트 · Smart Grow <span class="arrow" aria-hidden="true"></span></a>
+    </section>
   </main>
   <footer class="foot"><div class="wrap"><span>RAK · Team Journal</span><a href="/">포트폴리오 홈으로</a></div></footer>
 </body>

@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#ff623e">
   <meta name="description" content="소리빛과 Smart Grow. 영상 접근성 플레이어와 모형 온실을 만든 두 팀의 현장과 개발 기록.">
   <title>Team Projects · RAK</title>
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
   <link rel="stylesheet" href="/TeamProject/studio.css">
   <script defer src="/TeamProject/journal.js"></script>
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
   <script defer src="/TeamProject/studio.js"></script>
 </head>
 <body>
@@ -17,36 +19,54 @@
     <nav aria-label="포트폴리오 분야"><a href="/Industry/">Industry</a><a href="/TeamProject/" aria-current="page">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
   </div></header>
   <main id="main">
-    <header class="mast"><div class="mast-inner">
-      <div class="mast-headline"><h1 lang="en">Team<span class="ligature" aria-hidden="true"><i></i><i></i></span><br>Projects.</h1></div>
-      <div class="mast-copy"><p>함께 만든<br><strong>두 개의 프로젝트.</strong></p><p>영상 속 소리를 눈으로 읽는 플레이어와<br>실물 온실을 옮긴 3D 관제 화면.</p></div>
-    </div></header>
-    <section class="projects" aria-labelledby="works-title">
-      <div class="reel-heading"><h2 id="works-title" lang="en">Selected work <span>(2)</span></h2>
-        <div class="reel-controls" aria-label="작품 이동"><button type="button" class="previous" aria-label="이전 작품" aria-controls="reel">←</button><button type="button" class="next" aria-label="다음 작품" aria-controls="reel">→</button></div>
-      </div>
-      <div class="reel" id="reel">
-        <article class="project soribit"><a class="poster-link" href="/TeamProject/SORIBIT/" aria-labelledby="soribit-name soribit-desc">
-          <div class="poster sound-print">
-            <img class="print-mark" src="/TeamProject/media/soribit-film-logo.webp" alt="" width="600" height="378">
-            <div class="film-slice film-race"><img src="/TeamProject/media/soribit-racing.webp" alt="붉은 경주차를 감싸는 소리의 파형" width="1008" height="645" draggable="false"></div>
-            <div class="film-slice film-thriller"><img src="/TeamProject/media/soribit-tension.webp" alt="스릴러 속 인물에 표시된 긴장 감정" width="1008" height="645" draggable="false"></div>
-            <span class="print-title">파형<span aria-hidden="true">／</span>긴장</span>
+    <div class="show scene-pin" data-scene><div class="scene-sticky">
+      <header class="mast"><div class="mast-inner">
+        <div class="mast-headline"><h1 lang="en"><span class="mast-line">Team<span class="ligature" aria-hidden="true"><i></i><i></i></span></span><br><span class="mast-line">Projects.</span></h1></div>
+        <div class="mast-copy"><p>함께 만든<br><strong>두 개의 프로젝트.</strong></p><p>영상 속 소리를 눈으로 읽는 플레이어와<br>실물 온실을 옮긴 3D 관제 화면.</p></div>
+        <span class="mast-cue" aria-hidden="true">↓</span>
+      </div></header>
+      <section class="projects" aria-labelledby="works-title">
+        <div class="reel-heading"><h2 id="works-title" lang="en">Selected work <span>(2)</span></h2>
+          <div class="reel-tools">
+            <p class="reel-count" aria-hidden="true"><span class="reel-digits"><b>1</b><b>2</b></span><i>/</i>2</p>
+            <div class="reel-controls" aria-label="작품 이동"><button type="button" class="previous" aria-label="이전 작품" aria-controls="reel">←</button><button type="button" class="next" aria-label="다음 작품" aria-controls="reel">→</button></div>
           </div>
-          <div class="project-info"><div><h3 id="soribit-name">소리빛 <span lang="en">SORIBIT</span></h3><p id="soribit-desc">파형·자막·진동으로 보는 영상</p></div><div class="project-end"><time datetime="2026">2026</time><span aria-hidden="true">↗</span></div></div>
-        </a></article>
-        <article class="project grow"><a class="poster-link" href="/TeamProject/smart-farm/" aria-labelledby="grow-name grow-desc">
-          <div class="poster grow-print">
-            <img class="grow-physical" src="/TeamProject/media/greenhouse.webp" alt="조명과 배선을 설치한 온실의 전시 현장" width="675" height="667" draggable="false">
-            <div class="green-window"><img src="/TeamProject/media/farm-visual.webp" alt="3D로 구현한 온실 내부의 장비 목록" width="581" height="274" draggable="false"></div>
-            <span class="grow-caption" aria-hidden="true" lang="en">Smart<br><em>Grow.</em></span>
-          </div>
-          <div class="project-info"><div><h3 id="grow-name">스마트 그로우 <span lang="en">Smart Grow</span></h3><p id="grow-desc">센서·웹·3D를 잇는 모형 온실</p></div><div class="project-end"><time datetime="2024">2024</time><span aria-hidden="true">↗</span></div></div>
-        </a></article>
+        </div>
+        <div class="reel" id="reel">
+          <article class="project soribit"><a class="poster-link" href="/TeamProject/SORIBIT/" aria-labelledby="soribit-name soribit-desc">
+            <div class="poster sound-print">
+              <img class="print-mark" src="/TeamProject/media/soribit-film-logo.webp" alt="" width="600" height="378">
+              <div class="film-slice film-race"><img src="/TeamProject/media/soribit-racing.webp" alt="붉은 경주차를 감싸는 소리의 파형" width="1008" height="645" draggable="false"></div>
+              <div class="film-slice film-thriller"><img src="/TeamProject/media/soribit-tension.webp" alt="스릴러 속 인물에 표시된 긴장 감정" width="1008" height="645" draggable="false"></div>
+              <span class="print-title">파형<span aria-hidden="true">／</span>긴장</span>
+              <span class="print-wave" aria-hidden="true"></span>
+            </div>
+            <div class="project-info"><div><h3 id="soribit-name">소리빛 <span lang="en">SORIBIT</span></h3><p id="soribit-desc">파형·자막·진동으로 보는 영상</p></div><div class="project-end"><time datetime="2026">2026</time><span class="enter"><span class="enter-label">보러 가기</span><span aria-hidden="true">↗</span></span></div></div>
+          </a></article>
+          <article class="project grow"><a class="poster-link" href="/TeamProject/smart-farm/" aria-labelledby="grow-name grow-desc">
+            <div class="poster grow-print">
+              <div class="grow-photo"><img class="grow-physical" src="/TeamProject/media/greenhouse.webp" alt="조명과 배선을 설치한 온실의 전시 현장" width="675" height="667" draggable="false"></div>
+              <div class="green-window"><img src="/TeamProject/media/farm-visual.webp" alt="3D로 구현한 온실 내부의 장비 목록" width="581" height="274" draggable="false"></div>
+              <span class="grow-caption" aria-hidden="true" lang="en">Smart<br><em>Grow.</em></span>
+            </div>
+            <div class="project-info"><div><h3 id="grow-name">스마트 그로우 <span lang="en">Smart Grow</span></h3><p id="grow-desc">센서·웹·3D를 잇는 모형 온실</p></div><div class="project-end"><time datetime="2024">2024</time><span class="enter"><span class="enter-label">보러 가기</span><span aria-hidden="true">↗</span></span></div></div>
+          </a></article>
+        </div>
+      </section>
+    </div></div>
+    <section class="cross-read scene-pin" aria-labelledby="compare-title" data-switch data-scene data-steps="3"><div class="scene-sticky compare-stage">
+      <div class="compare-head"><div><h2 id="compare-title">현장 노트</h2><p>두 팀의 관찰과 개발, 전시 이후의 기록.</p></div><div class="switcher js-control" role="group" aria-label="비교할 관점"><button type="button" data-pick="observe" aria-pressed="true">현장에서 본 것</button><button type="button" data-pick="build" aria-pressed="false">내가 연결한 것</button><button type="button" data-pick="test" aria-pressed="false">확인한 결과</button></div></div>
+      <div class="compare-rail" aria-hidden="true"></div>
+      <div class="compare-pages">
+        <article data-panel="observe" data-step-item><h3>현장의 어떤 장면에서 출발했나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>색과 파형이 자주 바뀌자 농인 관객이 인물과 수어에 집중하기 어려워했습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#field">체험 기록 읽기 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>센서 차트에서 본 변화가 온실 안 어느 장치와 연결되는지 한눈에 알기 어려웠습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#model">공간 설계 읽기 <span aria-hidden="true">↗</span></a></div></div></article>
+        <article data-panel="build" data-step-item><h3>다른 팀원의 작업을 어떻게 이었나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>제작팀이 나눠 만든 대사와 효과음 자막을 웹·Android 플레이어의 두 스위치에 연결했습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#pipeline">재생 자료가 되는 과정 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>중간 서버를 개발한 팀원과 역할을 나눠 웹 장비 목록과 3D 장면, 제어 창을 연결했습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#people">팀과 내 역할 <span aria-hidden="true">↗</span></a></div></div></article>
+        <article data-panel="test" data-step-item><h3>어떤 결과까지 확인했나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>농인 세 명의 현장 체험에서 막대 길이의 유용성과 색 의미 전달의 어려움이 함께 확인됐습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#field">응답과 설계 변경 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>팀은 모형과 화면을 전시했고, 개인 후속 구현에서 샘플 값이 웹 차트에 반영되는지 확인했습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#later">후속 검증 범위 <span aria-hidden="true">↗</span></a></div></div></article>
       </div>
-    </section>
-    <section class="cross-read" aria-labelledby="compare-title" data-switch>
-<div class="compare-head"><div><h2 id="compare-title">현장 노트</h2><p>두 팀의 관찰과 개발, 전시 이후의 기록.</p></div><div class="switcher js-control" role="group" aria-label="비교할 관점"><button type="button" data-pick="observe" aria-pressed="true">현장에서 본 것</button><button type="button" data-pick="build" aria-pressed="false">내가 연결한 것</button><button type="button" data-pick="test" aria-pressed="false">확인한 결과</button></div></div><div class="compare-pages"><article data-panel="observe"><h3>현장의 어떤 장면에서 출발했나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>색과 파형이 자주 바뀌자 농인 관객이 인물과 수어에 집중하기 어려워했습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#field">체험 기록 읽기 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>센서 차트에서 본 변화가 온실 안 어느 장치와 연결되는지 한눈에 알기 어려웠습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#model">공간 설계 읽기 <span aria-hidden="true">↗</span></a></div></div></article><article data-panel="build"><h3>다른 팀원의 작업을 어떻게 이었나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>제작팀이 나눠 만든 대사와 효과음 자막을 웹·Android 플레이어의 두 스위치에 연결했습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#pipeline">재생 자료가 되는 과정 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>중간 서버를 개발한 팀원과 역할을 나눠 웹 장비 목록과 3D 장면, 제어 창을 연결했습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#people">팀과 내 역할 <span aria-hidden="true">↗</span></a></div></div></article><article data-panel="test"><h3>어떤 결과까지 확인했나</h3><div class="compare-columns"><div><strong lang="en">SORIBIT</strong><p>농인 세 명의 현장 체험에서 막대 길이의 유용성과 색 의미 전달의 어려움이 함께 확인됐습니다.</p><a class="read-link" href="/TeamProject/SORIBIT/#field">응답과 설계 변경 <span aria-hidden="true">↗</span></a></div><div><strong lang="en">Smart Grow</strong><p>팀은 모형과 화면을 전시했고, 개인 후속 구현에서 샘플 값이 웹 차트에 반영되는지 확인했습니다.</p><a class="read-link" href="/TeamProject/smart-farm/#later">후속 검증 범위 <span aria-hidden="true">↗</span></a></div></div></article></div></section>
+    </div></section>
+    <nav class="doors" aria-label="두 프로젝트 상세 페이지" data-scene>
+      <a class="door door-soribit" href="/TeamProject/SORIBIT/"><span class="door-body"><span class="door-year">2026</span><strong class="door-name" lang="en">SORIBIT</strong><span class="door-line"><b>소리빛</b> 영상 속 소리를 눈으로 읽는 플레이어</span><span class="door-go">보러 가기 <span aria-hidden="true">↗</span></span></span></a>
+      <a class="door door-grow" href="/TeamProject/smart-farm/"><span class="door-body"><span class="door-year">2024</span><strong class="door-name" lang="en">Smart Grow.</strong><span class="door-line"><b>스마트 그로우</b> 실물 온실을 옮긴 3D 관제 화면</span><span class="door-go">보러 가기 <span aria-hidden="true">↗</span></span></span></a>
+    </nav>
   </main>
   <footer class="studio-foot"><strong>RAK</strong><a href="/">포트폴리오 홈으로 <span aria-hidden="true">↗</span></a></footer>
 </body>
