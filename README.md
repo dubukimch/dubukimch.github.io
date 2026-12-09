@@ -4,8 +4,8 @@
 
 | 페이지 | 내용 |
 | --- | --- |
-| `/` | My Ability City. 화면 전체를 채운 도심과 상단 바로가기에서 네 분야와 개별 작품으로 입장한다. 낮·노을·밤·새벽이 자동으로 바뀌며, 도시 시각 옆에서 시간대를 고를 수 있다. |
-| `/Industry/` | 7개 제품 화면과 데이터 흐름을 잇는 관계도, 솔루션별 제품 소개와 조작 시연 |
+| `/` | My Ability City. 개발 중인 신도시를 그린 픽셀아트 도시다. 네 구역의 간판은 분야 홈으로, 완공된 건물과 그 간판은 작품 15곳으로 이어지고, 사이의 필지는 공사 중이다. 도시에서 누르면 터널을 지나 도착 페이지가 펼쳐진다. |
+| `/Industry/` | 7개 제품 화면과 데이터 흐름을 잇는 관계도, 솔루션별 제품 소개와 조작 시연. 스크롤에 맞춰 장면이 이어진다. |
 | `/TeamProject/` | 두 팀의 포스터 릴, 소리빛 최종 시연, Smart Grow의 온실·측정·제어 과정과 역할 기록 |
 | `/Game/` | 게임 카트리지 다섯 개와 기기별 작품 선택, 게임별 플레이 안내 |
 | `/Vedio/` | RAK 채널 영상 6편과 YouTube 플레이어 |
@@ -26,9 +26,13 @@ docker compose up -d --force-recreate
 
 ## 편집과 검증
 
-각 경로의 `index.html`을 직접 편집한다. 메인의 스타일·WebGL과 정적 대체 이미지는 `assets/studio/`에, 분야별 스타일·스크립트·선별 이미지는 해당 분야 폴더에 있다. 분야와 작품 경로의 기준은 `scripts/build-portfolio.py`의 `COLLECTIONS`다. 게임·산업·팀 프로젝트를 추가하면 해당 분야 목록에도 링크한다. 근거와 공개 자료 편집 기준은 [콘텐츠 가이드](CONTENT_GUIDE.md)에 있다.
+각 경로의 `index.html`을 직접 편집한다. 메인의 스타일은 `assets/studio/park.css`, 도시는 `assets/studio/pixel-city/`에 있다. 도시는 Canvas 2D로 그리며, 건물은 층별 픽셀 조각을 로드할 때 한 번 쌓아 두고 움직이는 것만 다시 그린다. 건물 간판의 그림은 `python -P scripts/build-pixel-city-art.py`가 각 작품의 대표 화면을 줄여 `billboards.png`로 만든다(Pillow 필요). 분야별 스타일·스크립트·선별 이미지는 해당 분야 폴더에 있다.
+
+분야 페이지의 스크롤 연출은 `assets/studio/scroll-scenes.js`와 `scroll-scenes.css`를 함께 쓴다. 등장, 고정 장면의 진행률, 단계 전환, 시차를 `data-` 속성으로 지정하며 사용법은 스크립트 머리말에 있다. 모션 감소 설정이나 스크립트가 없는 환경에서는 일반 문서로 읽힌다. 홈에서 다른 페이지로 넘어가는 터널 전환과 페이지 간 화면 전환은 빌드가 모든 페이지에 넣는 `assets/studio/navigation.js`와 `navigation.css`가 맡는다. 도시는 `CityWarp.go(주소, {x, y, color})`를 호출하고, 도착 페이지는 준비가 끝나면 터널을 연다. 분야와 작품 경로의 기준은 `scripts/build-portfolio.py`의 `COLLECTIONS`다. 게임·산업·팀 프로젝트를 추가하면 해당 분야 목록에도 링크한다. 근거와 공개 자료 편집 기준은 [콘텐츠 가이드](CONTENT_GUIDE.md)에 있다.
 
 빌드는 등록된 페이지와 실제 참조하는 공개 자산을 `.local-preview/public/`에 조립한다. Docker는 이 디렉터리 하나를 읽기 전용으로 서비스한다. GitHub Pages로 공개할 때도 이 폴더의 **내용만** 배포 대상으로 사용한다. 저장소에는 과거 자료, 로컬 경로를 기록한 매니페스트와 추적된 브라우저 작업 파일이 함께 있다. `sitemap.xml`, 이전 주소용 이동 페이지와 글꼴 라이선스는 빌드에 포함된다. Linux에서 빌드하면 대소문자만 다른 구형 게임 주소용 이동 페이지도 생성된다. Windows 미리보기는 Caddy가 같은 경로를 처리한다.
+
+빌드 없이 작업 중인 파일을 공개판과 같은 조건(내비게이션 주입, 같은 보안 정책)으로 보려면 `python scripts/serve-source.py --port 5205`를 쓴다. 스크롤 연출과 캔버스처럼 움직이는 화면은 `scripts/headless.mjs`로 설치된 Chrome을 구동해 확인한다. `node scripts/measure-frames.mjs http://127.0.0.1:5205/Game/`는 정지 상태와 스크롤 중의 프레임 간격을 CPU 1배·4배 조건에서 잰다.
 
 로컬 브라우저 검사는 실행 중인 Docker에 대해 `node scripts/capture-portfolio.mjs`로 수행한다. Node 22 이상과 설치된 Chrome 또는 Edge를 사용한다. 데스크톱·모바일 캡처와 결과는 `.local-preview/screens/`에 저장된다.
 
