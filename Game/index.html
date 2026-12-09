@@ -7,7 +7,11 @@
   <meta name="description" content="도깨비 펀치부터 CYBERMENTICS까지, 카트리지를 꽂고 다섯 게임의 세계와 플레이 가이드를 둘러보세요.">
   <title>Game Room · RAK</title>
   <link rel="canonical" href="https://dubukimch.github.io/Game/">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
   <link rel="stylesheet" href="/Game/game-room.css">
+  <link rel="stylesheet" href="/Game/room-scenes.css">
+  <script src="/Game/room-scenes.js"></script>
+  <script src="/assets/studio/scroll-scenes.js" defer></script>
   <script src="/Game/game-room.js" defer></script>
 </head>
 <body>
@@ -18,7 +22,7 @@
   <main>
     <section class="console-layout" aria-labelledby="heading">
       <div class="intro">
-        <h1 id="heading" lang="en">Game<br> Room<span>.</span></h1>
+        <h1 id="heading" lang="en" aria-label="Game Room."><span class="word" aria-hidden="true"><span class="ch" style="--i:0">G</span><span class="ch" style="--i:1">a</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">e</span></span><br> <span class="word" aria-hidden="true"><span class="ch" style="--i:4">R</span><span class="ch" style="--i:5">o</span><span class="ch" style="--i:6">o</span><span class="ch" style="--i:7">m</span><span class="ch dot" style="--i:9">.</span></span></h1>
         <div class="now-showing">
           <p class="game-format" id="format">대전 격투　 /　 PC · Android</p>
           <h2 id="game-name">도깨비 펀치</h2>
@@ -27,11 +31,13 @@
         </div>
       </div>
       <div class="desk" aria-label="카트리지 게임기">
+        <span class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <div class="console">
           <div class="monitor">
             <div class="monitor-face">
               <div class="glass"><a class="screen-link" href="/Game/Dokebi-Punch-Fight/" aria-label="도깨비 펀치 게임 소개 열기"><img class="screen-art" data-art="fight" src="/Game/media/dokebi-arena.webp" alt="경복궁의 밤을 배경으로 마주한 두 수호자" fetchpriority="high"><img class="screen-art" data-art="aos" src="/Game/media/district-01.webp" alt="동대문디자인플라자를 내려다본 서울 전장" hidden decoding="async"><img class="screen-art" data-art="rhythm" src="/Game/media/rhythm-stage.webp" alt="조명이 켜진 서울 무대와 연주 캐릭터" hidden decoding="async"><img class="screen-art" data-art="yut" src="/Game/media/yut-harin.webp" alt="한복을 입은 윷놀이 연대기의 인물 하린" hidden decoding="async"><img class="screen-art" data-art="cyber" src="/Game/media/cyber-mantis.webp" alt="사이버 바이오 도시에서 마주 선 MANTIS와 지휘관" hidden decoding="async"><span class="screen-title" lang="en">DOKEBI<br>PUNCH</span></a>
                 <div class="off-screen" hidden><b lang="en">INSERT<br>CARTRIDGE</b></div>
+                <i class="crt-on" aria-hidden="true"></i><i class="scan" aria-hidden="true"></i><i class="glare" aria-hidden="true"></i>
               </div>
               <div class="speaker" aria-hidden="true"></div>
             </div>
@@ -47,27 +53,27 @@
       </div>
     </section>
     <section class="collection" id="rack" aria-labelledby="rack-title">
-      <div class="rack-head"><div><h2 id="rack-title">카트리지 선반</h2><p>팩을 골라 게임기에 꽂아 보세요.</p></div>
+      <div class="rack-head"><div data-reveal="left"><h2 id="rack-title">카트리지 선반</h2><p>팩을 골라 게임기에 꽂아 보세요.</p></div>
         <div class="filters" role="group" aria-label="기기별 게임" hidden><button data-platform="all" aria-pressed="true">전체</button><button data-platform="pc" aria-pressed="false">PC</button><button data-platform="mobile" aria-pressed="false">모바일</button><button data-platform="console" aria-pressed="false">콘솔</button></div>
       </div>
-      <div class="cartridges">
-          <a class="cart fight" href="/Game/Dokebi-Punch-Fight/" data-key="fight" data-formats="pc mobile" data-genre="대전 격투" data-screen-alt="경복궁의 밤을 배경으로 마주한 두 수호자" data-synopsis="열 명의 수호자 중 한 명을 골라 서울의 경기장에 오른다. 상대의 거리를 읽고 방어와 잡기, 연속기를 엮는 1대1 픽셀 격투." data-insert-title="도깨비 펀치" style="--label:#f6aa50">
+      <div class="cartridges" data-reveal-group>
+          <a class="cart fight" data-reveal href="/Game/Dokebi-Punch-Fight/" data-key="fight" data-formats="pc mobile" data-genre="대전 격투" data-screen-alt="경복궁의 밤을 배경으로 마주한 두 수호자" data-synopsis="열 명의 수호자 중 한 명을 골라 서울의 경기장에 오른다. 상대의 거리를 읽고 방어와 잡기, 연속기를 엮는 1대1 픽셀 격투." data-insert-title="도깨비 펀치" style="--label:#f6aa50">
             <span class="cart-body"><span class="cart-label"><img src="/Game/media/fighter-01.webp" alt=""><span lang="en">DOKEBI<br>PUNCH</span></span><i class="cart-grip" aria-hidden="true"></i></span>
             <span class="cart-text"><strong>도깨비 펀치</strong><small>PC · Android</small></span>
           </a>
-          <a class="cart aos" href="/Game/dokebi-punch-aos/" data-key="aos" data-formats="pc" data-genre="5대5 팀 전략" data-screen-alt="동대문디자인플라자를 내려다본 서울 전장" data-synopsis="수호자와 역할을 고르고 아홉 AI와 모의전에 들어간다. 세 갈래 길을 따라 아군 미니언과 함께 적의 코어로 진격한다." data-insert-title="도깨비 펀치 AOS" style="--label:#a7c59f">
+          <a class="cart aos" data-reveal href="/Game/dokebi-punch-aos/" data-key="aos" data-formats="pc" data-genre="5대5 팀 전략" data-screen-alt="동대문디자인플라자를 내려다본 서울 전장" data-synopsis="수호자와 역할을 고르고 아홉 AI와 모의전에 들어간다. 세 갈래 길을 따라 아군 미니언과 함께 적의 코어로 진격한다." data-insert-title="도깨비 펀치 AOS" style="--label:#a7c59f">
             <span class="cart-body"><span class="cart-label"><img src="/Game/media/aos-guardians.webp" alt=""><span lang="en">DOKEBI<br>AOS</span></span><i class="cart-grip" aria-hidden="true"></i></span>
             <span class="cart-text"><strong>도깨비 펀치 AOS</strong><small>PC</small></span>
           </a>
-          <a class="cart rhythm" href="/Game/Rythm2D_Game/" data-key="rhythm" data-formats="pc mobile" data-genre="레인 리듬 액션" data-screen-alt="조명이 켜진 서울 무대와 연주 캐릭터" data-synopsis="한강의 네온과 벚꽃 루프톱이 무대가 된다. 세 개에서 일곱 개까지 레인을 고르고 탭, 홀드, 릴리스의 타이밍을 맞춘다." data-insert-title="리듬 서울" style="--label:#e2a7c6">
+          <a class="cart rhythm" data-reveal href="/Game/Rythm2D_Game/" data-key="rhythm" data-formats="pc mobile" data-genre="레인 리듬 액션" data-screen-alt="조명이 켜진 서울 무대와 연주 캐릭터" data-synopsis="한강의 네온과 벚꽃 루프톱이 무대가 된다. 세 개에서 일곱 개까지 레인을 고르고 탭, 홀드, 릴리스의 타이밍을 맞춘다." data-insert-title="리듬 서울" style="--label:#e2a7c6">
             <span class="cart-body"><span class="cart-label"><img src="/Game/media/venue-01.webp" alt=""><span lang="en">RHYTHM<br>SEOUL</span></span><i class="cart-grip" aria-hidden="true"></i></span>
             <span class="cart-text"><strong>리듬 서울</strong><small>PC · Android</small></span>
           </a>
-          <a class="cart yut" href="/Game/MoonlitYut/" data-key="yut" data-formats="pc mobile" data-genre="턴제 보드" data-screen-alt="한복을 입은 윷놀이 연대기의 인물 하린" data-synopsis="달빛 아래 윷을 던지고 네 말을 이끈다. 결과를 어디에 쓸지 정하고, 말을 업거나 상대 말을 잡아 귀환로를 연다." data-insert-title="윷놀이 연대기" style="--label:#e7c583">
+          <a class="cart yut" data-reveal href="/Game/MoonlitYut/" data-key="yut" data-formats="pc mobile" data-genre="턴제 보드" data-screen-alt="한복을 입은 윷놀이 연대기의 인물 하린" data-synopsis="달빛 아래 윷을 던지고 네 말을 이끈다. 결과를 어디에 쓸지 정하고, 말을 업거나 상대 말을 잡아 귀환로를 연다." data-insert-title="윷놀이 연대기" style="--label:#e7c583">
             <span class="cart-body"><span class="cart-label"><img src="/Game/media/yut-harin.webp" alt=""><span lang="en">MOONLIT<br>YUT</span></span><i class="cart-grip" aria-hidden="true"></i></span>
             <span class="cart-text"><strong>윷놀이 연대기</strong><small>PC · Android</small></span>
           </a>
-          <a class="cart cyber" href="/Game/CYBERMENTICS/" data-key="cyber" data-formats="pc mobile" data-genre="세로 스크롤 슈팅" data-screen-alt="사이버 바이오 도시에서 마주 선 MANTIS와 지휘관" data-synopsis="기체 MANTIS로 수직 도시의 탄막을 돌파한다. 거리가 멀 때는 사격하고, 접근한 탄은 블레이드로 끊은 뒤 대시로 빠져나간다." data-insert-title="CYBERMENTICS" style="--label:#c0c877">
+          <a class="cart cyber" data-reveal href="/Game/CYBERMENTICS/" data-key="cyber" data-formats="pc mobile" data-genre="세로 스크롤 슈팅" data-screen-alt="사이버 바이오 도시에서 마주 선 MANTIS와 지휘관" data-synopsis="기체 MANTIS로 수직 도시의 탄막을 돌파한다. 거리가 멀 때는 사격하고, 접근한 탄은 블레이드로 끊은 뒤 대시로 빠져나간다." data-insert-title="CYBERMENTICS" style="--label:#c0c877">
             <span class="cart-body"><span class="cart-label"><img src="/Game/media/cyber-still-4.webp" alt=""><span lang="en">CYBER&shy;MENTICS</span></span><i class="cart-grip" aria-hidden="true"></i></span>
             <span class="cart-text"><strong>CYBERMENTICS</strong><small>PC 웹 · Android</small></span>
           </a>
@@ -75,6 +81,99 @@
       <p class="no-console" hidden>현재 공개한 콘솔용 작품은 없습니다.</p>
       <noscript><p>원하는 카트리지를 누르면 작품 소개가 열립니다.</p></noscript>
       <span class="sr" id="announcement" role="status"></span>
+    </section>
+
+    <section class="stage scene-pin" id="stage" data-scene data-steps="5" style="--scene-length:560vh" aria-labelledby="stage-title">
+      <div class="scene-sticky">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <header class="stage-head"><h2 id="stage-title">무대 위의 다섯 게임</h2><p class="stage-count" aria-hidden="true"><b>01</b><span> / 05</span></p></header>
+        <div class="acts">
+          <article class="act act-fight" data-step-item style="--tint:#f6aa50">
+            <figure class="act-visual"><img src="/Game/media/dokebi-arena.webp" alt="경복궁의 밤을 배경으로 마주한 두 수호자" loading="lazy" decoding="async">
+              <span class="fx fx-fight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            </figure>
+            <div class="act-copy">
+              <p class="act-logo" lang="en" aria-hidden="true"><span>DOKEBI</span><span>PUNCH</span></p>
+              <h3>도깨비 펀치</h3>
+              <p class="act-format">대전 격투　/　PC · Android</p>
+              <p class="act-synopsis">열 명의 수호자 중 한 명을 골라 서울의 경기장에 오른다. 상대의 거리를 읽고 방어와 잡기, 연속기를 엮는 1대1 픽셀 격투.</p>
+              <a class="act-link" href="/Game/Dokebi-Punch-Fight/" aria-label="도깨비 펀치 게임 소개·플레이 가이드">게임 소개·플레이 가이드 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="act act-aos" data-step-item style="--tint:#a7c59f">
+            <figure class="act-visual"><img src="/Game/media/district-01.webp" alt="동대문디자인플라자를 내려다본 서울 전장" loading="lazy" decoding="async">
+              <span class="fx fx-aos" aria-hidden="true"><svg viewBox="0 0 400 260" preserveAspectRatio="none" focusable="false"><path class="lane" pathLength="1" d="M46 214 L46 52 L352 52"/><path class="lane" pathLength="1" d="M46 214 L352 52"/><path class="lane" pathLength="1" d="M46 214 L352 214 L352 52"/><path class="march" d="M46 214 L46 52 L352 52"/><path class="march" d="M46 214 L352 52"/><path class="march" d="M46 214 L352 214 L352 52"/><circle class="core core-a" cx="46" cy="214" r="9"/><circle class="core core-b" cx="352" cy="52" r="9"/></svg></span>
+            </figure>
+            <div class="act-copy">
+              <p class="act-logo" lang="en" aria-hidden="true"><span>DOKEBI</span><span>AOS</span></p>
+              <h3>도깨비 펀치 AOS</h3>
+              <p class="act-format">5대5 팀 전략　/　PC</p>
+              <p class="act-synopsis">수호자와 역할을 고르고 아홉 AI와 모의전에 들어간다. 세 갈래 길을 따라 아군 미니언과 함께 적의 코어로 진격한다.</p>
+              <a class="act-link" href="/Game/dokebi-punch-aos/" aria-label="도깨비 펀치 AOS 게임 소개·플레이 가이드">게임 소개·플레이 가이드 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="act act-rhythm" data-step-item style="--tint:#e2a7c6">
+            <figure class="act-visual"><img src="/Game/media/rhythm-stage.webp" alt="조명이 켜진 서울 무대와 연주 캐릭터" loading="lazy" decoding="async">
+              <span class="fx fx-rhythm" aria-hidden="true"><span class="notes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            </figure>
+            <div class="act-copy">
+              <p class="act-logo" lang="en" aria-hidden="true"><span>RHYTHM</span><span>SEOUL</span></p>
+              <h3>리듬 서울</h3>
+              <p class="act-format">레인 리듬 액션　/　PC · Android</p>
+              <p class="act-synopsis">한강의 네온과 벚꽃 루프톱이 무대가 된다. 세 개에서 일곱 개까지 레인을 고르고 탭, 홀드, 릴리스의 타이밍을 맞춘다.</p>
+              <a class="act-link" href="/Game/Rythm2D_Game/" aria-label="리듬 서울 게임 소개·플레이 가이드">게임 소개·플레이 가이드 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="act act-yut" data-step-item style="--tint:#e7c583">
+            <figure class="act-visual"><img src="/Game/media/yut-harin.webp" alt="한복을 입은 윷놀이 연대기의 인물 하린" loading="lazy" decoding="async">
+              <span class="fx fx-yut" aria-hidden="true"><b class="moon"></b><span class="sticks"><i></i><i></i><i></i><i></i></span></span>
+            </figure>
+            <div class="act-copy">
+              <p class="act-logo" lang="en" aria-hidden="true"><span>MOONLIT</span><span>YUT</span></p>
+              <h3>윷놀이 연대기</h3>
+              <p class="act-format">턴제 보드　/　PC · Android</p>
+              <p class="act-synopsis">달빛 아래 윷을 던지고 네 말을 이끈다. 결과를 어디에 쓸지 정하고, 말을 업거나 상대 말을 잡아 귀환로를 연다.</p>
+              <a class="act-link" href="/Game/MoonlitYut/" aria-label="윷놀이 연대기 게임 소개·플레이 가이드">게임 소개·플레이 가이드 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="act act-cyber" data-step-item style="--tint:#c0c877">
+            <figure class="act-visual"><img src="/Game/media/cyber-mantis.webp" alt="사이버 바이오 도시에서 마주 선 MANTIS와 지휘관" loading="lazy" decoding="async">
+              <span class="fx fx-cyber" aria-hidden="true"><i class="hud hud-a"></i><i class="hud hud-b"></i><i class="hud hud-c"></i><i class="hud hud-d"></i><b class="sweep"></b><em class="slice"></em></span>
+            </figure>
+            <div class="act-copy">
+              <p class="act-logo" lang="en" aria-hidden="true"><span>CYBER</span><span>MENTICS</span></p>
+              <h3>CYBERMENTICS</h3>
+              <p class="act-format">세로 스크롤 슈팅　/　PC 웹 · Android</p>
+              <p class="act-synopsis">기체 MANTIS로 수직 도시의 탄막을 돌파한다. 거리가 멀 때는 사격하고, 접근한 탄은 블레이드로 끊은 뒤 대시로 빠져나간다.</p>
+              <a class="act-link" href="/Game/CYBERMENTICS/" aria-label="CYBERMENTICS 게임 소개·플레이 가이드">게임 소개·플레이 가이드 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <nav class="stage-rail" aria-label="무대 순서" hidden>
+          <button type="button" data-goto="0" style="--tint:#f6aa50"><b>01</b><span>도깨비 펀치</span></button>
+          <button type="button" data-goto="1" style="--tint:#a7c59f"><b>02</b><span>도깨비 펀치 AOS</span></button>
+          <button type="button" data-goto="2" style="--tint:#e2a7c6"><b>03</b><span>리듬 서울</span></button>
+          <button type="button" data-goto="3" style="--tint:#e7c583"><b>04</b><span>윷놀이 연대기</span></button>
+          <button type="button" data-goto="4" style="--tint:#c0c877"><b>05</b><span>CYBERMENTICS</span></button>
+          <i class="rail-fill" aria-hidden="true"></i>
+        </nav>
+      </div>
+    </section>
+
+    <section class="encore" data-scene aria-labelledby="encore-title">
+      <p class="encore-band" lang="en" aria-hidden="true"><span>DOKEBI PUNCH</span><span>DOKEBI AOS</span><span>RHYTHM SEOUL</span><span>MOONLIT YUT</span><span>CYBERMENTICS</span><span>DOKEBI PUNCH</span><span>DOKEBI AOS</span></p>
+      <div class="encore-body">
+        <h2 id="encore-title" class="rise-title" data-reveal="fade"><span>다른 팩도 꽂아 보세요.</span></h2>
+        <ul class="encore-packs" data-reveal-group>
+          <li data-reveal="scale"><a href="/Game/Dokebi-Punch-Fight/" style="--tint:#f6aa50"><img src="/Game/media/fighter-01.webp" alt="" loading="lazy" decoding="async"><span>도깨비 펀치</span></a></li>
+          <li data-reveal="scale"><a href="/Game/dokebi-punch-aos/" style="--tint:#a7c59f"><img src="/Game/media/aos-guardians.webp" alt="" loading="lazy" decoding="async"><span>도깨비 펀치 AOS</span></a></li>
+          <li data-reveal="scale"><a href="/Game/Rythm2D_Game/" style="--tint:#e2a7c6"><img src="/Game/media/venue-01.webp" alt="" loading="lazy" decoding="async"><span>리듬 서울</span></a></li>
+          <li data-reveal="scale"><a href="/Game/MoonlitYut/" style="--tint:#e7c583"><img src="/Game/media/yut-harin.webp" alt="" loading="lazy" decoding="async"><span>윷놀이 연대기</span></a></li>
+          <li data-reveal="scale"><a href="/Game/CYBERMENTICS/" style="--tint:#c0c877"><img src="/Game/media/cyber-still-4.webp" alt="" loading="lazy" decoding="async"><span>CYBERMENTICS</span></a></li>
+        </ul>
+        <a class="encore-back" href="#rack" data-reveal="right">카트리지 선반으로 <span aria-hidden="true">↑</span></a>
+      </div>
     </section>
   </main>
   <footer><a href="/">RAK 포트폴리오</a><a href="#heading">맨 위로 ↑</a></footer>

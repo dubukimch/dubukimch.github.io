@@ -1,0 +1,99 @@
+/* Moonlit Yut: a moonlit night. Sticks are tossed and turn, a piece walks the board. */
+
+/* The guide panels are hanji paper: keep the dark ink readable on them. */
+.theme-yut .play-manual .manual-panel, .theme-yut .play-manual.enhanced .manual-panel { background: #e8dcc4; color: #432d21; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ----- entry: the seal is pressed, the title is brushed, the book opens ----- */
+  html:not(.intro-done) .theme-yut .book-seal { animation: yut-seal .5s cubic-bezier(.3,0,.2,1) .35s backwards; }
+  html:not(.intro-done) .theme-yut .yut-opening h1 { animation: yut-brush 1s cubic-bezier(.6,0,.2,1) .55s backwards; }
+  html:not(.intro-done) .theme-yut .yut-leaves { animation: yut-open 1.1s cubic-bezier(.6,0,.2,1) .2s backwards; }
+  html:not(.intro-done) .theme-yut .yut-intro > :where(.back-link,.opening-meta,.english-sub,.opening-hook,.opening-cta,.manual-shortcut),
+  html:not(.intro-done) .theme-yut .paper-menu > * { animation: yut-rise .6s cubic-bezier(.2,.7,.2,1) backwards; }
+  html:not(.intro-done) .theme-yut .yut-intro > .back-link { animation-delay: .05s; }
+  html:not(.intro-done) .theme-yut .yut-intro > .opening-meta { animation-delay: .15s; }
+  html:not(.intro-done) .theme-yut .yut-intro > .english-sub { animation-delay: 1.15s; }
+  html:not(.intro-done) .theme-yut .yut-intro > .opening-hook { animation-delay: 1.25s; }
+  html:not(.intro-done) .theme-yut .yut-intro > .opening-cta { animation-delay: 1.35s; }
+  html:not(.intro-done) .theme-yut .yut-intro > .manual-shortcut { animation-delay: 1.4s; }
+  html:not(.intro-done) .theme-yut .paper-menu > * { animation-delay: 1.1s; }
+  html:not(.intro-done) .theme-yut .paper-menu > :nth-child(2) { animation-delay: 1.2s; }
+  html:not(.intro-done) .theme-yut .paper-menu > :nth-child(3) { animation-delay: 1.3s; }
+  @keyframes yut-seal { from { opacity: 0; scale: 2.4; rotate: 18deg; } }
+  @keyframes yut-brush { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
+  @keyframes yut-open { from { clip-path: inset(0 62% 0 0); rotate: -3deg; translate: 12% 0; } to { clip-path: inset(0); } }
+  @keyframes yut-rise { from { opacity: 0; translate: 0 14px; } }
+}
+
+@media screen {
+  /* ----- ambient: the page breathes, the seal dries ----- */
+  .motion-on .theme-yut .paper-preview .opening-image { animation: yut-float 6s ease-in-out infinite alternate; }
+  .motion-on .theme-yut .paper-preview .opening-image.switched { animation: yut-leaf .7s cubic-bezier(.4,0,.2,1) both; transform-origin: 0 50%; }
+  @keyframes yut-float { to { transform: translateY(-6px) rotate(.6deg); } }
+  @keyframes yut-leaf { from { transform: perspective(900px) rotateY(-70deg); filter: brightness(.6); } }
+
+  /* ----- hero exit: the book tilts shut as the night comes ----- */
+  .scroll-scenes .theme-yut .yut-leaves { transform-origin: 0 50%; transform: perspective(1400px) rotateY(calc(var(--out,0) * -34deg)) translate3d(0,calc(var(--out,0) * -8vh),0); opacity: calc(1 - var(--out,0) * 1.2); }
+  .scroll-scenes .theme-yut .yut-opening::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #1b1420; opacity: calc(var(--out,0) * .7); will-change: opacity; pointer-events: none; }
+
+  /* ----- statement: a night sky; the portrait hangs like a scroll, sticks fly, a piece hops ----- */
+  .scroll-scenes .theme-yut .statement { --grow-len: .3; --title-from: .6; --lead-from: .74; --specs-from: .82;
+    --k: clamp(0,calc(var(--p,0) / .34),1); --fade: clamp(0,calc((var(--p,0) - .56) / .08),1); }
+  .scroll-scenes .theme-yut .statement .scene-sticky { background: radial-gradient(70% 55% at 76% 18%,#3b3257,#0000 70%),linear-gradient(#141021,#231a2b 62%,#2f2227); }
+  .scroll-scenes .theme-yut .statement-visual { inset: 50% 7vw auto auto; width: min(32vw,58vh); height: auto; margin-top: calc(min(32vw,58vh) * -.56); aspect-ratio: 473 / 510; border: 10px solid #f1e1c0; border-radius: 3px; clip-path: none; opacity: var(--g);
+    transform: translate3d(0,calc((1 - var(--g)) * 14vh),0) rotate(calc(2deg + (1 - var(--g)) * 9deg)) scale(calc(.72 + var(--g) * .28)); }
+  .scroll-scenes .theme-yut .statement-visual img { transform: none; object-position: 50% 20%; }
+  .scroll-scenes .theme-yut .statement-visual::after { display: none; }
+  .scroll-scenes .theme-yut .moon { position: absolute; right: 47vw; top: 8vh; width: 16vmin; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%,#fffbe8,#f3dfa6 58%,#d9bd7c); box-shadow: 0 0 60px 18px #ffe0a544,0 0 160px 60px #ffe0a522;
+    transform: translate3d(0,calc((1 - clamp(0,calc(var(--p,0) / .4),1)) * 46vh),0); }
+  .scroll-scenes .theme-yut .moon::after { content: ""; position: absolute; inset: -70%; border-radius: 50%; background: radial-gradient(circle,#ffe0a54d 30%,#ffe0a500 68%); opacity: .55; pointer-events: none; }
+  .scroll-scenes.motion-on .theme-yut .moon::after { animation: yut-moon 5s ease-in-out infinite alternate; will-change: opacity; }
+  @keyframes yut-moon { to { opacity: 1; } }
+
+  .scroll-scenes .theme-yut .toss { position: absolute; left: 9vw; top: 30%; display: flex; gap: 3.2vmin; perspective: 900px; opacity: calc(clamp(0,calc(var(--p,0) / .04),1) - var(--fade)); }
+  .scroll-scenes .theme-yut .stick { position: relative; width: 4.2vmin; height: 26vmin; transform-style: preserve-3d;
+    transform: translate3d(0,calc(sin(var(--k) * 180deg) * -22vh + (1 - var(--k)) * 62vh),0) rotateZ(calc((1 - var(--k)) * var(--tumble,220deg) + var(--rest,4deg))) rotateY(calc((1 - var(--k)) * var(--spin,900deg) + var(--face,0deg))); }
+  .scroll-scenes .theme-yut .stick::before,
+  .scroll-scenes .theme-yut .stick::after { content: ""; position: absolute; inset: 0; border: 2px solid #90673b; border-radius: 42% / 9%; backface-visibility: hidden; }
+  .scroll-scenes .theme-yut .stick::before { background: repeating-linear-gradient(45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 22% / 60% 9% no-repeat,repeating-linear-gradient(-45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 22% / 60% 9% no-repeat,repeating-linear-gradient(45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 50% / 60% 9% no-repeat,repeating-linear-gradient(-45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 50% / 60% 9% no-repeat,repeating-linear-gradient(45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 78% / 60% 9% no-repeat,repeating-linear-gradient(-45deg,#0000 0 44%,#7a4a2a 44% 56%,#0000 56% 100%) 50% 78% / 60% 9% no-repeat,#efd9a6; }
+  .scroll-scenes .theme-yut .stick::after { background: linear-gradient(90deg,#8a5a31,#b17b49 40%,#c58f5b 55%,#8a5a31); transform: rotateY(180deg); }
+  .scroll-scenes .theme-yut .stick:nth-child(1) { --tumble: 250deg; --spin: 1080deg; --rest: -5deg; }
+  .scroll-scenes .theme-yut .stick:nth-child(2) { --tumble: -190deg; --spin: 720deg; --rest: 3deg; }
+  .scroll-scenes .theme-yut .stick:nth-child(3) { --tumble: 320deg; --spin: 1440deg; --rest: -2deg; }
+  .scroll-scenes .theme-yut .stick:nth-child(4) { --tumble: -260deg; --spin: 900deg; --rest: 6deg; --face: 180deg; }
+
+  .scroll-scenes .theme-yut .trail { position: absolute; left: 9vw; top: calc(30% + 34vmin); display: flex; gap: 4.4vmin; --hop: 0; opacity: calc(clamp(0,calc((var(--p,0) - .32) / .05),1) - var(--fade)); }
+  .scroll-scenes .theme-yut .trail i { width: 4.4vmin; aspect-ratio: 1; border: 2px solid #e6cfc2; border-radius: 50%; background: #f1e1c01f; }
+  .scroll-scenes .theme-yut .trail i:first-of-type { border-width: 4px; }
+  .scroll-scenes .theme-yut .token { position: absolute; left: .7vmin; top: -1.2vmin; width: 3vmin; aspect-ratio: 1; border: 2px solid #fff4dd; border-radius: 50% 50% 46% 46%; background: #a22f27; box-shadow: 0 6px 10px #0007; transform: translate3d(calc(var(--hop) * 8.8vmin),0,0); transition: transform .38s cubic-bezier(.3,0,.3,1); }
+  .scroll-scenes.motion-on .theme-yut .token.is-hit { animation: yut-hop .38s ease-out; }
+  @keyframes yut-hop { 50% { translate: 0 -3.4vmin; } }
+  .scroll-scenes .theme-yut .statement-copy { max-width: none; }
+  .scroll-scenes .theme-yut .statement-copy h2 { max-width: 9.5em; font-family: Batang,"Noto Serif KR",serif; font-size: clamp(2.3rem,5.6vw,5.8rem); line-height: 1.16; letter-spacing: -.02em; }
+  .scroll-scenes .theme-yut .statement-copy .lead { max-width: 34ch; }
+  .scroll-scenes .theme-yut .statement-copy h2 .w { transform: translate3d(0,calc((1 - var(--t)) * .5em),0); }
+  @media (max-width: 680px) {
+    .scroll-scenes .theme-yut .statement-visual { inset: 9vh auto auto 50%; width: 46vw; margin: 0 0 0 -23vw; border-width: 6px; opacity: calc(var(--g) - clamp(0,calc((var(--p,0) - .56) / .1),1) * .55); }
+    .scroll-scenes .theme-yut .moon { right: 5vw; top: 8vh; width: 13vmin; }
+    .scroll-scenes .theme-yut .toss { left: 50%; top: 40%; margin-left: -14.6vmin; gap: 3.2vmin; }
+    .scroll-scenes .theme-yut .trail { left: 50%; top: calc(40% + 34vmin); margin-left: -24.2vmin; }
+  }
+
+  /* ----- guide: the next page is laid on the table ----- */
+  .motion-on .theme-yut .manual-deck.is-hit .manual-panel.is-current figure img { animation: yut-lay .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes yut-lay { from { transform: perspective(900px) rotateX(24deg) scale(1.1); filter: brightness(1.3); } }
+  .scroll-scenes .theme-yut .play-manual .manual-instruction::before { -webkit-text-stroke-color: #79392d; }
+  .scroll-scenes .theme-yut .play-manual .scene-sticky { background: radial-gradient(90% 70% at 80% 0%,#4a3a30,#0000 60%),var(--bg); }
+
+  /* ----- viewers: pages turn, sticks flip, the result is called out ----- */
+  .motion-on.scroll-scenes .theme-yut .venues .view-panel.switched .view-image { animation: yut-leaf .7s cubic-bezier(.4,0,.2,1) both; transform-origin: 0 50%; }
+  .motion-on .theme-yut .yut-sticks button { transition: transform .5s cubic-bezier(.3,1.4,.5,1),background-color .25s .12s; }
+  .theme-yut .yut-sticks button[aria-pressed=true] { transform: rotate(-4deg) rotateY(180deg); }
+  .motion-on .theme-yut .yut-read output.is-hit { animation: yut-call .45s cubic-bezier(.3,1.6,.5,1); transform-origin: 0 60%; }
+  @keyframes yut-call { from { transform: scale(.8); opacity: .3; } }
+}
+
+/* Everything the scroll moves sits on its own layer, so a frame only recomposites. */
+@media screen {
+  .scroll-scenes .theme-yut :is(.yut-leaves,.moon,.stick,.toss,.trail) { will-change: transform, opacity; }
+}

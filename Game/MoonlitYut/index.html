@@ -9,6 +9,10 @@
   <link rel="canonical" href="https://dubukimch.github.io/Game/MoonlitYut/">
   <link rel="stylesheet" href="/Game/arcade.css">
   <link rel="stylesheet" href="/Game/exhibition.css">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+  <link rel="stylesheet" href="/Game/motion.css">
+  <link rel="stylesheet" href="/Game/fx/yut.css">
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
 </head>
 <body class="arcade detail theme-yut">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -19,31 +23,45 @@
   </div>
 </header>
 <main id="main">
-  <section class="opening yut-opening" data-opening><div class="wrap opening-wrap">
-          <div class="yut-intro"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><p class="opening-meta">전통 보드　/　개발 중</p><p class="book-seal">윷</p><h1>윷놀이 연대기</h1><p class="english-sub">Moonlit Yut</p><p class="opening-hook">윷가락을 던지고, 달빛 아래 말 네 개를 먼저 보낸다.</p><a class="opening-cta" href="#workshop">윷가락 뒤집기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
+  <section class="opening yut-opening" data-opening data-scene data-hero><div class="wrap opening-wrap">
+          <div class="yut-intro hero-out"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><p class="opening-meta">전통 보드　/　개발 중</p><p class="book-seal">윷</p><h1>윷놀이 연대기</h1><p class="english-sub">Moonlit Yut</p><p class="opening-hook">윷가락을 던지고, 달빛 아래 말 네 개를 먼저 보낸다.</p><a class="opening-cta" href="#workshop">윷가락 뒤집기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
           <div class="yut-leaves"><div class="paper-preview"><img class="opening-image" src="/Game/media/yut-board.webp" alt="윷 결과에 반응하는 캐릭터와 윷판" fetchpriority="high" decoding="async"></div><div class="paper-menu"><b>차례</b><div class="banner-picks" aria-label="대표 장면 선택" hidden><button type="button" data-cover="yut-board" data-caption="윷 결과에 반응하는 캐릭터와 윷판" aria-pressed="true"><span>대국</span></button><button type="button" data-cover="yut-story" data-caption="등불 아래 하린의 이야기" aria-pressed="false"><span>도감</span></button><button type="button" data-cover="yut-guide" data-caption="한지에 정리한 윷 던지기 안내" aria-pressed="false"><span>규칙책</span></button></div><p data-cover-caption aria-live="polite">윷 결과에 반응하는 캐릭터와 윷판</p></div></div></div></section>
   <nav class="game-jumps" aria-label="작품 안내"><div class="wrap"><a href="#first-play">첫 판 가이드</a><a href="#exhibit">작품 전시</a><a href="#workshop">체험</a><a href="#production">제작과 조작</a></div></nav>
-  <section class="play-section wrap" id="play" aria-labelledby="play-title">
-    <div class="overview">
-      <div><h2 id="play-title">던지는 순간과 말을 고르는 순간</h2><p class="lead">조선과 설화 속 인물들이 윷판 위에서 만난다. 윷을 던질 세기를 정하고, 나온 수에 따라 어떤 말을 옮길지 결정하는 1대1 보드 게임.</p></div>
-      <ul class="specs" aria-label="게임 정보"><li>1 대 1</li><li>Windows · Android 개발판</li><li>각 4말</li></ul>
+  <section class="statement scene-pin" id="play" data-scene aria-labelledby="play-title" style="--scene-length:380vh">
+    <div class="scene-sticky">
+      <figure class="statement-visual"><img src="/Game/media/yut-harin.webp" alt="한복을 입은 윷놀이 연대기의 인물 하린" width="473" height="510" decoding="async"></figure>
+      <div class="statement-fx" aria-hidden="true">
+        <i class="moon"></i>
+        <div class="toss"><b class="stick"></b><b class="stick"></b><b class="stick"></b><b class="stick round"></b></div>
+        <div class="trail"><i></i><i></i><i></i><i></i><i></i><i></i><em class="token"></em></div>
+      </div>
+      <div class="statement-copy wrap">
+        <h2 id="play-title" data-split>던지는 순간과 말을 고르는 순간</h2>
+        <p class="lead">조선과 설화 속 인물들이 윷판 위에서 만난다. 윷을 던질 세기를 정하고, 나온 수에 따라 어떤 말을 옮길지 결정하는 1대1 보드 게임.</p>
+        <ul class="specs" aria-label="게임 정보"><li>1 대 1</li><li>Windows · Android 개발판</li><li>각 4말</li></ul>
+      </div>
     </div>
-    <section class="play-manual" id="first-play" aria-labelledby="manual-heading" data-viewer>
+  </section>
+  <section class="play-manual scene-pin" id="first-play" aria-labelledby="manual-heading" data-viewer data-scene data-steps="3" style="--scene-length:360vh">
+    <div class="scene-sticky"><div class="wrap manual-frame">
       <header class="manual-head"><h3 id="manual-heading">첫 판 플레이 가이드</h3><span class="view-count" aria-live="polite"></span></header>
       <div class="view-console manual-picker" aria-label="플레이 단계" role="group" hidden><button type="button" data-pick="0" aria-controls="manual-step-0" aria-pressed="true">방법 익히기</button><button type="button" data-pick="1" aria-controls="manual-step-1" aria-pressed="false">던질 때</button><button type="button" data-pick="2" aria-controls="manual-step-2" aria-pressed="false">말 움직이기</button></div>
-      <article class="manual-panel view-panel" id="manual-step-0" data-panel>
+      <div class="manual-deck">
+      <article class="manual-panel view-panel" id="manual-step-0" data-panel data-step-item>
         <figure><img src="/Game/media/yut-guide.webp" alt="개발판 · 한지 안내책" loading="lazy" decoding="async"><figcaption>개발판 · 한지 안내책</figcaption></figure>
         <div class="manual-instruction"><h4>방법 익히기</h4><p>게임 방법을 펼쳐 도·개·걸·윷·모의 이동 수를 확인한다. 혼자 연습할 때는 AI와 번갈아 턴을 진행한다.</p><div class="manual-keys"><kbd>게임 방법　안내책 열기</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-1" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-1" data-panel data-step-item>
         <figure><img src="/Game/media/yut-story.webp" alt="개발판 · 인물과 이야기" loading="lazy" decoding="async"><figcaption>개발판 · 인물과 이야기</figcaption></figure>
         <div class="manual-instruction"><h4>던질 때</h4><p>힘 게이지가 움직일 때 던질 순간을 정한다. 나온 결과를 보고 새 말을 내보낼지, 판 위의 말을 움직일지 고른다.</p><div class="manual-keys"><kbd>던지기　힘 결정</kbd><kbd>결과 선택　이동 수</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-2" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-2" data-panel data-step-item>
         <figure><img src="/Game/media/yut-board.webp" alt="개발판 · 윷판" loading="lazy" decoding="async"><figcaption>개발판 · 윷판</figcaption></figure>
         <div class="manual-instruction"><h4>말 움직이기</h4><p>움직일 말을 고른다. 같은 편의 말을 업고, 상대 말을 잡고, 갈림길의 지름길을 골라 네 말을 먼저 귀환시킨다.</p><div class="manual-keys"><kbd>말 선택　이동</kbd></div></div>
       </article>
-    </section>
+      </div>
+      <div class="manual-rail" aria-hidden="true"><i></i></div>
+    </div></div>
   </section>
 
   <section class="exhibit wrap venues" data-viewer id="exhibit" aria-labelledby="exhibit-name">
@@ -63,13 +81,25 @@
       <header class="exhibit-title"><h2 id="workshop-name">네 윷의 앞면과 뒷면</h2><p>네 가락을 하나씩 뒤집어 결과를 만들어 보세요. 납작한 면의 개수가 결정하는 이동과 추가 던지기를 보여 주는 규칙 연습입니다.</p></header><div class="yut-desk"><div class="yut-sticks" data-controls hidden></div><div class="yut-read"><p>납작한 면 <strong data-flat-count>1</strong>개</p><output aria-live="polite">도 · 1칸 이동</output><p class="demo-caption">도 1칸 · 개 2칸 · 걸 3칸 · 윷 4칸 · 모 5칸. 윷과 모는 한 번 더 던진다.</p></div></div>
     </section>
   <section id="production" class="production wrap" aria-labelledby="production-name">
+      <div class="build-status">
+        <h2>개발 현황</h2>
+        <ol class="build-track" aria-label="개발 단계"><li>프로토타입</li><li aria-current="step">개발 중</li><li>출시</li></ol>
+        <div class="build-bar" style="--fill:.6" aria-hidden="true"><i></i></div>
+        <ul class="figures"><li><b data-count-to="4">4</b><span>개의 말</span></li><li><b data-count-to="5">5</b><span>가지 윷 결과</span></li></ul>
+        <p class="build-note">표준 대국은 1대1, 한 기기를 돌려 쓰는 로컬 개인전은 2~4명이다. 대국·인물 화면과 11월 22일 한지 도움말은 Windows · Android 개발판 기록이다.</p>
+      </div>
       <div class="design-notes"><h2 id="production-name">제작 노트</h2><details class="notes-entry" open><summary>업기와 잡기</summary><p>같은 편 말이 있는 칸에 도착하면 함께 업고 움직인다. 상대 말이 있는 칸에 도착하면 상대를 출발 전으로 돌려보낸다. 업힌 말이 잡히면 같은 무리 전체가 위험해진다.</p></details><details class="notes-entry" open><summary>윷판의 지름길</summary><p>모서리에 정확히 멈춘 말은 다음 이동에서 안쪽 길로 들어갈 기회를 얻는다. 지나가는 것과 착지하는 것을 구분해야 어느 말을 고를지가 보인다.</p></details><details class="notes-entry" open><summary>함께 즐기는 하우스 룰</summary><p>표준 대국은 1대1, 한 기기를 돌려 쓰는 로컬 개인전은 2~4명이다. 각자 네 말을 모두 보내면 승리한다. 공개된 대국·인물 화면과 11월 22일 한지 도움말은 개발판 기록이다.</p></details></div>
       <div class="control-sheet"><h2>플레이 가이드</h2><dl><div><dt><kbd>던지기</kbd></dt><dd>힘 게이지에서 놓을 순간 선택</dd></div><div><dt><kbd>결과 선택</kbd></dt><dd>보유한 이동 결과를 확인</dd></div><div><dt><kbd>말 선택</kbd></dt><dd>새 말을 내거나 판 위의 말을 선택</dd></div><div><dt><kbd>도감 · 게임 방법</kbd></dt><dd>인물 이야기와 한지 안내책 열기</dd></div></dl></div>
     </section>
   <div class="credits wrap"><p>한복 인물 반응은 대국 결과와 연결되고, 도감에서는 같은 인물의 이야기가 독립 화면으로 열린다. 연습과 한지 도움말은 출시 전 개발 화면이다.</p><p>인물 일러스트에는 개발용 AI 생성 아트를 사용했다.</p></div>
-  <div class="next-game wrap"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a><a href="/Game/CYBERMENTICS/">다음 작품 <strong>CYBERMENTICS</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <nav class="next-stage" data-scene aria-label="다른 작품">
+    <a class="next-card" href="/Game/CYBERMENTICS/"><img src="/Game/media/cyber-mantis.webp" alt="" width="1100" height="550" loading="lazy" decoding="async"><span class="next-label">다음 작품</span><strong>CYBERMENTICS<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></strong></a>
+    <a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a>
+  </nav>
 </main>
 <footer class="site-footer"><div class="wrap footer-line"><a href="/">DUBUKIMCH</a><a href="/Game/">게임관</a><a href="#main">맨 위로 ↑</a></div></footer>
 <script src="/Game/exhibition.js" defer></script>
+<script src="/Game/motion.js" defer></script>
+<script src="/Game/fx/yut.js" defer></script>
 </body>
 </html>

@@ -41,6 +41,8 @@
     document.querySelector("#program-count").textContent =
       visible.length + "편 · 총 " + programDuration(duration);
     updateTransport();
+    // The film strip in theatre.js lays itself out again for the new selection.
+    document.dispatchEvent(new CustomEvent("cinema:program"));
   }
 
   for (const name of groups) {
@@ -87,7 +89,10 @@
       else film.removeAttribute("aria-current");
     }
     updateTransport();
-    if (moveToPlayer) document.querySelector("#screening").scrollIntoView({ block: "start" });
+    // While the opening scene is pinned, the theatre scrolls to the settled screen itself.
+    if (!window.Theatre?.showScreen() && moveToPlayer) {
+      document.querySelector("#screening").scrollIntoView({ block: "start" });
+    }
     player.focus({ preventScroll: true });
   }
 

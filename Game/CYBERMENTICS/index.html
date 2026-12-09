@@ -9,6 +9,10 @@
   <link rel="canonical" href="https://dubukimch.github.io/Game/CYBERMENTICS/">
   <link rel="stylesheet" href="/Game/arcade.css">
   <link rel="stylesheet" href="/Game/exhibition.css">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+  <link rel="stylesheet" href="/Game/motion.css">
+  <link rel="stylesheet" href="/Game/fx/cyber.css">
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
 </head>
 <body class="arcade detail theme-cyber">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -19,31 +23,45 @@
   </div>
 </header>
 <main id="main">
-  <section class="opening cyber-opening" data-opening><div class="cyber-screen"><img class="opening-image" src="/Game/media/cyber-seoul.webp" alt="도입부 01 · 네온 간판이 켜진 도시" fetchpriority="high" decoding="async"></div>
-          <div class="wrap cyber-content"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><div class="cyber-label"><p class="opening-meta">아케이드 슈팅　/　프로토타입</p><p>GREEN NEST</p></div><h1>CYBERMENTICS</h1><p class="opening-hook">사격과 광선검 사이, 탄막을 가르는 기동.</p><a class="opening-cta" href="#workshop">기동 도해 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
+  <section class="opening cyber-opening" data-opening data-scene data-hero><div class="cyber-screen"><img class="opening-image" src="/Game/media/cyber-seoul.webp" alt="도입부 01 · 네온 간판이 켜진 도시" fetchpriority="high" decoding="async"></div>
+          <div class="wrap cyber-content hero-out"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><div class="cyber-label"><p class="opening-meta">아케이드 슈팅　/　프로토타입</p><p>GREEN NEST</p></div><h1>CYBERMENTICS</h1><p class="opening-hook">사격과 광선검 사이, 탄막을 가르는 기동.</p><a class="opening-cta" href="#workshop">기동 도해 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
           <div class="wrap film-shelf"><div class="banner-picks" aria-label="대표 장면 선택" hidden><button type="button" data-cover="cyber-seoul" data-caption="도입부 01 · 네온 간판이 켜진 도시" aria-pressed="true"><img class="mini-img" src="/Game/media/cyber-seoul.webp" alt="" loading="lazy" decoding="async"><span>01 · 도시</span></button><button type="button" data-cover="cyber-still-2" data-caption="도입부 02 · 곤충형 개체의 실루엣" aria-pressed="false"><img class="mini-img" src="/Game/media/cyber-still-2.webp" alt="" loading="lazy" decoding="async"><span>02 · 도해</span></button><button type="button" data-cover="cyber-mantis" data-caption="도입부 06 · MANTIS와 광선검" aria-pressed="false"><img class="mini-img" src="/Game/media/cyber-mantis.webp" alt="" loading="lazy" decoding="async"><span>06 · MANTIS</span></button><button type="button" data-cover="cyber-tower" data-caption="도입부 10 · 목적지를 바라보며" aria-pressed="false"><img class="mini-img" src="/Game/media/cyber-tower.webp" alt="" loading="lazy" decoding="async"><span>10 · 탑</span></button></div><p data-cover-caption aria-live="polite">도입부 01 · 네온 간판이 켜진 도시</p></div></section>
   <nav class="game-jumps" aria-label="작품 안내"><div class="wrap"><a href="#first-play">첫 판 가이드</a><a href="#exhibit">작품 전시</a><a href="#workshop">체험</a><a href="#production">제작과 조작</a></div></nav>
-  <section class="play-section wrap" id="play" aria-labelledby="play-title">
-    <div class="overview">
-      <div><h2 id="play-title">사거리의 안과 밖</h2><p class="lead">사이버 바이오 도시를 돌파하는 세로 스크롤 슈팅. 인간형 기체 MANTIS가 사격과 근접 공격을 오가며 적의 탄막을 통과한다.</p></div>
-      <ul class="specs" aria-label="게임 정보"><li>1인</li><li>세로 스크롤</li><li>PC 웹 · Android 개발판</li></ul>
+  <section class="statement scene-pin" id="play" data-scene aria-labelledby="play-title" style="--scene-length:340vh">
+    <div class="scene-sticky">
+      <figure class="statement-visual"><img src="/Game/media/cyber-mantis.webp" alt="광선검을 든 MANTIS가 다른 인물과 마주한다" width="1100" height="550" decoding="async"></figure>
+      <div class="statement-fx" aria-hidden="true">
+        <i class="hud-frame"></i><i class="hud-grid"></i><i class="reticle"></i>
+        <span class="hud-tag hud-a">CM-01 MANTIS</span><span class="hud-tag hud-b">GREEN NEST</span><span class="hud-tag hud-c">STAGE 1</span>
+        <i class="scan"></i>
+      </div>
+      <div class="statement-copy wrap">
+        <h2 id="play-title" data-split>사거리의 안과 밖</h2>
+        <p class="lead">사이버 바이오 도시를 돌파하는 세로 스크롤 슈팅. 인간형 기체 MANTIS가 사격과 근접 공격을 오가며 적의 탄막을 통과한다.</p>
+        <ul class="specs" aria-label="게임 정보"><li>1인</li><li>세로 스크롤</li><li>PC 웹 · Android 개발판</li></ul>
+      </div>
     </div>
-    <section class="play-manual" id="first-play" aria-labelledby="manual-heading" data-viewer>
+  </section>
+  <section class="play-manual scene-pin" id="first-play" aria-labelledby="manual-heading" data-viewer data-scene data-steps="3" style="--scene-length:360vh">
+    <div class="scene-sticky"><div class="wrap manual-frame">
       <header class="manual-head"><h3 id="manual-heading">첫 판 플레이 가이드</h3><span class="view-count" aria-live="polite"></span></header>
       <div class="view-console manual-picker" aria-label="플레이 단계" role="group" hidden><button type="button" data-pick="0" aria-controls="manual-step-0" aria-pressed="true">진로 읽기</button><button type="button" data-pick="1" aria-controls="manual-step-1" aria-pressed="false">블레이드</button><button type="button" data-pick="2" aria-controls="manual-step-2" aria-pressed="false">대시</button></div>
-      <article class="manual-panel view-panel" id="manual-step-0" data-panel>
+      <div class="manual-deck">
+      <article class="manual-panel view-panel" id="manual-step-0" data-panel data-step-item>
         <figure><img src="/Game/media/cyber-seoul.webp" alt="도입부 원화 · 네온 도시" loading="lazy" decoding="async"><figcaption>도입부 원화 · 네온 도시</figcaption></figure>
         <div class="manual-instruction"><h4>진로 읽기</h4><p>MANTIS의 앞길을 따라 적 탄 사이의 빈 공간으로 이동한다. 거리가 있을 때는 기본 사격을 유지해 길을 연다.</p><div class="manual-keys"><kbd>WASD / 방향키　이동</kbd><kbd>Z / 좌클릭　사격</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-1" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-1" data-panel data-step-item>
         <figure><img src="/Game/media/cyber-mantis.webp" alt="도입부 원화 · MANTIS" loading="lazy" decoding="async"><figcaption>도입부 원화 · MANTIS</figcaption></figure>
         <div class="manual-instruction"><h4>블레이드</h4><p>탄이 근접 범위에 들어오면 블레이드를 휘둘러 끊거나 반사한다. Android 모바일 조작에서는 BLADE 버튼을 누른다.</p><div class="manual-keys"><kbd>Space　블레이드</kbd><kbd>터치　BLADE</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-2" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-2" data-panel data-step-item>
         <figure><img src="/Game/media/cyber-tower.webp" alt="도입부 원화 · 수직 농장" loading="lazy" decoding="async"><figcaption>도입부 원화 · 수직 농장</figcaption></figure>
         <div class="manual-instruction"><h4>대시</h4><p>밀집한 탄막 앞에서는 대시로 자리를 옮긴다. 사격할 수 있는 거리를 다시 확보하고 다음 적의 진입을 읽는다.</p><div class="manual-keys"><kbd>Shift　대시</kbd><kbd>터치　DASH</kbd></div></div>
       </article>
-    </section>
+      </div>
+      <div class="manual-rail" aria-hidden="true"><i></i></div>
+    </div></div>
   </section>
 
   <section class="exhibit wrap film" data-viewer id="exhibit" aria-labelledby="exhibit-name">
@@ -72,13 +90,25 @@
       <div class="choice-content"><div class="pick-list" data-controls hidden><button type="button" data-choice="0" aria-controls="choice-cyber-0" aria-pressed="true">사격</button><button type="button" data-choice="1" aria-controls="choice-cyber-1" aria-pressed="false">블레이드</button><button type="button" data-choice="2" aria-controls="choice-cyber-2" aria-pressed="false">대시</button></div><div class="choice-response"><article id="choice-cyber-0" class="choice-read" data-choice-panel><h3>Z · 기본 사격</h3><p>연속 사격으로 전방의 움직임을 견제한다. 동시에 옆으로 이동할 수 있어 공격선을 유지하며 피하는 것이 기본이다.</p></article><article id="choice-cyber-1" class="choice-read" data-choice-panel><h3>Space · 블레이드</h3><p>가까이 들어온 적탄을 광선검으로 절단하거나 반사한다. 먼 목표를 쫓던 사격에서 순간적으로 거리를 바꾸는 기술이다.</p></article><article id="choice-cyber-2" class="choice-read" data-choice-panel><h3>Shift · 대시</h3><p>일반 이동으로 늦을 자리를 빠르게 벗어난다. 위험 구간 너머에 다음 사격 위치를 먼저 정해 두는 편이 좋다.</p></article></div></div></div>
     </section>
   <section id="production" class="production wrap" aria-labelledby="production-name">
+      <div class="build-status">
+        <h2>개발 현황</h2>
+        <ol class="build-track" aria-label="개발 단계"><li aria-current="step">프로토타입</li><li>개발 중</li><li>출시</li></ol>
+        <div class="build-bar" style="--fill:.28" aria-hidden="true"><i></i></div>
+        <ul class="figures"><li><b data-count-to="7">7</b><span>장면의 스토리보드</span></li><li><b data-count-to="3">3</b><span>가지 기동</span></li></ul>
+        <p class="build-note">PC 웹 · Android 개발판. 시작과 난이도 선택, 스토리 컷, 전투와 실패 후 재시도 흐름이 준비돼 있다. 후속 구간에는 초기 전투 씬을 재사용하는 부분이 있다.</p>
+      </div>
       <div class="design-notes"><h2 id="production-name">제작 노트</h2><details class="notes-entry" open><summary>세로 전장의 두 거리</summary><p>멀리서는 사격으로 진로를 열고 가까이서는 블레이드로 탄을 끊거나 반사한다. 대시는 위험한 자리를 벗어나 다음 사격선을 확보하는 이동 수단이다.</p></details><details class="notes-entry" open><summary>옥상에서 여왕의 둥지까지</summary><p>GREEN NEST의 기획은 수직 농장, 생체기계 배양 시설, 군락으로 이어진다. 환경이 달라질수록 도시와 곤충 생태의 경계가 흐려지는 첫 스테이지다.</p></details><details class="notes-entry" open><summary>플레이와 스토리의 경계</summary><p>시작과 난이도 선택, 스토리 컷, 전투와 실패 후 재시도 흐름이 준비돼 있다. 후속 구간에는 초기 전투 씬을 재사용하는 부분이 있다. 이 페이지의 컷은 게임에 연결된 도입부 원화다.</p></details></div>
       <div class="control-sheet"><h2>플레이 가이드</h2><dl><div><dt><kbd>WASD · 방향키</kbd></dt><dd>이동</dd></div><div><dt><kbd>Z · 마우스 왼쪽</kbd></dt><dd>사격</dd></div><div><dt><kbd>Space</kbd></dt><dd>블레이드</dd></div><div><dt><kbd>Shift</kbd></dt><dd>대시</dd></div><div><dt><kbd>모바일</kbd></dt><dd>왼쪽 드래그로 이동 · 오른쪽 FIRE, BLADE, DASH 버튼</dd></div><div><dt><kbd>Esc</kbd></dt><dd>일시정지</dd></div></dl></div>
     </section>
   <div class="credits wrap"><p>공개한 스틸은 스테이지 1 리소스에서 확인한 순서의 일부다. 이야기 스틸과 조작 연습 도식은 실제 전투 캡처와 구분해 표시했다.</p><p>게임 리소스에 수록된 개발용 스토리 아트를 전시했다.</p></div>
-  <div class="next-game wrap"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a><a href="/Game/Dokebi-Punch-Fight/">다음 작품 <strong>도깨비 펀치</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <nav class="next-stage" data-scene aria-label="다른 작품">
+    <a class="next-card" href="/Game/Dokebi-Punch-Fight/"><img src="/Game/media/dokebi-arena.webp" alt="" width="1450" height="780" loading="lazy" decoding="async"><span class="next-label">다음 작품</span><strong>도깨비 펀치<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></strong></a>
+    <a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a>
+  </nav>
 </main>
 <footer class="site-footer"><div class="wrap footer-line"><a href="/">DUBUKIMCH</a><a href="/Game/">게임관</a><a href="#main">맨 위로 ↑</a></div></footer>
 <script src="/Game/exhibition.js" defer></script>
+<script src="/Game/motion.js" defer></script>
+<script src="/Game/fx/cyber.js" defer></script>
 </body>
 </html>

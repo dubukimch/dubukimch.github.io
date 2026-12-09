@@ -55,6 +55,10 @@ for (const exhibit of document.querySelectorAll("[data-viewer]")) {
   for (const button of exhibit.querySelectorAll("[data-step]")) {
     button.addEventListener("click", () => choose(index + Number(button.dataset.step), true));
   }
+  // A pinned scroll scene (motion.js) drives the same viewer through this event.
+  exhibit.addEventListener("viewer-show", event => {
+    if (event.target === exhibit && event.detail.index !== index) choose(event.detail.index, true);
+  });
   exhibit.classList.add("enhanced");
   exhibit.querySelector(".view-console").hidden = panels.length < 2;
   if (panels.length < 2) exhibit.classList.add("solo-view");

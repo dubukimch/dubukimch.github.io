@@ -2,10 +2,15 @@
 <html lang="ko" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAK Cinema · Vedio · dubukimch</title>
 <meta name="description" content="RAK의 단편 영화, 게임 트레일러와 뮤직비디오 여섯 편을 감상하세요."><meta property="og:title" content="RAK Cinema · Vedio · dubukimch"><meta property="og:description" content="RAK의 단편 영화, 게임 트레일러와 뮤직비디오 여섯 편을 감상하세요."><meta property="og:type" content="website"><meta property="og:url" content="https://dubukimch.github.io/Vedio/">
 <link rel="canonical" href="https://dubukimch.github.io/Vedio/"><link rel="icon" href="/assets/studio/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css">
-<link rel="stylesheet" href="/Vedio/cinema.css"><script src="/Vedio/player.js" defer></script></head>
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css"><link rel="stylesheet" href="/Vedio/cinema.css">
+<script src="/Vedio/theatre.js"></script><script src="/Vedio/player.js" defer></script><script src="/assets/studio/scroll-scenes.js" defer></script></head>
 <body class="cinema"><a class="skip" href="#main">본문 바로가기</a>
+<div class="curtains" aria-hidden="true"><i></i><i></i></div>
 <header class="bar"><a class="brand" href="/" aria-label="dubukimch 포트폴리오 홈"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.2"><ellipse cx="17" cy="17" rx="14" ry="6" transform="rotate(-25 17 17)"/><ellipse cx="17" cy="17" rx="14" ry="6" transform="rotate(35 17 17)"/><ellipse cx="17" cy="17" rx="14" ry="6" transform="rotate(95 17 17)"/></g></svg>dubukimch</a>
-<nav aria-label="포트폴리오 분야"><a href="/Industry/">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a class="film" href="/Vedio/" aria-current="page">Vedio</a></nav></header><main class="wrap" id="main">
+<nav aria-label="포트폴리오 분야"><a href="/Industry/">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a class="film" href="/Vedio/" aria-current="page">Vedio</a></nav></header><main id="main">
+<div class="premiere scene-pin" data-scene style="--scene-length:215vh"><div class="scene-sticky">
+<div class="beam" aria-hidden="true"><i class="dust"></i></div>
+<div class="wrap premiere-wrap">
 <div class="marquee"><h1 lang="en">RAK <em>Cinema</em></h1><a class="channel" href="https://www.youtube.com/@RAKI-o1c">YouTube 채널 <span aria-hidden="true">↗</span></a></div>
 <section class="screening" id="screening" aria-labelledby="show-title">
   <div class="projector"><div class="screen" id="screen">
@@ -25,10 +30,15 @@
     </div></div>
   </div>
 </section>
-<section class="program" aria-labelledby="program-title">
-  <div class="heading"><h2 id="program-title">상영 프로그램</h2><span id="program-count" role="status">6편 · 총 2시간 59분 22초</span></div>
-  <div id="genre-controls" class="genre-controls" role="group" aria-label="장르별 편성" hidden></div>
-  <div class="reels">
+</div>
+<i class="cue" aria-hidden="true"></i>
+</div></div>
+<section class="program scene-pin" id="program" data-scene style="--scene-length:440vh" aria-labelledby="program-title"><div class="scene-sticky"><div class="program-fit">
+  <div class="wrap program-head">
+    <div class="heading"><h2 id="program-title" data-reveal="wipe"><span>상영 프로그램</span></h2><span id="program-count" role="status">6편 · 총 2시간 59분 22초</span></div>
+    <div id="genre-controls" class="genre-controls" role="group" aria-label="장르별 편성" data-reveal="right" hidden></div>
+  </div>
+  <div class="reels wrap">
     <a class="reel" href="https://www.youtube.com/watch?v=W2KmuAVP2u4" data-film="W2KmuAVP2u4" data-group="단편 영화" data-seconds="61" aria-current="true">
       <div class="still"><img loading="lazy" src="https://i.ytimg.com/vi/W2KmuAVP2u4/hqdefault.jpg" alt=""><time class="duration" datetime="PT61S">1:01</time><span class="mini-play" aria-hidden="true">▶</span></div>
       <div class="reel-caption"><span class="kind">단편 영화</span><h3>호랑이 형제의 포옹</h3><p class="film-note">2026 한·인도 AI 영상 및 에세이 공모전 출품작. 백두호랑이와 벵골호랑이를 통해 한국과 인도의 만남을 그립니다.</p><ul class="card-motifs" aria-label="작품 소재"><li>백두호랑이와 벵골호랑이</li><li>가야금과 시타르</li></ul></div>
@@ -53,6 +63,15 @@
       <div class="still"><img loading="lazy" src="https://i.ytimg.com/vi/yopyi3lc0ks/hqdefault.jpg" alt=""><time class="duration" datetime="PT10200S">2:50:00</time><span class="mini-play" aria-hidden="true">▶</span></div>
       <div class="reel-caption"><span class="kind">음악 영상</span><h3>Fairy Tale Library at Night</h3><p class="film-note">깊은 밤의 동화 속 도서관을 상상하며 듣는 뉴에이지 앰비언트 음악. 독서나 공부와 함께 들을 수 있는 긴 호흡의 작품입니다.</p><ul class="card-motifs" aria-label="작품 소재"><li>밤의 도서관</li><li>뉴에이지 앰비언트</li></ul></div>
     </a>
+  </div>
+  <div class="wrap strip-meter" aria-hidden="true"><span class="strip-count">01 / 06</span><i><b></b></i></div>
+</div></div></section>
+<section class="finale" data-scene aria-label="RAK Cinema 채널">
+  <div class="tail" aria-hidden="true"></div>
+  <div class="wrap finale-wrap">
+    <i class="leader" aria-hidden="true" data-drift="0.08"></i>
+    <p class="end-title" lang="en" data-reveal="wipe"><span>RAK</span> <em>Cinema</em></p>
+    <a class="channel end-channel" data-reveal="scale" data-reveal-delay="260" href="https://www.youtube.com/@RAKI-o1c">YouTube 채널 <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 </main><footer class="foot"><span>© 2026 dubukimch</span><a href="#top">맨 위로 ↑</a></footer></body></html>

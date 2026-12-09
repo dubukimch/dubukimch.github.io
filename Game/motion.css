@@ -1,0 +1,214 @@
+/* Scroll scenes shared by the five game pages (on top of /assets/studio/scroll-scenes.css).
+   Animated states live under html.scroll-scenes and @media screen, so a page without
+   scripts, with reduced motion (html.scroll-still) or in print reads as a plain document.
+   Each game adds its own character in /Game/fx/<game>.css. */
+
+.detail { --jump-h: 46px; }
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.statement-fx, .scroll-cue, .manual-rail, .roll-meter { display: none; }
+
+/* ---------- Statement: the key visual, the claim and the facts ---------- */
+.statement { position: relative; padding-top: clamp(50px,7vw,100px); scroll-margin-top: 20px; }
+.statement-visual { width: min(1360px,89%); margin: 0 auto clamp(22px,3.5vw,44px); overflow: hidden; border-radius: 6px; }
+.statement-visual img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.statement-copy { display: grid; grid-template-columns: minmax(0,1fr) minmax(170px,26%); column-gap: 6%; align-items: start; }
+.statement-copy h2 { font-size: clamp(2rem,3.2vw,3.7rem); line-height: 1.13; font-weight: 800; letter-spacing: -.04em; }
+.statement-copy .lead { grid-column: 1; }
+.statement-copy .specs { grid-column: 2; grid-row: 1 / span 2; max-width: none; }
+
+/* ---------- First-play guide ---------- */
+.play-manual { border-top: 0; }
+.manual-frame { border-top: 1px solid var(--edge); }
+
+/* ---------- Screens ---------- */
+.gallery > .gallery-head { margin-bottom: 22px; }
+
+/* ---------- Build status ---------- */
+.build-status { grid-column: 1 / -1; padding: clamp(18px,3vw,38px); border: 1px solid var(--edge); background: color-mix(in srgb,var(--bg) 90%,var(--paper)); }
+.build-status h2 { margin-bottom: 14px; }
+.build-track { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; }
+.build-track li { position: relative; padding: 0 0 12px; color: var(--muted); font-size: .88rem; font-weight: 650; }
+.build-track li[aria-current] { color: var(--accent); }
+.build-track li[aria-current]::after { content: "현재"; margin-left: .55em; padding: .1em .5em; border: 1px solid currentColor; border-radius: 2em; font-size: .72rem; }
+.build-bar { position: relative; height: 8px; overflow: hidden; border-radius: 8px; background: color-mix(in srgb,var(--bg) 70%,var(--paper)); }
+.build-bar i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--accent)); transform-origin: 0 50%; transform: scaleX(var(--fill,.5)); }
+.build-note { margin-top: 14px; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.figures { list-style: none; display: flex; flex-wrap: wrap; gap: clamp(18px,4vw,64px); margin: clamp(18px,3vw,34px) 0 0; padding: 0; }
+.figures li { display: grid; gap: 4px; }
+.figures b { font-size: clamp(2.6rem,6vw,5.6rem); font-weight: 880; line-height: .95; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.figures span { color: var(--muted); font-size: .88rem; }
+
+/* ---------- Next game ---------- */
+.next-stage { margin-top: clamp(32px,6vw,78px); border-top: 1px solid var(--edge); }
+.next-card { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; justify-items: start; gap: 6px; min-height: clamp(260px,42vw,540px); padding: clamp(20px,4vw,60px) max(5.5%,calc((100% - 1360px) / 2)); color: #fff; }
+.next-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.next-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#0b090ef2 6%,#0b090e99 45%,#0b090e33); }
+.next-label { font-size: .86rem; font-weight: 700; color: var(--accent); }
+.next-card strong { display: flex; align-items: center; gap: .25em; font-size: clamp(2.2rem,6.6vw,6.6rem); font-weight: 880; line-height: 1; letter-spacing: -.05em; word-break: keep-all; }
+.next-card strong svg { width: .62em; height: .62em; transition: transform .3s; }
+.next-card:hover strong svg, .next-card:focus-visible strong svg { transform: translateX(.18em); }
+.next-card:hover img, .next-card:focus-visible img { transform: scale(1.05); }
+.next-card:focus-visible { outline-offset: -6px; }
+.next-stage > .back-link { margin: 14px auto 18px; display: flex; width: min(1360px,89%); color: var(--muted); }
+
+@media (max-width: 680px) {
+  .statement-copy { grid-template-columns: minmax(0,1fr); }
+  .statement-copy .specs { grid-column: 1; grid-row: auto; }
+  .statement-visual img { aspect-ratio: 16 / 10; }
+  .build-track li { font-size: .78rem; }
+  .build-track li[aria-current]::after { display: block; width: fit-content; margin: 4px 0 0; }
+  .next-stage > .back-link { width: calc(100% - 36px); }
+}
+
+@media screen {
+  /* ----- hero: fills the first screen and recedes as it leaves ----- */
+  /* Reveals that arrive from the side must not widen the page (clip keeps sticky working). */
+  .scroll-scenes .detail main { overflow-x: clip; }
+  .scroll-scenes [data-hero] .opening-wrap { min-height: max(min(620px,51vw),calc(100svh - 70px - var(--jump-h))); }
+  .scroll-scenes [data-hero] .hero-out { transform: translate3d(0,calc(var(--out,0) * -11vh),0); opacity: calc(1 - var(--out,0) * 1.35); will-change: transform, opacity; }
+  .scroll-scenes .scroll-cue { display: grid; justify-items: center; gap: 7px; position: absolute; left: 50%; bottom: 14px; z-index: 2; translate: -50% 0; font-size: .66rem; font-weight: 760; letter-spacing: .32em; text-indent: .32em; color: currentColor; opacity: calc(.75 - var(--out,0) * 6); pointer-events: none; will-change: opacity; }
+  .scroll-scenes .scroll-cue::after { content: ""; width: 1px; height: 30px; background: linear-gradient(currentColor,transparent); transform-origin: 50% 0; }
+  .scroll-scenes.motion-on .scroll-cue::after { animation: cue-drop 1.9s cubic-bezier(.6,0,.3,1) infinite; }
+  @media (max-width: 680px) { .scroll-scenes .scroll-cue { display: none; } }
+  @keyframes cue-drop { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: translateY(30px) scaleY(0); } }
+
+  /* ----- statement: a framed still tilts up, fills the screen, then the claim lands ----- */
+  .scroll-scenes .statement { --grow-from: 0; --grow-len: .4; --title-from: .36; --lead-from: .58; --specs-from: .7; }
+  .scroll-scenes .detail section.statement { padding-top: 0; scroll-margin-top: 0; }
+  .scroll-scenes .statement .scene-sticky { display: grid; align-items: end; isolation: isolate; perspective: 1400px; background: #060508; }
+  .scroll-scenes .statement-visual { position: absolute; inset: 0; z-index: -2; width: auto; margin: 0; border-radius: 0; will-change: transform;
+    --g: clamp(0,calc((var(--p,0) - var(--grow-from)) / var(--grow-len)),1);
+    transform: translate3d(0,calc((1 - var(--g)) * 3vh),0) rotateX(calc((1 - var(--g)) * 18deg)) scale(calc(.48 + var(--g) * .52)); }
+  /* Darkening fades the still against black; a filter would re-raster it every frame. */
+  .scroll-scenes .statement-visual { background: #050407; }
+  .scroll-scenes .statement-visual img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.2 - var(--g) * .2)); opacity: calc(1 - var(--dim,0) * (1 - var(--g)) - var(--dim-rest,0)); will-change: transform, opacity; }
+  .scroll-scenes .statement-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,color-mix(in srgb,var(--bg) 96%,#000) 3%,color-mix(in srgb,var(--bg) 62%,transparent) 48%,color-mix(in srgb,var(--bg) 18%,transparent)); will-change: opacity; z-index: 1; opacity: clamp(0,calc((var(--p,0) - var(--title-from) + .08) / .14),1); }
+  .scroll-scenes .statement-fx { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .scroll-scenes .statement-copy { position: relative; display: block; padding-bottom: clamp(34px,9vh,110px); }
+  .scroll-scenes .statement-copy h2 { max-width: 13em; font-size: clamp(2.5rem,7.4vw,7.6rem); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+  .scroll-scenes .statement-copy h2 .w { display: inline-block; transform-origin: 0 100%; will-change: transform, opacity;
+    --t: clamp(0,calc((var(--p,0) - var(--title-from) - var(--i) * .03) / .1),1);
+    opacity: var(--t); transform: translate3d(0,calc((1 - var(--t)) * .6em),0) rotate(calc((1 - var(--t)) * 6deg)); }
+  .scroll-scenes .statement-copy .lead { max-width: 46ch; margin-top: clamp(14px,2.4vh,26px); will-change: transform, opacity;
+    --t: clamp(0,calc((var(--p,0) - var(--lead-from)) / .1),1);
+    opacity: var(--t); transform: translate3d(0,calc((1 - var(--t)) * 1.8rem),0); }
+  .scroll-scenes .statement-copy .specs { display: flex; flex-wrap: wrap; gap: 8px; width: auto; max-width: none; margin-top: clamp(14px,2.6vh,26px); padding: 0; border: 0; }
+  .scroll-scenes .statement-copy .specs li { will-change: transform, opacity; padding: 7px 14px; border: 1px solid color-mix(in srgb,var(--accent) 60%,transparent); border-radius: 3rem; background: #0b0a0e8c; color: var(--paper); font-size: .86rem;
+    --t: clamp(0,calc((var(--p,0) - var(--specs-from) - var(--i,0) * .035) / .08),1);
+    opacity: var(--t); transform: translate3d(calc((1 - var(--t)) * 1.6rem),0,0); }
+  .scroll-scenes .statement-copy .specs li:nth-child(2) { --i: 1; }
+  .scroll-scenes .statement-copy .specs li:nth-child(3) { --i: 2; }
+  .scroll-scenes .statement-copy .specs li:nth-child(4) { --i: 3; }
+
+  /* ----- first-play guide: one pinned screen, three steps ----- */
+  @media (min-height: 521px) {
+    .scroll-scenes #first-play.scene-pin { margin-top: 0; scroll-margin-top: 0; counter-reset: manual; }
+    .scroll-scenes .play-manual .scene-sticky { display: grid; align-content: center; padding-top: var(--jump-h); background: radial-gradient(110% 80% at 85% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 62%),var(--bg); }
+    .scroll-scenes .play-manual .manual-frame { position: relative; border-top: 0; }
+    .scroll-scenes .play-manual .manual-deck { display: grid; }
+    .scroll-scenes .play-manual .manual-panel,
+    .scroll-scenes .play-manual .manual-panel[hidden] { grid-area: 1 / 1; display: grid !important; visibility: hidden; counter-increment: manual; animation: none !important; transition: visibility 0s .75s; }
+    .scroll-scenes .play-manual .manual-panel.is-current { visibility: visible; z-index: 1; transition-delay: 0s; }
+    /* Slides, not clip-path wipes: an animated clip costs a mask pass on every frame. */
+    .scroll-scenes .play-manual .manual-panel figure { overflow: hidden; opacity: 0; transform: translate3d(12%,0,0); transition: opacity .45s ease,transform .75s cubic-bezier(.7,0,.2,1); }
+    .scroll-scenes .play-manual .manual-panel.is-past figure { transform: translate3d(-12%,0,0); }
+    .scroll-scenes .play-manual .manual-panel.is-current figure { opacity: 1; transform: none; }
+    .scroll-scenes .play-manual .manual-panel figure img { height: min(54svh,34vw,calc(100svh - 300px)); transform: scale(1.14); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .scroll-scenes .play-manual .manual-panel.is-current figure img { transform: none; }
+    .scroll-scenes .play-manual .manual-instruction::before { content: "0" counter(manual); display: block; margin-bottom: .5rem; font-size: clamp(2.8rem,5.4vw,5.4rem); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px var(--accent); }
+    .scroll-scenes .play-manual .manual-instruction::before,
+    .scroll-scenes .play-manual .manual-instruction > * { opacity: 0; transform: translate3d(0,1.7rem,0); transition: opacity .35s ease,transform .6s cubic-bezier(.2,.7,.2,1); }
+    .scroll-scenes .play-manual .is-past .manual-instruction::before,
+    .scroll-scenes .play-manual .is-past .manual-instruction > * { transform: translate3d(0,-1.7rem,0); }
+    .scroll-scenes .play-manual .is-current .manual-instruction::before,
+    .scroll-scenes .play-manual .is-current .manual-instruction > * { opacity: 1; transform: none; transition-delay: .2s; }
+    .scroll-scenes .play-manual .is-current .manual-instruction > h4 { transition-delay: .27s; }
+    .scroll-scenes .play-manual .is-current .manual-instruction > p { transition-delay: .34s; }
+    .scroll-scenes .play-manual .is-current .manual-instruction > .manual-keys { transition-delay: .41s; }
+    .scroll-scenes .play-manual .manual-keys kbd { transition: transform .3s cubic-bezier(.3,1.6,.5,1) .5s,border-color .3s .5s; }
+    .scroll-scenes .play-manual .manual-panel:not(.is-current) .manual-keys kbd { transform: translateY(-7px) scale(.94); transition-delay: 0s; }
+    .scroll-scenes .play-manual .manual-panel.is-current .manual-keys kbd { border-color: color-mix(in srgb,var(--accent) 70%,var(--edge)); }
+    .scroll-scenes .play-manual .manual-panel.is-current .manual-keys kbd + kbd { transition-delay: .6s; }
+    .scroll-scenes .play-manual .manual-instruction h4 { font-size: clamp(1.7rem,3.4vw,3.6rem); }
+    .scroll-scenes .play-manual .manual-instruction p { font-size: clamp(.95rem,1.15vw,1.12rem); }
+    .scroll-scenes .play-manual .manual-rail { display: block; height: 3px; margin-top: 16px; background: var(--edge); }
+    .scroll-scenes .play-manual .manual-rail i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p,0)); will-change: transform; }
+    @media (max-width: 680px) {
+      .scroll-scenes .play-manual .manual-head { padding: .7rem 0 .55rem; }
+      .scroll-scenes .play-manual .manual-picker { padding-bottom: .6rem; }
+      .scroll-scenes .play-manual .manual-panel figure img { height: min(32svh,60vw); }
+      .scroll-scenes .play-manual .manual-instruction { padding: 1rem 1.05rem 1.1rem; }
+      .scroll-scenes .play-manual .manual-instruction::before { font-size: 2.5rem; margin-bottom: .3rem; }
+      .scroll-scenes .play-manual .manual-instruction p { margin: .5rem 0 .8rem; font-size: .93rem; line-height: 1.58; }
+    }
+    @media (max-height: 700px) {
+      .scroll-scenes .play-manual .manual-instruction::before { display: none; }
+    }
+  }
+
+  /* ----- screens: frames travel sideways while the page scrolls down ----- */
+  @media (min-height: 521px) {
+    .scroll-scenes .filmroll { padding-top: 0; }
+    .scroll-scenes .filmroll .scene-sticky { display: grid; grid-template-rows: auto minmax(0,1fr) auto; align-items: center; padding: calc(var(--jump-h) + 3vh) 0 3vh; }
+    .scroll-scenes .filmroll .frames { display: flex; align-items: center; gap: clamp(18px,3.4vw,56px); width: max-content; max-width: none; margin: 0; padding-inline: max(5.5vw,calc((100vw - 1360px) / 2)); will-change: transform;
+      --roll: clamp(0,calc((var(--p,0) - .06) / .86),1);
+      transform: translate3d(calc(var(--roll) * var(--travel,0px) * -1),0,0); }
+    .scroll-scenes .filmroll .frames figure { flex: none; }
+    .scroll-scenes .filmroll .frames img { width: auto; height: min(56svh,40vw); max-height: none; }
+    .scroll-scenes .filmroll.phone-gallery .frames img { height: min(62svh,150vw); }
+    .scroll-scenes .filmroll .frames figcaption { max-width: 34ch; font-size: .95rem; }
+    .scroll-scenes .filmroll .roll-meter { display: block; width: min(1360px,89%); height: 2px; margin: 0 auto; background: var(--edge); }
+    .scroll-scenes .filmroll .roll-meter i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p,0)); will-change: transform; }
+    @media (max-width: 680px) {
+      .scroll-scenes .filmroll .frames img { width: 84vw; height: auto; }
+      .scroll-scenes .filmroll.phone-gallery .frames img { width: auto; height: 58svh; }
+      .scroll-scenes .filmroll .frames { padding-inline: 18px; }
+    }
+  }
+
+  /* ----- reveals: section titles wipe, viewers rise, lists arrive in order ----- */
+  .scroll-scenes .detail [data-reveal="rise"] { opacity: 1; transform: none; overflow: hidden; padding-bottom: .14em; }
+  .scroll-scenes .detail [data-reveal="rise"] > .rise { display: block; transform-origin: 0 100%; transform: translate3d(0,112%,0) rotate(5deg); transition: transform .95s cubic-bezier(.2,.75,.2,1); transition-delay: calc(var(--reveal-order,0) * 90ms + var(--reveal-delay,0ms)); }
+  .scroll-scenes .detail [data-reveal="rise"].is-in > .rise { transform: none; }
+  .scroll-scenes .detail .exhibit-title.in-view h2 { animation: none; }
+  .scroll-scenes .detail [data-reveal-group] > [data-reveal] { transition-delay: calc(var(--reveal-order,0) * 90ms + var(--reveal-delay,0ms)); }
+  .scroll-scenes .detail .viewer-layout[data-reveal] { transform: translate3d(0,3rem,0) scale(.96); transform-origin: 50% 0; }
+  .scroll-scenes .detail .viewer-layout[data-reveal].is-in { transform: none; }
+  .scroll-scenes .detail [data-reveal="tilt"] { opacity: 0; transform: perspective(1100px) rotateX(14deg) translate3d(0,3rem,0); transform-origin: 50% 100%; }
+  .scroll-scenes .detail [data-reveal="tilt"].is-in { opacity: 1; transform: none; }
+  .scroll-scenes .control-sheet dl > div[data-reveal] kbd { display: inline-block; transform: translateY(-8px) scale(.9); transition: transform .45s cubic-bezier(.3,1.7,.5,1); transition-delay: calc(var(--reveal-order,0) * 90ms + .25s); }
+  .scroll-scenes .control-sheet dl > div[data-reveal].is-in kbd { transform: none; }
+  .scroll-scenes.motion-on [data-tilt] { transform: perspective(1200px) rotateY(calc(var(--tx,0) * 3.2deg)) rotateX(calc(var(--ty,0) * -3.2deg)); transition: transform .25s ease-out; }
+
+  /* ----- build status: the bar fills to the current stage, the figures count up ----- */
+  .scroll-scenes .build-status .build-bar i { transform: scaleX(0); transition: transform 1.5s cubic-bezier(.2,.7,.2,1) .25s; }
+  .scroll-scenes .build-status.is-in .build-bar i { transform: scaleX(var(--fill,.5)); }
+  .scroll-scenes .build-status .build-track li { opacity: .35; transition: opacity .5s; }
+  .scroll-scenes .build-status.is-in .build-track li { opacity: 1; }
+  .scroll-scenes .build-status.is-in .build-track li:nth-child(2) { transition-delay: .45s; }
+  .scroll-scenes .build-status.is-in .build-track li:nth-child(3) { transition-delay: .9s; }
+  .scroll-scenes.motion-on .build-status.is-in .build-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg,transparent 35%,#fff8 50%,transparent 65%); transform: translateX(-100%); animation: bar-sheen 3.4s ease-in-out 1.6s infinite; }
+  @keyframes bar-sheen { 0%,55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  /* ----- next game: the card opens like a shutter as it arrives ----- */
+  .scroll-scenes .next-stage { --e: clamp(0,calc(var(--enter,1) / .42),1); }
+  .scroll-scenes .next-stage { overflow: clip; }
+  .scroll-scenes .next-card { transform: translate3d(0,calc((1 - var(--e)) * 10%),0) scale(calc(.86 + var(--e) * .14)); transform-origin: 50% 100%; will-change: transform; }
+  .scroll-scenes .next-card img { transform: scale(calc(1.26 - var(--e) * .26)); transition: none; will-change: transform; }
+  .scroll-scenes .next-card:hover img, .scroll-scenes .next-card:focus-visible img { transform: scale(1.05); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .scroll-scenes .next-card strong { transform: translate3d(calc((1 - var(--e)) * -7vw),0,0); will-change: transform; }
+  .scroll-scenes .next-card .next-label { opacity: var(--e); will-change: opacity; }
+}
+
+/* Ambient loops stop while their block is off screen (motion.js marks it .is-away). */
+.is-away, .is-away *, .is-away::before, .is-away::after, .is-away *::before, .is-away *::after { animation-play-state: paused !important; }
+
+@media print {
+  /* Paper shows every exhibit, not just the selected one. */
+  .detail [data-panel][hidden], .detail [data-choice-panel][hidden] { display: block !important; }
+  .detail .enhanced .viewer-layout { display: block; }
+  .detail .enhanced .view-panel { height: auto; margin-bottom: 12px; break-inside: avoid; }
+  .detail .view-image, .detail .manual-panel figure img { width: auto; max-width: 100%; height: auto; max-height: 320px; }
+  .detail .view-console, .detail .game-jumps, .detail .motion-toggle, .fx-canvas, .statement-fx, .eq { display: none !important; }
+  .detail .duel-stage picture { display: block; }
+}

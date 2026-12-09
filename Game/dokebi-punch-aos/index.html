@@ -9,6 +9,10 @@
   <link rel="canonical" href="https://dubukimch.github.io/Game/dokebi-punch-aos/">
   <link rel="stylesheet" href="/Game/arcade.css">
   <link rel="stylesheet" href="/Game/exhibition.css">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+  <link rel="stylesheet" href="/Game/motion.css">
+  <link rel="stylesheet" href="/Game/fx/aos.css">
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
 </head>
 <body class="arcade detail theme-aos">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -19,31 +23,50 @@
   </div>
 </header>
 <main id="main">
-  <section class="opening atlas-opening" data-opening><div class="wrap opening-wrap">
-          <div class="atlas-copy"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><p class="opening-meta">팀 전략　/　프로토타입</p><p class="atlas-mark" aria-hidden="true">SEOUL<br> ARENA</p><h1>도깨비 펀치 AOS</h1><p class="opening-hook">서울의 명소를 가로질러 상대 코어에 도달하라.</p><div class="banner-picks" aria-label="대표 장면 선택" hidden><button type="button" data-cover="district-01" data-caption="DDP · 곡선형 금속 외피 아래에서 만나는 빠른 교전" aria-pressed="true"><span>DDP</span></button><button type="button" data-cover="district-02" data-caption="청계천 · 물길과 좁은 다리를 사이에 둔 시야 싸움" aria-pressed="false"><span>청계천</span></button><button type="button" data-cover="district-08" data-caption="한양도성 · 성곽과 문루를 따라 이어지는 전진" aria-pressed="false"><span>한양도성</span></button></div><a class="opening-cta" href="#exhibit">아홉 전장 지도첩<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
+  <section class="opening atlas-opening" data-opening data-scene data-hero><div class="wrap opening-wrap">
+          <div class="atlas-copy hero-out"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><p class="opening-meta">팀 전략　/　프로토타입</p><p class="atlas-mark" aria-hidden="true">SEOUL<br> ARENA</p><h1>도깨비 펀치 AOS</h1><p class="opening-hook">서울의 명소를 가로질러 상대 코어에 도달하라.</p><div class="banner-picks" aria-label="대표 장면 선택" hidden><button type="button" data-cover="district-01" data-caption="DDP · 곡선형 금속 외피 아래에서 만나는 빠른 교전" aria-pressed="true"><span>DDP</span></button><button type="button" data-cover="district-02" data-caption="청계천 · 물길과 좁은 다리를 사이에 둔 시야 싸움" aria-pressed="false"><span>청계천</span></button><button type="button" data-cover="district-08" data-caption="한양도성 · 성곽과 문루를 따라 이어지는 전진" aria-pressed="false"><span>한양도성</span></button></div><a class="opening-cta" href="#exhibit">아홉 전장 지도첩<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
           <figure class="atlas-map"><img class="opening-image" src="/Game/media/district-01.webp" alt="DDP · 곡선형 금속 외피 아래에서 만나는 빠른 교전" fetchpriority="high" decoding="async"><figcaption><p data-cover-caption aria-live="polite">DDP · 곡선형 금속 외피 아래에서 만나는 빠른 교전</p></figcaption></figure></div></section>
   <nav class="game-jumps" aria-label="작품 안내"><div class="wrap"><a href="#first-play">첫 판 가이드</a><a href="#exhibit">작품 전시</a><a href="#workshop">체험</a><a href="#production">제작과 조작</a></div></nav>
-  <section class="play-section wrap" id="play" aria-labelledby="play-title">
-    <div class="overview">
-      <div><h2 id="play-title">서울을 무대로 삼은 팀 전투</h2><p class="lead">궁궐 마당에서 영웅을 골라 청팀과 홍팀으로 나뉜다. 서울의 명소를 전장으로 옮긴 5대5 팀 전략 게임의 연습 대전이다.</p></div>
-      <ul class="specs" aria-label="게임 정보"><li>5 대 5</li><li>Windows</li><li>로컬 AI 연습</li></ul>
+  <section class="statement scene-pin" id="play" data-scene aria-labelledby="play-title" style="--scene-length:340vh">
+    <div class="scene-sticky">
+      <figure class="statement-visual"><img src="/Game/media/district-01.webp" alt="동대문디자인플라자를 내려다본 서울 전장" width="720" height="406" decoding="async"></figure>
+      <div class="statement-fx" aria-hidden="true">
+        <svg class="lanes" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="lane" pathLength="1" d="M150 470V160q0-50 50-50h650"/>
+          <path class="lane" pathLength="1" d="M172 448 828 152"/>
+          <path class="lane" pathLength="1" d="M150 490h650q50 0 50-50V130"/>
+          <g class="towers"><rect x="140" y="290" width="20" height="20"/><rect x="390" y="100" width="20" height="20"/><rect x="640" y="100" width="20" height="20"/><rect x="370" y="345" width="20" height="20"/><rect x="610" y="237" width="20" height="20"/><rect x="340" y="480" width="20" height="20"/><rect x="590" y="480" width="20" height="20"/><rect x="840" y="300" width="20" height="20"/></g>
+          <circle class="core core-blue" cx="150" cy="470" r="26"/><circle class="core core-red" cx="850" cy="130" r="26"/>
+          <circle class="minion blue m1" r="7"/><circle class="minion blue m2" r="7"/><circle class="minion blue m3" r="7"/><circle class="minion red m4" r="7"/><circle class="minion red m5" r="7"/><circle class="minion red m6" r="7"/>
+        </svg>
+      </div>
+      <div class="statement-copy wrap">
+        <h2 id="play-title" data-split>서울을 무대로 삼은 팀 전투</h2>
+        <p class="lead">궁궐 마당에서 영웅을 골라 청팀과 홍팀으로 나뉜다. 서울의 명소를 전장으로 옮긴 5대5 팀 전략 게임의 연습 대전이다.</p>
+        <ul class="specs" aria-label="게임 정보"><li>5 대 5</li><li>Windows</li><li>로컬 AI 연습</li></ul>
+      </div>
     </div>
-    <section class="play-manual" id="first-play" aria-labelledby="manual-heading" data-viewer>
+  </section>
+  <section class="play-manual scene-pin" id="first-play" aria-labelledby="manual-heading" data-viewer data-scene data-steps="3" style="--scene-length:360vh">
+    <div class="scene-sticky"><div class="wrap manual-frame">
       <header class="manual-head"><h3 id="manual-heading">첫 판 플레이 가이드</h3><span class="view-count" aria-live="polite"></span></header>
       <div class="view-console manual-picker" aria-label="플레이 단계" role="group" hidden><button type="button" data-pick="0" aria-controls="manual-step-0" aria-pressed="true">영웅 선택</button><button type="button" data-pick="1" aria-controls="manual-step-1" aria-pressed="false">기본 연습</button><button type="button" data-pick="2" aria-controls="manual-step-2" aria-pressed="false">코어 공략</button></div>
-      <article class="manual-panel view-panel" id="manual-step-0" data-panel>
+      <div class="manual-deck">
+      <article class="manual-panel view-panel" id="manual-step-0" data-panel data-step-item>
         <figure><img src="/Game/media/aos-pick.webp" alt="Windows 개발판 · 영웅 선택" loading="lazy" decoding="async"><figcaption>Windows 개발판 · 영웅 선택</figcaption></figure>
         <div class="manual-instruction"><h4>영웅 선택</h4><p>상단 수문장, 중앙 어도술사, 정글 비원척후처럼 맡을 전선을 고른다. 연습 대전에서는 나머지 아홉 자리를 AI가 맡는다.</p><div class="manual-keys"><kbd>영웅 선택　역할 지정</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-1" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-1" data-panel data-step-item>
         <figure><img src="/Game/media/aos-tutorial.webp" alt="Windows 개발판 · 튜토리얼" loading="lazy" decoding="async"><figcaption>Windows 개발판 · 튜토리얼</figcaption></figure>
         <div class="manual-instruction"><h4>기본 연습</h4><p>지면을 우클릭해 이동하고 적을 우클릭해 기본 공격한다. Q·W·E·R로 기술을 고른 뒤 방향이나 대상을 지정한다.</p><div class="manual-keys"><kbd>우클릭　이동·공격</kbd><kbd>Q W E R　기술</kbd></div></div>
       </article>
-      <article class="manual-panel view-panel" id="manual-step-2" data-panel>
+      <article class="manual-panel view-panel" id="manual-step-2" data-panel data-step-item>
         <figure><img src="/Game/media/aos-match.webp" alt="Windows 개발판 · 연습 대전" loading="lazy" decoding="async"><figcaption>Windows 개발판 · 연습 대전</figcaption></figure>
         <div class="manual-instruction"><h4>코어 공략</h4><p>아군 미니언이 전진하면 합류해 적 포탑을 압박한다. 전선을 밀고 상대 코어에 도달하는 것이 한 판의 목표다.</p><div class="manual-keys"><kbd>Space　영웅 위치</kbd><kbd>S　이동 정지</kbd></div></div>
       </article>
-    </section>
+      </div>
+      <div class="manual-rail" aria-hidden="true"><i></i></div>
+    </div></div>
   </section>
 
   <section class="exhibit wrap locations" data-viewer id="exhibit" aria-labelledby="exhibit-name">
@@ -91,13 +114,25 @@
       </div>
     </section>
   <section id="production" class="production wrap" aria-labelledby="production-name">
+      <div class="build-status">
+        <h2>개발 현황</h2>
+        <ol class="build-track" aria-label="개발 단계"><li aria-current="step">프로토타입</li><li>개발 중</li><li>출시</li></ol>
+        <div class="build-bar" style="--fill:.28" aria-hidden="true"><i></i></div>
+        <ul class="figures"><li><b data-count-to="5">5</b><span>대 5 팀 전투</span></li><li><b data-count-to="9">9</b><span>곳의 서울 전장</span></li><li><b data-count-to="3">3</b><span>갈래 라인</span></li></ul>
+        <p class="build-note">Windows 개발판의 로컬 AI 연습 대전. 나머지 아홉 자리는 AI가 맡는다. 온라인 10인 서비스를 시연한 장면은 아니다.</p>
+      </div>
       <div class="design-notes"><h2 id="production-name">제작 노트</h2><details class="notes-entry" open><summary>연습 대전의 목표</summary><p>청팀과 홍팀이 세 갈래 라인과 정글을 사이에 두고 맞선다. 아군 미니언의 전진을 따라 포탑을 지나 상대 코어에 도달하는 것이 한 판의 목표다.</p></details><details class="notes-entry" open><summary>같은 이동, 다른 역할</summary><p>수문장은 먼저 버티고 남문사수는 뒤에서 지속적으로 공격한다. 지형 위의 어디를 차지하느냐에 따라 같은 수의 영웅도 서로 다른 교전을 만든다.</p></details><details class="notes-entry" open><summary>상태효과의 가독성</summary><p>11월 개발판에서 기절·속박·침묵이 각각 해당 행동을 제약하도록 맞췄다. 전시 화면은 Windows 개발판의 연습과 선택 장면이며, 온라인 10인 서비스를 시연한 장면은 아니다.</p></details></div>
       <div class="control-sheet"><h2>플레이 가이드</h2><dl><div><dt><kbd>우클릭</kbd></dt><dd>지면을 눌러 이동 · 적을 눌러 기본 공격</dd></div><div><dt><kbd>Q W E R</kbd></dt><dd>기술을 고르고 방향 또는 대상 지정</dd></div><div><dt><kbd>S</kbd></dt><dd>이동 정지</dd></div><div><dt><kbd>Space · Y</kbd></dt><dd>영웅 위치로 카메라 이동 · 카메라 모드 변경</dd></div></dl></div>
     </section>
   <div class="credits wrap"><p>실제 선택 화면에서 역할과 영웅을 고른 뒤 로컬 연습 대전으로 이어진다. 전장 원화는 공간의 콘셉트를 보여 주며, 플레이 화면은 아래에서 따로 볼 수 있다.</p><p>영웅과 서울 전장에는 개발용 AI 생성 아트를 사용했다.</p></div>
-  <div class="next-game wrap"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a><a href="/Game/Rythm2D_Game/">다음 작품 <strong>리듬 서울</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <nav class="next-stage" data-scene aria-label="다른 작품">
+    <a class="next-card" href="/Game/Rythm2D_Game/"><img src="/Game/media/rhythm-stage.webp" alt="" width="1150" height="700" loading="lazy" decoding="async"><span class="next-label">다음 작품</span><strong>리듬 서울<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></strong></a>
+    <a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a>
+  </nav>
 </main>
 <footer class="site-footer"><div class="wrap footer-line"><a href="/">DUBUKIMCH</a><a href="/Game/">게임관</a><a href="#main">맨 위로 ↑</a></div></footer>
 <script src="/Game/exhibition.js" defer></script>
+<script src="/Game/motion.js" defer></script>
+<script src="/Game/fx/aos.js" defer></script>
 </body>
 </html>
