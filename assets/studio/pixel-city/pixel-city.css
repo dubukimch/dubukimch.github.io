@@ -1,0 +1,107 @@
+/* The new town fills the first screen. Its gates, buildings and signs are real links that the script
+   keeps over their place on the canvas; the canvas itself handles the pointer. */
+.city-stage {
+  --u: 2;
+  position:relative; isolation:isolate; width:100%; height:100vh; height:100dvh; overflow:hidden;
+  background:#b8b487; touch-action:none; user-select:none; -webkit-user-select:none;
+}
+.city-stage canvas {
+  position:absolute; left:0; top:0; display:block; cursor:grab;
+  image-rendering:pixelated; image-rendering:crisp-edges; image-rendering:pixelated;
+}
+.city-stage canvas.enter { cursor:pointer; }
+.city-stage.panning canvas { cursor:grabbing; }
+.city-links ul { list-style:none; margin:0; padding:0; }
+.city-links a { -webkit-user-drag:none; -webkit-tap-highlight-color:transparent; }
+.city-links small { font-size:inherit; }
+
+/* While the town is being built. */
+.scripted .city-stage:not(.live) .city-links { visibility:hidden; }
+.scripted .city-stage:not(.live) .city-legend { visibility:hidden; }
+
+/* --- live: links ride over the canvas --------------------------------------------------------- */
+.live .city-links { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.live .city-links ul,.live .city-links li { display:contents; }
+.live .work,.live .gate { position:absolute; left:0; top:0; display:block; pointer-events:none; will-change:transform; }
+.live .work:focus-visible { outline:3px solid #ebac48; outline-offset:2px; }
+.live .work:is(.hot,:focus-visible),.live .gate:is(.hot,:focus-visible) { z-index:6; }
+.live .work-face { display:none; }
+
+/* The district name on the gate's panel. */
+.live .gate {
+  display:flex; align-items:center; justify-content:center; gap:calc(var(--u) * 2px);
+  color:#fff6dc; font-size:calc(var(--u) * 7.4px); line-height:1; white-space:nowrap; overflow:visible;
+}
+.live .gate b { font-weight:780; letter-spacing:.01em; text-shadow:calc(var(--u) * .5px) calc(var(--u) * .5px) 0 #0b0e14; }
+.live .gate small { display:none; }
+.live .gate .gate-icon { width:calc(var(--u) * 7px); height:calc(var(--u) * 7px); flex:none; color:var(--warp-color); }
+.live .gate.hot b,.live .gate:focus-visible b { color:var(--warp-color); }
+.live .gate:focus-visible { outline:3px solid #ebac48; outline-offset:2px; }
+
+/* Tooltips: the work's real picture, its name and its field. */
+.live .work-tip,.live .gate::after { pointer-events:none; }
+.live .work-tip {
+  position:absolute; left:50%; bottom:calc(100% + .6rem); display:none; width:13rem; transform:translateX(-50%);
+  padding:.3rem .3rem .5rem; color:var(--ivory); background:var(--night-ink);
+  border:2px solid var(--warp-color); box-shadow:4px 4px 0 #0e172799;
+}
+.live .work.low .work-tip { bottom:auto; top:calc(100% + .6rem); }
+.live .work.west .work-tip { left:0; transform:none; }
+.live .work.east .work-tip { left:auto; right:0; transform:none; }
+.live .work:is(.hot,:focus-visible) .work-tip { display:block; animation:tip-rises .16s ease-out both; }
+@keyframes tip-rises { from { opacity:0; translate:0 4px; } }
+.work-tip img { display:block; width:100%; height:6.4rem; object-fit:cover; margin-bottom:.45rem; background:#0d131b; }
+.work-tip b { display:block; padding:0 .3rem; font-size:.98rem; font-weight:700; letter-spacing:-.02em; line-height:1.25; }
+.work-tip small { display:block; padding:.18rem .3rem 0; color:#c7cdc8; font-size:.72rem; font-weight:520; }
+.live .gate::after {
+  content:attr(aria-label); position:absolute; left:50%; bottom:calc(100% + .5rem); display:none; transform:translateX(-50%);
+  padding:.42rem .6rem; color:var(--ivory); background:var(--night-ink); border:2px solid var(--warp-color);
+  font-size:.8rem; font-weight:620; box-shadow:4px 4px 0 #0e172799;
+}
+.live .gate:is(.hot,:focus-visible)::after { display:block; }
+
+.leaving .city-links,.leaving .city-legend { opacity:0; transition:opacity .15s; }
+
+/* The key to the town. */
+.city-legend {
+  position:absolute; z-index:2; left:var(--left); bottom:var(--bottom); display:flex; flex-wrap:wrap; gap:.25rem .9rem;
+  max-width:calc(100% - var(--left) - var(--right)); margin:0; padding:.5rem .75rem;
+  color:var(--ivory); background:var(--night-ink); border:2px solid #6a7478; box-shadow:4px 4px 0 #0e172766;
+  font-size:.78rem; font-weight:560; line-height:1.4;
+}
+.city-legend span { display:flex; align-items:center; gap:.4rem; }
+.city-legend i { flex:none; width:.8rem; height:.8rem; }
+.key-done { background:#6fb0cf; box-shadow:inset 0 -.25rem #f4efe2; }
+.key-site { background:repeating-linear-gradient(135deg,#f3c241 0 .2rem,#232833 .2rem .4rem); }
+@media(max-width:740px) {
+  .city-legend { font-size:.7rem; padding:.4rem .55rem; gap:.15rem .7rem; }
+  .live .work-tip { width:11rem; }
+  .work-tip img { height:5.2rem; }
+}
+
+/* --- without the script: the same links as a directory ------------------------------------------- */
+html:not(.scripted) .city-stage { height:auto; min-height:100vh; min-height:100dvh; background:#1b2733; touch-action:auto; }
+html:not(.scripted) .city-stage canvas,html:not(.scripted) .city-legend { display:none; }
+html:not(.scripted) .city-links { padding:calc(6.6rem + env(safe-area-inset-top)) var(--right) 3rem var(--left); max-width:74rem; margin:0 auto; }
+html:not(.scripted) .gates { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.7rem; margin-bottom:1.4rem; }
+html:not(.scripted) .gate {
+  display:flex; align-items:center; gap:.45rem; min-height:3rem; padding:0 .8rem;
+  color:var(--night-ink); background:#fff8e9; border:2px solid var(--night-ink); border-left:6px solid var(--warp-color); box-shadow:4px 4px 0 #0c131b;
+}
+html:not(.scripted) .gate svg { width:1.15rem; height:1.15rem; flex:none; }
+html:not(.scripted) .gate b { font-weight:720; }
+html:not(.scripted) .gate small { margin-left:auto; font-size:.74rem; font-weight:560; opacity:.8; }
+html:not(.scripted) .gate:is(:hover,:focus-visible) { transform:translateY(-2px); }
+html:not(.scripted) .works { display:grid; grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr)); gap:1rem .8rem; }
+html:not(.scripted) .work { display:block; color:var(--ivory); }
+.work-face {
+  display:block; width:100%; aspect-ratio:60/32; border:3px solid #0d131b; outline:2px solid #6a7478;
+  background:url('/assets/studio/pixel-city/billboards.png') 0 calc(var(--row) * 34 / 556 * 100%) / 426.667% auto no-repeat;
+  image-rendering:pixelated; transition:outline-color .16s,transform .16s;
+}
+html:not(.scripted) .work:is(:hover,:focus-visible) .work-face { outline-color:var(--signal); transform:translateY(-2px); }
+html:not(.scripted) .work-tip { display:block; padding-top:.5rem; }
+html:not(.scripted) .work-tip img { display:none; }
+html:not(.scripted) .work-tip b { padding:0; font-size:.9rem; }
+html:not(.scripted) .work-tip small { padding:.15rem 0 0; }
+@media(max-width:740px) { html:not(.scripted) .city-links { padding-top:calc(7.2rem + env(safe-area-inset-top)); } }

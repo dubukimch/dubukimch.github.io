@@ -38,7 +38,7 @@ h1,h2,ul { margin:0; }
 .skip:focus { transform:none; }
 #main:focus:not(:focus-visible) { outline:none; }
 
-/* One continuous fascia above the map. The pictures are miniature district signs. */
+/* Page base and the fascia above the city. The pictures are miniature district signs. */
 .mast {
   position:fixed; z-index:5; inset:0 0 auto; min-height:3.8rem;
   display:flex; justify-content:space-between; align-items:stretch; gap:1rem;
@@ -47,7 +47,7 @@ h1,h2,ul { margin:0; }
   border-bottom:1px solid #48525b; box-shadow:0 4px 18px #0f151b22;
 }
 .mast h1 { display:flex; align-items:center; font-size:inherit; line-height:1; }
-.brand,.nav-sections,.city-nav,.nav-sections a,.quick-menu summary,.sign,.day-clock,.phase-selector { display:flex; align-items:center; }
+.brand,.nav-sections,.city-nav,.nav-sections a,.quick-menu summary { display:flex; align-items:center; }
 .brand { gap:.68rem; min-height:2.75rem; white-space:nowrap; }
 .city-mark { width:2.06rem; height:2.06rem; color:var(--signal); flex:none; }
 .brand span { font-size:clamp(1.25rem,1.7vw,1.8rem); font-weight:675; letter-spacing:-.048em; }
@@ -101,97 +101,6 @@ h1,h2,ul { margin:0; }
 .shortcut-group a { display:flex; align-items:center; min-height:2.16rem; padding:.3rem 0; color:#e1e4dc; font-size:.88rem; line-height:1.35; overflow-wrap:anywhere; }
 .shortcut-group a:is(:hover,:focus-visible) { color:var(--signal); text-decoration:underline; text-underline-offset:.27em; }
 
-/* The model and its illustrated fallback share the geometry in city-print.css. */
-.park-map { position:relative; isolation:isolate; width:100%; height:100vh; height:100dvh; overflow:hidden; background:#8e9795; container-type:size; }
-.park-print,.park-print img,.park-map canvas,.landmarks { position:absolute; inset:0; display:block; width:100%; height:100%; }
-.park-print { pointer-events:none; }
-.park-print:not([data-print=day]) { opacity:0; transition:opacity 1.1s; }
-body[data-time=dusk] [data-print=dusk],body[data-time=night] [data-print=night],body[data-time=dawn] [data-print=dawn] { opacity:1; }
-.park-map canvas { visibility:hidden; touch-action:pan-y; cursor:grab; }
-.illustrated canvas { visibility:visible; }
-.dragging canvas { cursor:grabbing; }
-.illustrated .park-print { visibility:hidden; }
-.city-entering .park-print { transform:var(--entry-transform,none); }
-.city-entering::before,.city-entering::after {
-  content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
-}
-.city-entering::before {
-  background:radial-gradient(ellipse at center,transparent 23%,#101923ba 100%);
-  opacity:var(--entry-depth,0);
-}
-.city-entering::after { background:var(--entry-paper); opacity:var(--entry-cover,0); }
-.city-leaving .mast,.city-entering :is(.landmarks,.day-clock,.map-tools) {
-  opacity:0; transition:opacity .16s ease-out;
-}
-.city-leaving .mast,.city-entering :is(.landmark,.lot,.day-clock,.map-tools,canvas) { pointer-events:none; }
-.lot { position:absolute; inset:0; clip-path:polygon(0 0,0 0,0 0); touch-action:pan-y; }
-.landmarks { pointer-events:none; }
-.landmark {
-  position:absolute; z-index:1; pointer-events:auto; display:flex; align-items:flex-start;
-  min-height:2.75rem; transform:translate(-50%,-6%); border-radius:2px;
-}
-.landmark:hover,.landmark:focus-visible { z-index:3; }
-.sign {
-  position:relative; gap:.45rem; min-height:2.05rem; padding:0 .56rem 0 .44rem;
-  color:var(--sign-text); background:var(--sign-stock); border:1px solid var(--sign-text);
-  border-radius:2px; box-shadow:0 2px 0 #29383d62,0 5px 11px #171f262b;
-  white-space:nowrap; transition:transform .17s ease-out,background .17s,color .17s;
-}
-.sign::before {
-  content:""; position:absolute; width:1px; height:.5rem; bottom:100%; left:50%;
-  background:var(--sign-text); box-shadow:1px 0 var(--sign-edge);
-}
-.sign b { font-weight:720; font-size:clamp(.76rem,1vw,1rem); letter-spacing:-.02em; line-height:1; }
-.sign svg { flex:none; }
-.sign .district-icon { width:1.18rem; height:1.18rem; padding-right:.07rem; }
-.sign .exit-arrow { width:.75rem; height:.75rem; opacity:.76; }
-.landmark:is(:hover,:focus-visible,.over-lot) .sign { background:var(--night-ink); color:var(--ivory); transform:translateY(-2px); border-color:var(--signal); }
-.landmark:is(:hover,:focus-visible,.over-lot) .district-icon { color:var(--signal); }
-.district-preview { display:none; }
-@media (hover:hover) and (min-width:741px) and (min-height:480px) {
-  .district-preview {
-    position:absolute; bottom:100%; left:50%; display:block; width:10.75rem;
-    pointer-events:none; visibility:hidden; opacity:0; transform:translate(-50%,1px);
-    border:1px solid #c1bcae; background:var(--night-ink); color:var(--ivory);
-    box-shadow:0 8px 20px #0c172535; transition:opacity .16s,transform .16s,visibility .16s;
-  }
-  .preview-print { display:block; width:100%; height:5.3rem; object-fit:cover; }
-  .district-preview>span { display:block; padding:.42rem .54rem; font-size:.71rem; font-weight:560; }
-  .landmark:is(:hover,:focus-visible) .district-preview { visibility:visible; opacity:1; transform:translate(-50%,-.53rem); }
-}
-
-/* The bottom controls are one instrument group and a separate view switch. */
-.day-clock,.map-tools {
-  position:absolute; z-index:3; bottom:var(--bottom);
-  background:var(--night-ink); color:var(--ivory); border:1px solid #6a7478;
-  box-shadow:0 3px 12px #0a131d33; border-radius:3px;
-}
-.day-clock { left:var(--left); min-height:3.12rem; padding:.22rem .22rem .22rem .83rem; gap:.76rem; }
-.day-clock[hidden],.map-tools { display:none; }
-.clock-face { display:grid; gap:.09rem; padding-right:.83rem; border-right:1px solid var(--hairline); }
-.clock-face span { font-size:.63rem; line-height:1.1; color:#c4ccc7; font-weight:500; }
-.clock-face time { font-size:1.13rem; line-height:1; font-weight:610; font-variant-numeric:tabular-nums; letter-spacing:-.014em; }
-.phase-selector { gap:.05rem; }
-.phase-selector button {
-  display:flex; justify-content:center; align-items:center; gap:.31rem; min-height:2.55rem;
-  border:0; border-radius:1px; padding:0 .63rem; color:#d2d8d4; background:transparent; font-size:.81rem; font-weight:560;
-}
-.phase-selector button[aria-pressed=true] { background:#f2c47d; color:#19252d; font-weight:700; }
-.phase-selector button:not([aria-pressed=true]):hover,.map-tools button:hover { color:white; background:#33434a; }
-.phase-selector svg,.map-tools svg { width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
-.map-tools { right:var(--right); }
-.clock-ready .map-tools { display:flex; }
-.clock-ready:not(.map-ready) [data-zoom] { display:none; }
-.map-tools button { display:grid; place-items:center; width:2.85rem; height:3.0rem; border:0; background:none; color:var(--ivory); }
-.map-tools button+button { border-left:1px solid var(--hairline); }
-.map-tools button[aria-pressed=false] { color:var(--signal); }
-.phase-selector button:focus-visible,.map-tools button:focus-visible { outline-offset:-4px; }
-.phase-selector button[aria-pressed=true]:focus-visible { outline-color:var(--night-ink); }
-.map-tools button:disabled { opacity:.46; }
-.clock-ready:not(.map-ready) [data-motion] { border-left:0; }
-.map-tools .play,.map-tools [aria-pressed=false] .pause { display:none; }
-.map-tools [aria-pressed=false] .play { display:block; }
-
 @media(max-width:920px) and (min-width:741px) {
   .nav-sections { gap:.1rem; }
   .nav-print { width:1.55rem; height:1.35rem; }
@@ -220,28 +129,13 @@ body[data-time=dusk] [data-print=dusk],body[data-time=night] [data-print=night],
   .shortcut-group h2 span { font-size:.92rem; }
   .shortcut-group h2 small { font-size:.64rem; }
   .shortcut-group a { min-height:2.4rem; font-size:.8rem; }
-  .sign { min-height:1.87rem; gap:.28rem; padding:0 .37rem; }
-  .sign .district-icon { width:.94rem; height:.94rem; }
-  .sign .exit-arrow { width:.61rem; height:.61rem; }
-  .sign b { font-size:.77rem; }
-  .day-clock { min-height:2.78rem; gap:.34rem; padding:.12rem .13rem .12rem .45rem; }
-  .clock-face { padding-right:.35rem; }
-  .clock-face time { font-size:.96rem; }
-  .clock-face span { font-size:.57rem; }
-  .phase-selector button { min-height:2.39rem; padding:0 .35rem; gap:.19rem; font-size:.74rem; }
-  .phase-selector svg { width:.77rem; height:.77rem; }
-  .map-tools button { width:2.34rem; height:2.69rem; }
 }
 @media(max-width:410px) {
-  .phase-selector svg { display:none; }
-  .phase-selector button { min-width:1.91rem; padding:0 .2rem; }
   .nav-sections { gap:.07rem; }
 }
 @media(max-width:350px) {
   .nav-print { width:.95rem; height:.95rem; }
   .nav-sections a { font-size:.66rem; }
-  .phase-selector button { min-width:1.75rem; }
-  .map-tools button { width:2.08rem; }
 }
 @media(max-height:500px) and (min-width:480px) and (min-aspect-ratio:1/1) {
   :root { --rim:.53rem; }
@@ -253,8 +147,6 @@ body[data-time=dusk] [data-print=dusk],body[data-time=night] [data-print=night],
   .nav-sections a,.brand,.quick-menu summary { min-height:2rem; }
   .nav-sections a { min-width:0; font-size:.74rem; }
   .shortcuts-panel { position:fixed; inset:auto; top:calc(2.86rem + env(safe-area-inset-top)); right:var(--right); width:min(48rem,calc(100vw - var(--left) - var(--right))); max-height:calc(100dvh - 3.7rem - env(safe-area-inset-top)); }
-  .map-tools button,.phase-selector button { height:2.17rem; min-height:2.17rem; }
-  .day-clock { min-height:2.46rem; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; }
