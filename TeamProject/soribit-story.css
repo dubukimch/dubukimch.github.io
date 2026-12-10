@@ -109,8 +109,10 @@ body.story {
   pointer-events: none;
 }
 .story .scroll-film .film-viewport { box-shadow: 0 0 0 1px #2f3f34; }
-/* Under a decoded video frame the chapter still is covered; keep it out of compositing. */
-.story .enhanced .has-frame:not(.at-opening) .film-still { visibility: hidden; }
+/* While the scroll scrubs, the painted chapter still shows instead of a decoding video. */
+.story .enhanced .film-viewport.is-scrubbing .film-source { opacity: 0; }
+.story .enhanced .film-still { will-change: opacity; }
+.story .enhanced .film-still.is-waiting { opacity: 0; }
 @media (max-width: 760px) {
   .story .film-viewport { border-radius: 0; }
   .story .scroll-film .film-viewport { width: 100vw; }

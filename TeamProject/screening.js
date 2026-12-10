@@ -6,6 +6,30 @@ const viewport = film.querySelector(".film-viewport");
 const video = viewport.querySelector("video");
 const still = viewport.querySelector(".film-still");
 still.decoding = "async";
+// Chapter stills are kept as separate, already painted images: the current one plus its
+// neighbours wait at near-zero opacity, so a chapter change only switches opacity instead
+// of decoding and rastering a 1280×720 picture in the middle of a scroll.
+const stills = new Map([[still.getAttribute("src"), still]]);
+function stillFor(source) {
+  let image = stills.get(source);
+  if (!image) {
+    image = still.cloneNode(false);
+    image.src = source;
+    image.classList.add("is-waiting");
+    viewport.insertBefore(image, video);
+    stills.set(source, image);
+  }
+  return image;
+}
+function showStill(index) {
+  const keep = new Set([index - 1, index, index + 1].filter(i => chapters[i]).map(i => chapters[i].image));
+  for (const source of keep) stillFor(source);
+  for (const [source, image] of stills) {
+    if (!keep.has(source) && image !== still) { image.remove(); stills.delete(source); continue; }
+    image.classList.toggle("is-waiting", source !== chapters[index].image);
+  }
+  if (!keep.has(still.getAttribute("src"))) still.classList.add("is-waiting");
+}
 const slider = film.querySelector("#film-position");
 const chooser = film.querySelector(".chapter-select select");
 const clock = film.querySelector("output");
@@ -47,8 +71,30 @@ function canReach(target) {
 // scroll replaces the pending target, and the last position is always decoded.
 const SEEK_GAP = 200;
 let lastSeek = -Infinity, seekTimer = 0;
+// While the scroll moves the clock, the chapter stills carry the picture and nothing is
+// decoded; once the scroll rests for SETTLE ms the video seeks to that exact moment and
+// replaces the still when its frame is ready.
+const SETTLE = 140;
+let scrubbing = false, settleTimer = 0;
+function revealFrame() {
+  if (scrubbing || video.seeking || Math.abs(video.currentTime - Math.min(playhead, video.duration - 1 / 24)) >= 1 / 24) return;
+  viewport.classList.remove("is-scrubbing");
+}
+function scrub() {
+  if (!scrubbing) {
+    scrubbing = true;
+    viewport.classList.add("is-scrubbing");
+  }
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    scrubbing = false;
+    seekVideo();
+    revealFrame();
+  }, SETTLE);
+}
+
 function seekVideo() {
-  if (video.error || !Number.isFinite(video.duration) || video.seeking) return;
+  if (scrubbing || video.error || !Number.isFinite(video.duration) || video.seeking) return;
   const wait = lastSeek + SEEK_GAP - performance.now();
   if (wait > 0) {
     if (!seekTimer) seekTimer = setTimeout(() => { seekTimer = 0; seekVideo(); }, wait);
@@ -70,6 +116,7 @@ function seekVideo() {
 function displayDecodedFrame() {
   if (!video.seeking && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
     viewport.classList.add("has-frame");
+    revealFrame();
   }
   seekVideo();
 }
@@ -83,7 +130,7 @@ function render(seconds) {
     currentChapter = chapter;
     viewport.dataset.shot = chapter.shot;
     film.dataset.shot = chapter.shot;
-    still.src = chapter.image;
+    showStill(chapters.indexOf(chapter));
     chooser.value = String(chapter.start);
     // soribit-story.js cross-fades the outgoing title and tints the page from this event.
     film.dispatchEvent(new CustomEvent("filmchapter", {
@@ -109,7 +156,10 @@ function travel() {
 
 function syncScroll() {
   scrollFrame = 0;
-  if (scrollMode()) render(-film.getBoundingClientRect().top / travel() * duration);
+  if (!scrollMode()) return;
+  const seconds = Math.max(0, Math.min(duration, -film.getBoundingClientRect().top / travel() * duration));
+  if (Math.abs(seconds - playhead) > .001) scrub();
+  render(seconds);
 }
 
 function queueScroll() {
