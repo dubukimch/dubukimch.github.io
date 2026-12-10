@@ -1,0 +1,109 @@
+/* Rhythm Seoul: a stage. Notes fall on the beat, an equalizer answers the scroll. */
+
+.eq { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ----- entry: house lights up, the logotype drops on the beat, the handset rises ----- */
+  html:not(.intro-done) .theme-rhythm .rhythm-opening::before { animation: rhythm-lights 1.4s ease-out backwards; }
+  html:not(.intro-done) .theme-rhythm .concert-word { animation: rhythm-drop .6s cubic-bezier(.3,1.5,.5,1) .15s backwards; }
+  html:not(.intro-done) .theme-rhythm .concert-word b { animation: rhythm-pop .45s cubic-bezier(.3,1.7,.5,1) .55s backwards; }
+  html:not(.intro-done) .theme-rhythm .rhythm-phone { animation: rhythm-rise .9s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+  html:not(.intro-done) .theme-rhythm .screen-ghost { animation: rhythm-ghost 1s cubic-bezier(.2,.8,.2,1) .45s backwards; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > :where(.back-link,.opening-meta,h1,.opening-hook,.opening-cta,.manual-shortcut),
+  html:not(.intro-done) .theme-rhythm .concert-controls { animation: rhythm-up .55s cubic-bezier(.2,.7,.2,1) backwards; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > .back-link { animation-delay: .05s; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > .opening-meta { animation-delay: .12s; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > h1 { animation-delay: .9s; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > .opening-hook { animation-delay: 1s; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > .opening-cta { animation-delay: 1.1s; }
+  html:not(.intro-done) .theme-rhythm .concert-copy > .manual-shortcut { animation-delay: 1.16s; }
+  html:not(.intro-done) .theme-rhythm .concert-controls { animation-delay: 1.1s; }
+  @keyframes rhythm-lights { from { filter: brightness(.1) saturate(.3); } }
+  @keyframes rhythm-drop { from { opacity: 0; translate: 0 -70px; } }
+  @keyframes rhythm-pop { from { opacity: 0; scale: .3; } }
+  @keyframes rhythm-rise { from { translate: 0 90px; rotate: 14deg; } }
+  @keyframes rhythm-ghost { from { translate: 40px 60px; rotate: 10deg; } }
+  @keyframes rhythm-up { from { opacity: 0; translate: 0 16px; } }
+}
+
+.theme-rhythm .concert-word b { display: inline-block; }
+
+@media screen {
+  /* ----- ambient: beams sweep the hall, the logotype keeps time, the equalizer runs ----- */
+  .theme-rhythm .rhythm-opening::after { content: ""; position: absolute; inset: -20% -10% 0; z-index: -1; pointer-events: none; background: conic-gradient(from 168deg at 30% 0%,#0000 0 4deg,#ffc3e02e 9deg,#0000 15deg),conic-gradient(from 184deg at 72% 0%,#0000 0 3deg,#9fd8ff26 8deg,#0000 14deg); transform-origin: 50% 0; }
+  .motion-on .theme-rhythm .rhythm-opening::after { animation: rhythm-sweep 7s ease-in-out infinite alternate; }
+  .motion-on.intro-done .theme-rhythm .concert-word b { animation: rhythm-beat 1s cubic-bezier(.2,.8,.3,1) infinite; }
+  @keyframes rhythm-sweep { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes rhythm-beat { 0% { scale: 1.06; } 35%,100% { scale: 1; } }
+
+  .scroll-scenes .eq { display: block; position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: 22%; pointer-events: none; opacity: .5; }
+  .scroll-scenes .statement .eq { z-index: 0; height: 30%; will-change: opacity; opacity: calc(.6 - clamp(0,calc((var(--p,0) - .5) / .15),1) * .38); }
+
+  /* ----- hero exit: the handset keeps rising while the hall falls behind ----- */
+  .scroll-scenes .theme-rhythm .concert-stage { transform: translate3d(0,calc(var(--out,0) * -20vh),0) rotate(calc(var(--out,0) * -6deg)); }
+  .scroll-scenes .theme-rhythm .rhythm-opening::before { transform: translate3d(0,calc(var(--out,0) * 16vh),0); }
+  .scroll-scenes .theme-rhythm .concert-copy.hero-out { transform: translate3d(calc(var(--out,0) * -10vw),calc(var(--out,0) * -5vh),0); }
+
+  /* ----- statement: a note highway scrubbed by the scroll, then the stage opens ----- */
+  .scroll-scenes .theme-rhythm .statement { --grow-len: .34; --title-from: .56; --lead-from: .7; --specs-from: .8; }
+  .scroll-scenes .theme-rhythm .statement .scene-sticky { background: radial-gradient(90% 70% at 50% 100%,#4a1f4f,#12081a 70%); }
+  .scroll-scenes .theme-rhythm .statement-fx { perspective: 900px; perspective-origin: 50% 12%; }
+  .scroll-scenes .theme-rhythm .highway { position: absolute; left: 50%; bottom: 0; display: grid; grid-template-columns: repeat(5,1fr); width: min(78vw,820px); height: 118%; margin-left: calc(min(78vw,820px) / -2); transform-origin: 50% 100%; transform: rotateX(56deg);
+    opacity: calc(clamp(0,calc(var(--p,0) / .05),1) - clamp(0,calc((var(--p,0) - .5) / .12),1)); }
+  .scroll-scenes .theme-rhythm .highway i { border-inline: 1px solid #ffc3e055; background: linear-gradient(0deg,#ffc3e024,#ffc3e000 80%); }
+  .scroll-scenes .theme-rhythm .highway i:nth-child(odd) { background: linear-gradient(0deg,#9fd8ff24,#9fd8ff00 80%); }
+  .scroll-scenes .theme-rhythm .highway b { position: absolute; top: 0; left: calc(var(--lane) * 20% + 2%); width: 16%; height: 3.2%; border-radius: 99px; background: linear-gradient(90deg,#fff,#ffc3e0); box-shadow: 0 0 18px #ff9fd0;
+    --y: calc((var(--p,0) - var(--at) * .62) * 4 - .08);
+    transform: translate3d(0,calc(var(--y) * 100vh),0);
+    opacity: min(clamp(0,calc((var(--y) + .06) / .08),1),clamp(0,calc((1.02 - var(--y)) / .07),1)); }
+  .scroll-scenes .theme-rhythm .highway b:nth-of-type(even) { background: linear-gradient(90deg,#fff,#9fd8ff); box-shadow: 0 0 18px #7fc8ff; }
+  .scroll-scenes .theme-rhythm .highway b.hold { height: 16%; margin-top: -12.8%; border-radius: 14px; background: linear-gradient(0deg,#fff,#ffc3e0 12%,#ffc3e055); }
+  .scroll-scenes .theme-rhythm .highway u { position: absolute; left: 0; right: 0; top: 88%; height: 1.2%; background: #fff; box-shadow: 0 0 22px 4px #ffc3e0; }
+  .scroll-scenes.motion-on .theme-rhythm .highway u { animation: rhythm-line 1s ease-out infinite; }
+  @keyframes rhythm-line { 0% { opacity: 1; } 40%,100% { opacity: .62; } }
+  .scroll-scenes .theme-rhythm .statement-copy h2 .w:last-child { color: var(--accent); }
+  .scroll-scenes .theme-rhythm .statement-copy h2 .w { transform: translate3d(0,calc((1 - var(--t)) * -.7em),0) scale(calc(.8 + var(--t) * .2)); transform-origin: 50% 100%; }
+
+  /* ----- guide: every step is a perfect hit ----- */
+  .scroll-scenes .theme-rhythm .manual-panel figure::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; margin: -12% 0 0 -12%; border: 4px solid #ffc3e0; border-radius: 50%; opacity: 0; pointer-events: none; }
+  .motion-on .theme-rhythm .manual-deck.is-hit .manual-panel.is-current figure::after { animation: rhythm-hit .7s ease-out .15s; }
+  @keyframes rhythm-hit { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(3); } }
+  .scroll-scenes .theme-rhythm .play-manual .manual-panel figure img { object-fit: contain; }
+
+  /* ----- screens: handsets sway as they pass ----- */
+  .scroll-scenes .theme-rhythm .filmroll .frames figure { transform: rotate(calc(-2deg + var(--v,0) * -6deg)); }
+  .scroll-scenes .theme-rhythm .filmroll .frames figure:nth-child(even) { transform: rotate(calc(2deg + var(--v,0) * -6deg)) translateY(-3vh); }
+  .scroll-scenes .theme-rhythm .filmroll .frames img { border: 4px solid #e7bad7; border-radius: 18px; }
+  .scroll-scenes.motion-on .theme-rhythm .filmroll .frames img { animation: rhythm-bob 3.2s ease-in-out infinite alternate; }
+  .scroll-scenes.motion-on .theme-rhythm .filmroll .frames figure:nth-child(2) img { animation-delay: -1.1s; }
+  .scroll-scenes.motion-on .theme-rhythm .filmroll .frames figure:nth-child(3) img { animation-delay: -2.2s; }
+  @keyframes rhythm-bob { to { translate: 0 -10px; } }
+
+  @media (min-width: 681px) and (min-height: 521px) {
+    /* Three handsets fit on a wide screen, so they fan out of one stack instead of travelling. */
+    .scroll-scenes .theme-rhythm .filmroll .frames { margin-inline: auto; padding-inline: 0; transform: none; --spread: clamp(0,calc((var(--p,0) - .06) / .5),1); }
+    .scroll-scenes .theme-rhythm .filmroll .frames figure:nth-child(1) { transform: translate3d(calc((1 - var(--spread)) * 112%),0,0) rotate(calc(-2deg - (1 - var(--spread)) * 9deg + var(--v,0) * -6deg)); }
+    .scroll-scenes .theme-rhythm .filmroll .frames figure:nth-child(2) { z-index: 1; transform: translateY(-3vh) scale(calc(1.1 - var(--spread) * .1)) rotate(calc(2deg * var(--spread) + var(--v,0) * -6deg)); }
+    .scroll-scenes .theme-rhythm .filmroll .frames figure:nth-child(3) { transform: translate3d(calc((1 - var(--spread)) * -112%),0,0) rotate(calc(-2deg + (1 - var(--spread)) * 11deg + var(--v,0) * -6deg)); }
+    .scroll-scenes .theme-rhythm .filmroll .frames figcaption { opacity: clamp(0,calc((var(--p,0) - .46) / .12),1); }
+  }
+
+  /* ----- viewers and pads ----- */
+  .motion-on.scroll-scenes .theme-rhythm .venues .view-panel.switched .view-image { animation: rhythm-cue .6s ease-out both; }
+  @keyframes rhythm-cue { from { filter: brightness(2.2) saturate(1.6); transform: scale(1.06); } }
+  .motion-on .theme-rhythm .keyboard-pads button { animation: rhythm-pad 2.4s ease-in-out infinite; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(2) { animation-delay: .2s; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(3) { animation-delay: .4s; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(4) { animation-delay: .6s; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(5) { animation-delay: .8s; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(6) { animation-delay: 1s; }
+  .motion-on .theme-rhythm .keyboard-pads button:nth-child(7) { animation-delay: 1.2s; }
+  .motion-on .theme-rhythm .keyboard-pads button.is-hit { animation: none; box-shadow: 0 0 0 4px #fff0cb66,0 0 30px #ff9fd0; }
+  @keyframes rhythm-pad { 0%,18%,100% { filter: none; } 8% { filter: brightness(1.45); } }
+}
+
+/* Everything the scroll moves sits on its own layer, so a frame only recomposites. */
+@media screen {
+  .scroll-scenes .theme-rhythm :is(.concert-stage,.highway,.highway b,.highway u,.filmroll .frames figure) { will-change: transform, opacity; }
+  .scroll-scenes .theme-rhythm .rhythm-opening::before { will-change: transform; }
+}

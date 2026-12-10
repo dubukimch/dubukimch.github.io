@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IIoT Gateway · dubukimch</title>
+<meta name="description" content="장치별 신호를 채널·태그 단위로 구성하고 OPC UA로 제공합니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+<link rel="stylesheet" href="/Industry/industry.css">
+<link rel="stylesheet" href="/Industry/workspaces.css">
+<script src="/Industry/workspaces.js" defer></script>
+<link rel="stylesheet" href="/Industry/product.css">
+<script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
+<a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
+</div></header><main id="main" class="product-work gateway-product"><section class="product-launch launch-gateway scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
+    <div class="product-pitch">
+      <h1 id="product-name" lang="en">IIoT Gateway</h1>
+      <h2>여러 장치의 신호를<br>한 곳에서.</h2>
+      <p>채널에 장치를 등록하고 수집할 태그를 선택하세요. 구독 중인 값의 상태와 마지막 관측 시점을 함께 읽습니다.</p>
+      <div class="launch-actions"><a class="launch-cta" href="#instrument">수집 상태 체험<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="launch-tour" href="#workflow">사용 흐름 보기</a></div>
+    </div>
+    <div class="product-scene">
+      <svg class="product-schematic" viewBox="0 0 800 520" fill="none" aria-hidden="true"><path d="M10 110h110l70 80h145l65 60h370M10 270h130l80-80M80 400h95l150-150M400 250l120-116h185"/></svg>
+      <figure class="product-front"><img src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="가동 상태와 태그 구성을 보여주는 채널 관리자" decoding="async"><figcaption>채널 구성</figcaption></figure>
+      <figure class="product-detail"><img src="/Industry/media/gateway-observe.webp" width="422" height="320" alt="주소 공간에서 태그를 선택하는 구독 화면" decoding="async"><figcaption>태그 구독</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+<nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
+<section class="product-role launch-gateway scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>가상 설비의 태그를 ForgeTwin과 OEEAnalyzer에 제공합니다. Assistant는 상태를 읽고, AssetHub에서는 원본 태그의 의미를 별도로 검토합니다.</p>
+<div class="role-flow" data-in="1" data-out="4">
+<div class="role-side role-in"><h3>입력</h3><ul><li><a class="role-chip" href="/Industry/PLC_Simulation/"><small>가상 생산 신호</small><strong lang="en">PLC Simulator</strong></a></li></ul></div>
+<p class="role-self"><small>설비 태그 수집</small><strong lang="en">IIoT Gateway</strong></p>
+<div class="role-side role-out"><h3>출력</h3><ul><li><a class="role-chip" href="/Industry/TwinForge/"><small>3D 제조 공간</small><strong lang="en">ForgeTwin</strong></a></li><li><a class="role-chip" href="/Industry/OEEAnalyzer/"><small>설비종합효율</small><strong lang="en">OEEAnalyzer</strong></a></li><li><a class="role-chip" href="/Industry/industrial-ai-assistant/"><small>근거 기반 조회</small><strong lang="en">Industrial AI Assistant</strong></a></li><li class="is-reference"><a class="role-chip" href="/Industry/Industrial.AssetHub/"><small>의미 모델 참조</small><strong lang="en">Industrial AssetHub</strong></a></li></ul></div>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument gateway-desk"><div class="wrap">
+<div class="gateway-strip">
+<div class="panel-brand">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M5 7h7v6H5z M5 20h7v6H5z M23 13h6v7h-6z M12 10h5v13h-5 M17 16.5h6"></path></svg><strong>IIoT Gateway</strong>
+</div>
+<span>수집 구성 / 모니터링</span>
+</div>
+<div class="gateway-grid">
+<aside class="channel-tree"><h2>수집 트리</h2>
+<ul><li>예제 채널<ul><li>Modbus 장치<ul><li>온도 태그</li></ul>
+</li></ul>
+</li></ul></aside>
+ <div class="gateway-main">
+<h2 class="instrument-title">채널과 구독 상태</h2>
+<p>장치별 신호를 OPC UA로 제공하는 수집 게이트웨이</p>
+<h2>연결 조건을 바꿔 품질 비교하기</h2>
+<div class="case-set" aria-label="조건별 예시">
+<details class="case" open><summary>구성만 저장</summary><div class="case-answer">
+<h3>정지 상태의 채널</h3>
+<p>채널 구성이 목록에 있습니다. 아직 관측받은 값을 확인할 수 없습니다.</p>
+<dl>
+<dt>통신 구성</dt>
+<dd>Modbus 채널 1개</dd>
+<dt>관측 품질</dt>
+<dd>미수신</dd>
+</dl>
+</div></details><details class="case"><summary>값 수신</summary><div class="case-answer">
+<h3>태그 구독에 값이 도착했습니다</h3>
+<p>예제 장치에서 온도를 수집해 원본 시각과 품질을 함께 표시합니다.</p>
+<dl>
+<dt>예제 값</dt>
+<dd><span data-count-to="64.5" data-count-decimals="1">64.5</span> °C</dd>
+<dt>관측 품질</dt>
+<dd>Good</dd>
+</dl>
+</div></details><details class="case"><summary>연결 끊김</summary><div class="case-answer">
+<h3>새 표본이 들어오지 않습니다</h3>
+<p>마지막 관측과 현재 연결을 구분합니다. 끊긴 구간을 임의의 0으로 채우지 않습니다.</p>
+<dl>
+<dt>새 데이터</dt>
+<dd>없음</dd>
+<dt>연결 상태</dt>
+<dd>단절</dd>
+</dl>
+</div></details>
+</div>
+</div>
+<aside class="gateway-note"><h2>채널 구성</h2>
+<figure class="snap"><img src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="예제 채널 목록" decoding="async" loading="eager"><figcaption>예제 채널 목록 <a href="/Industry/media/gateway-channel.webp">원본 크기</a></figcaption></figure><a class="trace-jump" href="#workflow">구성이 구독이 되는 과정 <svg class="arrow down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a></aside>
+</div>
+</div></section><div class="wrap">
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">한 채널이 관측값이 되기까지</h2>
+<p data-reveal>수집 구성을 저장하는 일과 실제 값을 읽는 일 사이의 경계를 따라갑니다.</p>
+</div>
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
+<div class="study-board" aria-label="선택한 단계의 해설 화면">
+<nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 채널 생성</a><a href="#chapter-2" data-step-link="1"><b>02</b> 구성 확인</a><a href="#chapter-3" data-step-link="2"><b>03</b> 구독 관찰</a></nav><div class="study-plates">
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/gateway-form.webp" width="782" height="339" alt="교육용 Modbus 채널 생성 대화상자" decoding="async" loading="lazy"><figcaption><span>교육용 Modbus 채널 생성 대화상자</span><a href="/Industry/media/gateway-form.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="장치가 아직 없는 정지 상태의 예제 채널" decoding="async" loading="lazy"><figcaption><span>장치가 아직 없는 정지 상태의 예제 채널</span><a href="/Industry/media/gateway-channel.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/gateway-observe.webp" width="422" height="320" alt="구독 대상을 고르는 주소 공간과 모니터링 목록" decoding="async" loading="lazy"><figcaption><span>구독 대상을 고르는 주소 공간과 모니터링 목록</span><a href="/Industry/media/gateway-observe.webp">화면 확대</a></figcaption></figure>
+</div>
+<div class="study-meter" aria-hidden="true"><i></i></div>
+</div>
+<div class="study-copy">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
+<span>01</span>채널 생성</div>
+<h3>프로토콜을 먼저 정합니다</h3>
+<p>예제는 Modbus 채널을 만듭니다. 통신 방식과 용도를 채널에 담아 같은 방식의 장치들을 묶고, 개별 장치 아래에서 태그를 정의할 수 있습니다.</p>
+<dl>
+<dt>입력</dt>
+<dd>채널 이름 · 통신 방식 · 용도</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/gateway-form.webp" width="782" height="339" alt="교육용 Modbus 채널 생성 대화상자" decoding="async" loading="lazy"><figcaption><span>교육용 Modbus 채널 생성 대화상자</span><a href="/Industry/media/gateway-form.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
+<span>02</span>구성 확인</div>
+<h3>저장된 구성이 가동 중인지는 별개입니다</h3>
+<p>목록에 채널이 생겨도 장치 수가 0이고 채널이 정지 상태라면 현장 데이터를 수집한 것은 아닙니다. 구성과 운전 상태를 서로 다른 칸에서 확인합니다.</p>
+<dl>
+<dt>판독 기준</dt>
+<dd>정지 채널 1개 · 장치 0개</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="장치가 아직 없는 정지 상태의 예제 채널" decoding="async" loading="lazy"><figcaption><span>장치가 아직 없는 정지 상태의 예제 채널</span><a href="/Industry/media/gateway-channel.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
+<span>03</span>구독 관찰</div>
+<h3>주소 공간에서 태그를 선택합니다</h3>
+<p>연결 뒤 발견한 항목을 모니터링 목록에 추가합니다. 값과 품질, 원본 시각과 수신 시각을 함께 전달해 상위 앱이 데이터의 신선도를 판단할 수 있게 합니다.</p>
+<dl>
+<dt>상위 소비자</dt>
+<dd>ForgeTwin과 OEEAnalyzer가 필요한 값을 각각 조회</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/gateway-observe.webp" width="422" height="320" alt="구독 대상을 고르는 주소 공간과 모니터링 목록" decoding="async" loading="lazy"><figcaption><span>구독 대상을 고르는 주소 공간과 모니터링 목록</span><a href="/Industry/media/gateway-observe.webp">화면 확대</a></figcaption></figure></div></article>
+</div>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">구성·운전·품질을 구분하는 기준</h2>
+<table>
+<thead><tr>
+<th>구분</th>
+<th>관찰 조건</th>
+<th>판정과 동작</th>
+</tr></thead>
+<tbody>
+<tr data-reveal>
+<th scope="row">구성</th>
+<td>채널만 저장하고 장치를 추가하지 않았습니다.</td>
+<td>목록의 채널 수가 늘어도 수집 대상 태그는 0개일 수 있습니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">초기값</th>
+<td>서비스가 막 시작되어 첫 표본이 도착하기 전입니다.</td>
+<td>0이나 false를 Good 실측값으로 등록하지 않습니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">국소 오류</th>
+<td>한 장치의 특정 태그에서만 읽기 오류가 납니다.</td>
+<td>해당 태그의 품질과 다른 정상 태그를 구분합니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">통신 단절</th>
+<td>알람이 활성인 동안 장치와의 연결이 끊어집니다.</td>
+<td>통신 단절만으로 활성 알람을 해제 상태로 바꾸지 않습니다.</td>
+</tr>
+</tbody>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
+<div>
+<div data-reveal>
+<h3>설계 결정</h3>
+<p>장치마다 다른 접속 방식은 수집 계층에서 다루고, 상위 제품에는 공통 태그 모델을 제공합니다.</p>
+</div>
+<div data-reveal>
+<h3>검증 기록</h3>
+<p>2026.10.09 로컬 연동 기록에서 가상 PLC의 Modbus 값을 읽고, ForgeTwin이 Good 품질 및 원본·수신 시각과 함께 값을 구독한 것을 확인했습니다.</p>
+</div>
+<div data-reveal>
+<h3>장애 시 해석</h3>
+<p>수신 실패와 실제 0을 구분합니다. 장치 한 대의 응답 지연이 다른 장치의 수집까지 멈추지 않는지 회귀 검사합니다.</p>
+</div>
+</div></section>
+</div>
+<nav class="adjacent launch-twin" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/TwinForge/"><span class="next-copy"><small>다음 제품 · 3D 제조 공간</small><strong lang="en">ForgeTwin</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
+<a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
+</div></footer>
+</body>
+</html>

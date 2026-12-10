@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="해태의 바람과 청류도깨비의 물결이 부딪힌다. 열 명의 수호자 중 한 명을 골라 경복궁과 서울의 거리를 오가며 펼치는 1대1 픽셀 격투.">
+  <title>도깨비 펀치 · DUBUKIMCH</title>
+  <link rel="canonical" href="https://dubukimch.github.io/Game/Dokebi-Punch-Fight/">
+  <link rel="stylesheet" href="/Game/arcade.css">
+  <link rel="stylesheet" href="/Game/exhibition.css">
+  <link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+  <link rel="stylesheet" href="/Game/motion.css">
+  <link rel="stylesheet" href="/Game/fx/fight.css">
+  <script defer src="/assets/studio/scroll-scenes.js"></script>
+</head>
+<body class="arcade detail theme-fight">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="game-nav">
+  <div class="wrap nav-wrap">
+    <a class="wordmark" href="/Game/" aria-label="게임관 홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 6h9c2 0 3 1.3 3.8 3.3l1.5 5.9c.7 3.2-2.3 4.9-4.1 2.7l-2.4-2.8H8.7l-2.4 2.8c-1.8 2.2-4.8.5-4.1-2.7l1.5-5.9C4.3 7.4 5.5 6 7.5 6Z"/><path d="M6 10.5h4m-2-2v4m8-2.5h.01m2 2h.01"/></svg><span>GAME ROOM</span></a>
+    <nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/" aria-current="true">Game</a><a href="/Vedio/">Vedio</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="opening fighter-opening" data-opening data-scene data-hero><div class="fighter-backdrop"></div><div class="wrap opening-wrap">
+            <div class="fighter-intro hero-out"><a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 게임관</a><p class="opening-meta">대전 격투　/　개발 중</p><div class="arcade-letters" aria-hidden="true">DOKEBI<br><b>PUNCH</b></div><h1>도깨비 펀치</h1><p class="opening-hook">궁궐의 수호자들이 서울의 무대에서 맞붙는다.</p><a class="opening-cta" href="#exhibit">전체 수호자 선택<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a> <a class="manual-shortcut" href="#first-play">첫 판 가이드 ↓</a></div>
+            <div class="fighter-select"><div class="selection-window"><img class="opening-image" src="/Game/media/fighter-01.webp" alt="해태 수호자 전시 초상" fetchpriority="high" decoding="async"></div><p data-cover-caption aria-live="polite">해태 · 해태의 바람을 일으켜 궁궐을 지키는 소녀. 해태바람포 · 솟구름바람 · 천강석해태</p><div class="banner-picks" aria-label="대표 장면 선택" hidden><button type="button" data-cover="fighter-01" data-caption="해태 · 해태의 바람을 일으켜 궁궐을 지키는 소녀. 해태바람포 · 솟구름바람 · 천강석해태" aria-pressed="true"><img class="mini-img" src="/Game/media/fighter-01.webp" alt="" loading="lazy" decoding="async"><span>해태</span></button><button type="button" data-cover="fighter-02" data-caption="골대감시자 · 재활용 쓰레기로 탄생한 축구 로봇 골렘. 가장 큰 체격. 캐논 슛 · 철벽 쳐내기 · 공중 파일드라이버" aria-pressed="false"><img class="mini-img" src="/Game/media/fighter-02.webp" alt="" loading="lazy" decoding="async"><span>골대감시자</span></button><button type="button" data-cover="fighter-03" data-caption="청류도깨비 · 맑은 물과 방망이로 거리를 지키는 도깨비. 청계천 범람 · 물결 방망이 · 용천수 폭발" aria-pressed="false"><img class="mini-img" src="/Game/media/fighter-03.webp" alt="" loading="lazy" decoding="async"><span>청류도깨비</span></button><button type="button" data-cover="fighter-04" data-caption="루미나 · 빛나는 노래와 춤으로 싸우는 케이팝 아이돌. 싱코페이션 · 백스테이지 · 앙코르 피버" aria-pressed="false"><img class="mini-img" src="/Game/media/fighter-04.webp" alt="" loading="lazy" decoding="async"><span>루미나</span></button><button type="button" data-cover="fighter-05" data-caption="탈놀이꾼 · 부채와 흥겨운 탈춤으로 상대를 흔드는 전승자. 돌아오는 부채 · 허허실실 · 회오리 탈춤잡기" aria-pressed="false"><img class="mini-img" src="/Game/media/fighter-05.webp" alt="" loading="lazy" decoding="async"><span>탈놀이꾼</span></button></div></div>
+          </div></section>
+  <nav class="game-jumps" aria-label="작품 안내"><div class="wrap"><a href="#first-play">첫 판 가이드</a><a href="#exhibit">작품 전시</a><a href="#workshop">체험</a><a href="#production">제작과 조작</a></div></nav>
+  <section class="statement scene-pin" id="play" data-scene aria-labelledby="play-title" style="--scene-length:330vh">
+    <div class="scene-sticky">
+      <figure class="statement-visual"><img src="/Game/media/dokebi-arena.webp" alt="경복궁의 밤을 배경으로 마주한 두 수호자" width="1450" height="780" decoding="async"></figure>
+      <div class="statement-fx" aria-hidden="true">
+        <div class="clash clash-left"><img src="/Game/media/fighter-01.webp" alt="" width="520" height="440" loading="lazy" decoding="async"></div>
+        <div class="clash clash-right"><img src="/Game/media/fighter-03.webp" alt="" width="520" height="440" loading="lazy" decoding="async"></div>
+        <svg class="clash-burst" viewBox="-100 -100 200 200" focusable="false"><defs><radialGradient id="burst-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="92"><stop offset=".1" stop-color="#fffde8" stop-opacity="0"/><stop offset=".2" stop-color="#fffde8"/><stop offset=".55" stop-color="#d6fc74" stop-opacity=".8"/><stop offset="1" stop-color="#d6fc74" stop-opacity="0"/></radialGradient></defs><g stroke="url(#burst-fade)" stroke-linecap="round"><line class="b" x1="14.0" y1="1.0" x2="91.8" y2="6.4"/><line class="a" x1="17.5" y1="4.4" x2="67.9" y2="16.9"/><line class="a" x1="12.8" y1="5.7" x2="84.0" y2="37.4"/><line class="b" x1="14.9" y1="10.1" x2="58.0" y2="39.1"/><line class="a" x1="10.1" y1="9.7" x2="66.2" y2="63.9"/><line class="a" x1="10.6" y1="14.6" x2="41.1" y2="56.6"/><line class="b" x1="6.1" y1="12.6" x2="40.3" y2="82.7"/><line class="a" x1="5.0" y1="17.3" x2="19.3" y2="67.3"/><line class="a" x1="1.5" y1="13.9" x2="9.6" y2="91.5"/><line class="b" x1="-1.3" y1="18.0" x2="-4.9" y2="69.8"/><line class="a" x1="-3.4" y1="13.6" x2="-22.3" y2="89.3"/><line class="a" x1="-7.3" y1="16.4" x2="-28.5" y2="63.9"/><line class="b" x1="-7.8" y1="11.6" x2="-51.4" y2="76.3"/><line class="a" x1="-12.5" y1="12.9" x2="-48.6" y2="50.4"/><line class="a" x1="-11.3" y1="8.2" x2="-74.4" y2="54.1"/><line class="b" x1="-16.2" y1="7.9" x2="-62.9" y2="30.7"/><line class="a" x1="-13.5" y1="3.9" x2="-88.4" y2="25.4"/><line class="a" x1="-17.9" y1="1.9" x2="-69.6" y2="7.3"/><line class="b" x1="-14.0" y1="-1.0" x2="-91.8" y2="-6.4"/><line class="a" x1="-17.5" y1="-4.4" x2="-67.9" y2="-16.9"/><line class="a" x1="-12.8" y1="-5.7" x2="-84.0" y2="-37.4"/><line class="b" x1="-14.9" y1="-10.1" x2="-58.0" y2="-39.1"/><line class="a" x1="-10.1" y1="-9.7" x2="-66.2" y2="-63.9"/><line class="a" x1="-10.6" y1="-14.6" x2="-41.1" y2="-56.6"/><line class="b" x1="-6.1" y1="-12.6" x2="-40.3" y2="-82.7"/><line class="a" x1="-5.0" y1="-17.3" x2="-19.3" y2="-67.3"/><line class="a" x1="-1.5" y1="-13.9" x2="-9.6" y2="-91.5"/><line class="b" x1="1.3" y1="-18.0" x2="4.9" y2="-69.8"/><line class="a" x1="3.4" y1="-13.6" x2="22.3" y2="-89.3"/><line class="a" x1="7.3" y1="-16.4" x2="28.5" y2="-63.9"/><line class="b" x1="7.8" y1="-11.6" x2="51.4" y2="-76.3"/><line class="a" x1="12.5" y1="-12.9" x2="48.6" y2="-50.4"/><line class="a" x1="11.3" y1="-8.2" x2="74.4" y2="-54.1"/><line class="b" x1="16.2" y1="-7.9" x2="62.9" y2="-30.7"/><line class="a" x1="13.5" y1="-3.9" x2="88.4" y2="-25.4"/><line class="a" x1="17.9" y1="-1.9" x2="69.6" y2="-7.3"/></g></svg>
+      </div>
+      <div class="statement-copy wrap">
+        <h2 id="play-title" data-split>한 수 앞에서 읽는 대전</h2>
+        <p class="lead">해태의 바람과 청류도깨비의 물결이 부딪힌다. 열 명의 수호자 중 한 명을 골라 경복궁과 서울의 거리를 오가며 펼치는 1대1 픽셀 격투.</p>
+        <ul class="specs" aria-label="게임 정보"><li>1 대 1</li><li>Windows · Android</li><li>싱글 연습 · 대전</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="play-manual scene-pin" id="first-play" aria-labelledby="manual-heading" data-viewer data-scene data-steps="3" style="--scene-length:360vh">
+    <div class="scene-sticky"><div class="wrap manual-frame">
+      <header class="manual-head"><h3 id="manual-heading">첫 판 플레이 가이드</h3><span class="view-count" aria-live="polite"></span></header>
+      <div class="view-console manual-picker" aria-label="플레이 단계" role="group" hidden><button type="button" data-pick="0" aria-controls="manual-step-0" aria-pressed="true">수호자 선택</button><button type="button" data-pick="1" aria-controls="manual-step-1" aria-pressed="false">거리와 방어</button><button type="button" data-pick="2" aria-controls="manual-step-2" aria-pressed="false">연속기</button></div>
+      <div class="manual-deck">
+      <article class="manual-panel view-panel" id="manual-step-0" data-panel data-step-item>
+        <figure><img src="/Game/media/fight-roster.webp" alt="Android 개발판 · 수호자 선택" loading="lazy" decoding="async"><figcaption>Android 개발판 · 수호자 선택</figcaption></figure>
+        <div class="manual-instruction"><h4>수호자 선택</h4><p>선택 화면의 초상에서 수호자를 고른다. 기술표로 타격 거리와 기술을 살펴본 뒤 대전에 들어간다.</p><div class="manual-keys"><kbd>F1　기술표</kbd></div></div>
+      </article>
+      <article class="manual-panel view-panel" id="manual-step-1" data-panel data-step-item>
+        <figure><img src="/Game/media/fight-battle.webp" alt="Android 개발판 · 대전" loading="lazy" decoding="async"><figcaption>Android 개발판 · 대전</figcaption></figure>
+        <div class="manual-instruction"><h4>거리와 방어</h4><p>좌우로 간격을 재다가 상대가 다가오면 가드를 올린다. 낮은 공격은 앉아서 막고, 붙어서 버티는 상대는 잡는다.</p><div class="manual-keys"><kbd>← →　이동</kbd><kbd>X / ↓+X　방어</kbd></div></div>
+      </article>
+      <article class="manual-panel view-panel" id="manual-step-2" data-panel data-step-item>
+        <figure><img src="/Game/media/duel-combo.webp" alt="해태의 주먹이 청류도깨비에게 닿는 연속기 첫 타격" width="720" height="405" loading="lazy" decoding="async"><figcaption>해태의 궁궐 · 연속기 첫 타격</figcaption></figure>
+        <div class="manual-instruction"><h4>연속기</h4><p>대화가 끝나면 기본 타격을 반복해 4단 연속기를 잇는다. 수호자의 고유 기술은 A·S·D에 배치되어 있다.</p><div class="manual-keys"><kbd>Z　기본 공격</kbd><kbd>A S D　기술</kbd></div></div>
+      </article>
+      </div>
+      <div class="manual-rail" aria-hidden="true"><i></i></div>
+    </div></div>
+  </section>
+  <section class="gallery filmroll scene-pin" data-scene aria-labelledby="gallery-title" style="--scene-length:260vh">
+    <div class="scene-sticky">
+      <div class="gallery-head wrap"><h2 id="gallery-title">게임 화면</h2><p>Galaxy A16 실행 화면 · 2026.12.06</p></div>
+      <div class="frames frames-3 wrap" data-roll><figure><img src="/Game/media/fight-dialogue.webp" width="1150" height="531" alt="골대감시자와 해태가 대전 전 대화를 나누는 화면" loading="lazy" decoding="async"><figcaption>경기장에 들어서기 전 두 수호자의 대화</figcaption></figure><figure><img src="/Game/media/fight-battle.webp" width="1150" height="531" alt="경기장 한가운데서 바람 기술을 시전하는 수호자" loading="lazy" decoding="async"><figcaption>터치 조작으로 기술을 펼치는 실제 대전</figcaption></figure><figure><img src="/Game/media/fight-roster.webp" width="1150" height="531" alt="두 수호자의 초상, 능력과 선택 가능한 수호자 목록" loading="lazy" decoding="async"><figcaption>수호자의 모습과 기술을 확인하는 선택 화면</figcaption></figure></div>
+      <div class="roll-meter" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+  <section class="exhibit wrap roster" data-viewer id="exhibit" aria-labelledby="exhibit-name">
+      <header class="exhibit-title"><h2 id="exhibit-name">수호자 선택</h2><p>초상을 선택하면 세계관과 고유 기술 세 가지가 함께 바뀐다.</p></header>
+      <div class="viewer-layout"><div class="view-stage"><article id="exhibit-1" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-01.webp" alt="해태 · 해태의 바람을 일으켜 궁궐을 지키는 소녀. 해태바람포 · 솟구름바람 · 천강석해태" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">경복궁</p><h3>해태</h3><p>해태의 바람을 일으켜 궁궐을 지키는 소녀. 해태바람포 · 솟구름바람 · 천강석해태</p></div>
+        </article><article id="exhibit-2" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-02.webp" alt="골대감시자 · 재활용 쓰레기로 탄생한 축구 로봇 골렘. 가장 큰 체격. 캐논 슛 · 철벽 쳐내기 · 공중 파일드라이버" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">월드컵경기장</p><h3>골대감시자</h3><p>재활용 쓰레기로 탄생한 축구 로봇 골렘. 가장 큰 체격. 캐논 슛 · 철벽 쳐내기 · 공중 파일드라이버</p></div>
+        </article><article id="exhibit-3" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-03.webp" alt="청류도깨비 · 맑은 물과 방망이로 거리를 지키는 도깨비. 청계천 범람 · 물결 방망이 · 용천수 폭발" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">청계천</p><h3>청류도깨비</h3><p>맑은 물과 방망이로 거리를 지키는 도깨비. 청계천 범람 · 물결 방망이 · 용천수 폭발</p></div>
+        </article><article id="exhibit-4" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-04.webp" alt="루미나 · 빛나는 노래와 춤으로 싸우는 케이팝 아이돌. 싱코페이션 · 백스테이지 · 앙코르 피버" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">DDP</p><h3>루미나</h3><p>빛나는 노래와 춤으로 싸우는 케이팝 아이돌. 싱코페이션 · 백스테이지 · 앙코르 피버</p></div>
+        </article><article id="exhibit-5" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-05.webp" alt="탈놀이꾼 · 부채와 흥겨운 탈춤으로 상대를 흔드는 전승자. 돌아오는 부채 · 허허실실 · 회오리 탈춤잡기" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">서울광장</p><h3>탈놀이꾼</h3><p>부채와 흥겨운 탈춤으로 상대를 흔드는 전승자. 돌아오는 부채 · 허허실실 · 회오리 탈춤잡기</p></div>
+        </article><article id="exhibit-6" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-06.webp" alt="강라이더 · 한강을 누비는 배달의 혼, 가장 빠른 수호자. 지연 배송함 · 퀵서비스 기어 · 특급 공중배송" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">한강</p><h3>강라이더</h3><p>한강을 누비는 배달의 혼, 가장 빠른 수호자. 지연 배송함 · 퀵서비스 기어 · 특급 공중배송</p></div>
+        </article><article id="exhibit-7" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-07.webp" alt="산신령 · 식물의 생명력과 도끼로 자연을 수호하는 신선. 속박의 정원 · 거목 도끼 · 생명의 숲" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">서울식물원</p><h3>산신령</h3><p>식물의 생명력과 도끼로 자연을 수호하는 신선. 속박의 정원 · 거목 도끼 · 생명의 숲</p></div>
+        </article><article id="exhibit-8" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-08.webp" alt="금융귀신 · 돈과 탐욕의 기운을 휘두르는 금융가의 귀신. 채무의 저주 · 황금 압류진 · 복리의 탐욕" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">여의도</p><h3>금융귀신</h3><p>돈과 탐욕의 기운을 휘두르는 금융가의 귀신. 채무의 저주 · 황금 압류진 · 복리의 탐욕</p></div>
+        </article><article id="exhibit-9" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-09.webp" alt="성호대장군 · 검과 갑옷으로 한양도성을 지키는 조선의 장군. 성문 가르기 · 불굴의 수성 · 천검 낙하" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">한양도성</p><h3>성호대장군</h3><p>검과 갑옷으로 한양도성을 지키는 조선의 장군. 성문 가르기 · 불굴의 수성 · 천검 낙하</p></div>
+        </article><article id="exhibit-10" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/fighter-10.webp" alt="그래피티 · 스프레이와 거리 예술로 도시를 물들이는 아티스트. 젖은 페인트 · 태그 체인지 · 레인보 그라운드" loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">서울로 7017</p><h3>그래피티</h3><p>스프레이와 거리 예술로 도시를 물들이는 아티스트. 젖은 페인트 · 태그 체인지 · 레인보 그라운드</p></div>
+        </article></div>
+        <div class="view-console" hidden><p class="view-count" aria-live="polite"></p><div class="pick-list" role="group" aria-label="수호자 선택 선택"><button type="button" data-pick="0" aria-controls="exhibit-1" aria-pressed="false">해태</button><button type="button" data-pick="1" aria-controls="exhibit-2" aria-pressed="false">골대감시자</button><button type="button" data-pick="2" aria-controls="exhibit-3" aria-pressed="false">청류도깨비</button><button type="button" data-pick="3" aria-controls="exhibit-4" aria-pressed="false">루미나</button><button type="button" data-pick="4" aria-controls="exhibit-5" aria-pressed="false">탈놀이꾼</button><button type="button" data-pick="5" aria-controls="exhibit-6" aria-pressed="false">강라이더</button><button type="button" data-pick="6" aria-controls="exhibit-7" aria-pressed="false">산신령</button><button type="button" data-pick="7" aria-controls="exhibit-8" aria-pressed="false">금융귀신</button><button type="button" data-pick="8" aria-controls="exhibit-9" aria-pressed="false">성호대장군</button><button type="button" data-pick="9" aria-controls="exhibit-10" aria-pressed="false">그래피티</button></div>
+          <div class="step-row"><button type="button" data-step="-1" aria-label="수호자 선택 이전 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-step="1" aria-label="수호자 선택 다음 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+        </div>
+      </div>
+    </section><section class="workshop wrap lab-fight" id="workshop" data-lab="fight" aria-labelledby="workshop-name">
+      <header class="exhibit-title"><h2 id="workshop-name">거리에 따라 바뀌는 수</h2><p>궁궐에서 맞붙은 해태와 청류도깨비. 상황을 고르면 게임에 쓰인 전투 스프라이트로 잡기, 연속기, 해태바람포를 볼 수 있다.</p></header>
+      <div class="choice-desk"><figure class="duel-stage">
+        <picture data-duel="0"><source media="not all" srcset="/Game/media/duel-guard-motion.webp"><img src="/Game/media/duel-guard.webp" width="720" height="405" alt="해태가 손을 뻗어 가드를 올린 청류도깨비에게 잡기를 시도하는 모습" loading="lazy" decoding="async"></picture>
+        <picture data-duel="1"><source media="not all" srcset="/Game/media/duel-combo-motion.webp"><img src="/Game/media/duel-combo.webp" width="720" height="405" alt="궁궐 앞에서 해태가 청류도깨비에게 연속 타격을 넣는 모습" loading="lazy" decoding="async"></picture>
+        <picture data-duel="2"><source media="not all" srcset="/Game/media/duel-wind-motion.webp"><img src="/Game/media/duel-wind.webp" width="720" height="405" alt="멀리 선 청류도깨비를 향해 해태가 초록빛 해태바람포를 보내는 모습" loading="lazy" decoding="async"></picture>
+        <figcaption><span>해태</span><span>청류도깨비</span></figcaption>
+      </figure>
+      <div class="choice-content"><div class="pick-list" data-controls hidden><button type="button" data-choice="0" aria-controls="choice-fight-0" aria-pressed="true">방어 중</button><button type="button" data-choice="1" aria-controls="choice-fight-1" aria-pressed="false">빈틈이 보일 때</button><button type="button" data-choice="2" aria-controls="choice-fight-2" aria-pressed="false">기술을 꺼낼 때</button></div><div class="choice-response"><article id="choice-fight-0" class="choice-read" data-choice-panel><h3>근접 잡기</h3><p>방어를 유지하는 상대 앞에서 X와 Z를 함께 눌러 잡기를 시도한다. 상대가 뛰면 잡기는 빗나간다.</p></article><article id="choice-fight-1" class="choice-read" data-choice-panel><h3>4단 연속기</h3><p>지상 타격이 들어갈 거리에서 Z를 이어 누르면 수호자 고유의 연속 타격이 나간다.</p></article><article id="choice-fight-2" class="choice-read" data-choice-panel><h3>고유 기술과 SP</h3><p>A와 S로 캐릭터별 기술을 고른다. D는 모인 SP를 사용하므로 짧은 빈틈에 쓸지 다음 기회까지 남길지 고른다.</p></article></div></div></div>
+    </section><section class="exhibit wrap locations" data-viewer id="stages" aria-labelledby="stages-name">
+      <header class="exhibit-title"><h2 id="stages-name">서울의 야간 대전 무대</h2><p>열 곳의 대전 장소 가운데 여섯 무대의 배경을 전시한다.</p></header>
+      <div class="viewer-layout"><div class="view-stage"><article id="stages-1" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-01.webp" alt="해태의 궁궐 · 처마 끝에 해태의 바람이 머무는 궁궐 뜰. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">04 / WIND PALACE</p><h3>해태의 궁궐</h3><p>처마 끝에 해태의 바람이 머무는 궁궐 뜰. </p></div>
+        </article><article id="stages-2" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-02.webp" alt="청류 달빛수로 · 돌다리 아래 물결과 오리들이 노니는 청계천. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">05 / MOONLIT STREAM</p><h3>청류 달빛수로</h3><p>돌다리 아래 물결과 오리들이 노니는 청계천. </p></div>
+        </article><article id="stages-3" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-03.webp" alt="루미나 드림스테이지 · 빛나는 돔과 음악에 춤추는 한밤의 무대. 관중석 응원봉이 움직입니다. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">06 / DREAM STAGE</p><h3>루미나 드림스테이지</h3><p>빛나는 돔과 음악에 춤추는 한밤의 무대. 관중석 응원봉이 움직입니다. </p></div>
+        </article><article id="stages-4" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-04.webp" alt="성호의 달빛성곽 · 봉화와 전승의 깃발이 지키는 한양도성. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">09 / MOON FORTRESS</p><h3>성호의 달빛성곽</h3><p>봉화와 전승의 깃발이 지키는 한양도성. </p></div>
+        </article><article id="stages-5" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-05.webp" alt="그래피티 아트골목 · 벽화와 네온, 길고양이가 반기는 서울로 골목. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">10 / STREET CANVAS</p><h3>그래피티 아트골목</h3><p>벽화와 네온, 길고양이가 반기는 서울로 골목. </p></div>
+        </article><article id="stages-6" class="view-panel" data-panel>
+          <img class="view-image" src="/Game/media/ring-06.webp" alt="달빛 산신림 · 등불과 반딧불이 지키는 오래된 신목의 뜰. " loading="lazy" decoding="async"><div class="view-caption"><p class="view-tag">02 / SPIRIT GROVE</p><h3>달빛 산신림</h3><p>등불과 반딧불이 지키는 오래된 신목의 뜰. </p></div>
+        </article></div>
+        <div class="view-console" hidden><p class="view-count" aria-live="polite"></p><div class="pick-list" role="group" aria-label="서울의 야간 대전 무대 선택"><button type="button" data-pick="0" aria-controls="stages-1" aria-pressed="false">해태의 궁궐</button><button type="button" data-pick="1" aria-controls="stages-2" aria-pressed="false">청류 달빛수로</button><button type="button" data-pick="2" aria-controls="stages-3" aria-pressed="false">루미나 드림스테이지</button><button type="button" data-pick="3" aria-controls="stages-4" aria-pressed="false">성호의 달빛성곽</button><button type="button" data-pick="4" aria-controls="stages-5" aria-pressed="false">그래피티 아트골목</button><button type="button" data-pick="5" aria-controls="stages-6" aria-pressed="false">달빛 산신림</button></div>
+          <div class="step-row"><button type="button" data-step="-1" aria-label="서울의 야간 대전 무대 이전 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-step="1" aria-label="서울의 야간 대전 무대 다음 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+  <section id="production" class="production wrap" aria-labelledby="production-name">
+      <div class="build-status">
+        <h2>개발 현황</h2>
+        <ol class="build-track" aria-label="개발 단계"><li>프로토타입</li><li aria-current="step">개발 중</li><li>출시</li></ol>
+        <div class="build-bar" style="--fill:.6" aria-hidden="true"><i></i></div>
+        <ul class="figures"><li><b data-count-to="10">10</b><span>명의 수호자</span></li><li><b data-count-to="10">10</b><span>곳의 대전 장소</span></li><li><b data-count-to="4">4</b><span>단 연속기</span></li></ul>
+        <p class="build-note">Windows · Android 개발판. 12월 6일 Galaxy A16에서 선택, 대화, 터치 대전 화면을 기록했다. 공개 경쟁전 서비스는 준비 단계다.</p>
+      </div>
+      <div class="design-notes"><h2 id="production-name">제작 노트</h2><details class="notes-entry" open><summary>일러스트에서 픽셀로</summary><p>선택과 대화에서는 표정과 대사의 호흡을 보여 주고, 대전에서는 픽셀 실루엣으로 거리와 타격 자세를 읽게 했다. 큰 캐릭터와 작은 캐릭터는 잡기 마무리도 다르다.</p></details><details class="notes-entry" open><summary>타격보다 앞선 방어</summary><p>서서 막기와 하단 방어를 구분한다. 상대가 잡기를 택하면 가드를 계속 누르는 대신 점프로 빠져나갈 수 있다. 공격을 막은 직후와 헛친 직후의 선택이 달라진다.</p></details><details class="notes-entry" open><summary>손에 맞춘 조작</summary><p>12월 6일 Galaxy A16 개발판에서 선택, 대화, 터치 대전 화면을 기록했다. 키보드·게임패드·터치 설정은 같은 전투에 접근하는 세 입구다. 공개 경쟁전 서비스는 준비 단계다.</p></details></div>
+      <div class="control-sheet"><h2>플레이 가이드</h2><dl><div><dt><kbd>← → · ↓</kbd></dt><dd>이동 · 앉기</dd></div><div><dt><kbd>Z</kbd></dt><dd>기본 공격 · 반복해 4단 연속기</dd></div><div><dt><kbd>X · ↓+X</kbd></dt><dd>서서 방어 · 하단 방어</dd></div><div><dt><kbd>X+Z · 점프</kbd></dt><dd>근접 잡기 · 잡기 회피</dd></div><div><dt><kbd>A · S · D</kbd></dt><dd>수호자 고유 기술 · D는 SP 소모</dd></div><div><dt><kbd>F1</kbd></dt><dd>현재 캐릭터 기술표</dd></div></dl></div>
+    </section>
+  <div class="credits wrap"><p>전시에는 실제 Android 플레이 화면과 선택 일러스트를 함께 사용했다. 수호자 초상과 배경은 전시 구도에 맞춰 재구성했다.</p><p>수호자와 경기장에는 개발용 AI 생성 아트를 사용했다.</p></div>
+  <nav class="next-stage" data-scene aria-label="다른 작품">
+    <a class="next-card" href="/Game/dokebi-punch-aos/"><img src="/Game/media/aos-guardians.webp" alt="" width="1150" height="706" loading="lazy" decoding="async"><span class="next-label">다음 작품</span><strong>도깨비 펀치 AOS<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></strong></a>
+    <a class="back-link" href="/Game/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 전체 게임</a>
+  </nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-line"><a href="/">DUBUKIMCH</a><a href="/Game/">게임관</a><a href="#main">맨 위로 ↑</a></div></footer>
+<script src="/Game/exhibition.js" defer></script>
+<script src="/Game/motion.js" defer></script>
+<script src="/Game/fx/fight.js" defer></script>
+</body>
+</html>

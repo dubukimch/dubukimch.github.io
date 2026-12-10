@@ -1,0 +1,67 @@
+/* Base states for scroll-scenes.js. Sections restyle these freely in their own sheets.
+   Animated starting states exist only under html.scroll-scenes, so a page without
+   scripts, with reduced motion (html.scroll-still) or in print reads as a plain document. */
+
+.scroll-scenes [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+  transition:
+    opacity .75s cubic-bezier(.2, .7, .2, 1),
+    transform .95s cubic-bezier(.2, .7, .2, 1),
+    filter .75s ease,
+    clip-path .95s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 70ms + var(--reveal-delay, 0ms));
+}
+.scroll-scenes [data-reveal="down"] { transform: translate3d(0, -2rem, 0); }
+.scroll-scenes [data-reveal="left"] { transform: translate3d(-3rem, 0, 0); }
+.scroll-scenes [data-reveal="right"] { transform: translate3d(3rem, 0, 0); }
+.scroll-scenes [data-reveal="scale"] { transform: scale(.9); }
+.scroll-scenes [data-reveal="fade"] { transform: none; }
+.scroll-scenes [data-reveal="blur"] { transform: none; filter: blur(14px); }
+.scroll-scenes [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); }
+.scroll-scenes [data-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0); }
+
+.scroll-scenes [data-drift] { transform: translate3d(0, var(--drift, 0px), 0); will-change: transform; }
+
+/* A pinned scene: <section data-scene class="scene-pin" style="--scene-length:320vh">
+   with the content in a .scene-sticky child. --p then runs 0→1 while the child stays
+   in view. The extra height exists only while motion is running. */
+.scroll-scenes .scene-pin { height: var(--scene-length, 300vh); }
+.scroll-scenes .scene-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Items of a stepped scene share one place and cross-fade. Opt in with .scene-stack. */
+.scroll-scenes .scene-stack { display: grid; }
+.scroll-scenes .scene-stack > [data-step-item] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 1.5rem, 0);
+  transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s;
+}
+.scroll-scenes .scene-stack > [data-step-item].is-past { transform: translate3d(0, -1.5rem, 0); }
+.scroll-scenes .scene-stack > [data-step-item].is-current {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media print {
+  .scroll-scenes [data-reveal],
+  .scroll-scenes [data-drift],
+  .scroll-scenes .scene-stack > [data-step-item] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .scroll-scenes .scene-sticky { position: static; height: auto; overflow: visible; }
+  .scroll-scenes .scene-pin { height: auto; }
+}

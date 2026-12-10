@@ -1,0 +1,305 @@
+{
+ "title": "DataNexus Analytics",
+ "cardLine": "데이터를 탐색하고 출처를 비교하다",
+ "category": "05 · EXPLORE & REPORT",
+ "kicker": "READ-ONLY ANALYTICS WORKSPACE",
+ "tagline": "데이터를 탐색하고 **출처를 비교**하다",
+ "summary": "파일·DB·스트림 데이터를 탐색하다 보면 원본 품질과 계산 제공자를 놓치기 쉽습니다. CSV/JSON 수집, 분석 그리드, DB 탐색, 스트림 관측과 템플릿 보고서를 제공하는 읽기 전용 작업 공간이며, OEE 계산은 중복하지 않고 OEEAnalyzer의 결과를 출처와 함께 읽습니다.",
+ "stack": [
+  ".NET 8",
+  "Blazor Server",
+  "SignalR",
+  "SQLite · MySQL",
+  "Kafka",
+  "Redis",
+  "SVG"
+ ],
+ "card": {
+  "image": "assets/portfolio/industry/data/hero.webp",
+  "alt": "DataNexus 분석 작업 공간 화면"
+ },
+ "hero": {
+  "image": "assets/portfolio/industry/data/hero.webp",
+  "alt": "DataNexus의 제조 데이터 연동 화면. PLC, Gateway, OEEAnalyzer, DataNexus 흐름 카드",
+  "frameLabel": "localhost · Industrial Integration",
+  "caption": "로컬 캡처 · 2026-10-23. 합성·데모 데이터와 연결 상태는 실제 운영 데이터와 구분합니다."
+ },
+ "facts": [
+  {
+   "label": "소유하는 역할",
+   "value": "읽기 전용 탐색 · 비교 · 보고서"
+  },
+  {
+   "label": "화면",
+   "value": "파일 수집 · 그리드 · DB 탐색 · 스트림 · 제조 연동 · 보고서"
+  },
+  {
+   "label": "결측 처리",
+   "value": "Kafka·Redis 미설정 시 비활성/in-memory, 오류 이벤트는 DLQ"
+  },
+  {
+   "label": "최신 검증",
+   "value": ".NET 56개 통과 (2026-11-20, 로컬)"
+  }
+ ],
+ "links": [
+  {
+   "label": "사용 매뉴얼",
+   "href": "/manual-data.html"
+  },
+  {
+   "label": "GitHub",
+   "href": "https://github.com/dubukimch/DataNexus-Analytics"
+  }
+ ],
+ "theme": {
+  "mode": "light",
+  "accent": "#4338ca",
+  "accent2": "#818cf8",
+  "glow": "rgba(67,56,202,.18)",
+  "cardLight": "#4338ca",
+  "cardDark": "#a5b4fc"
+ },
+ "blocks": [
+  {
+   "type": "split",
+   "id": "problem",
+   "nav": "문제와 해결",
+   "eyebrow": "PROBLEM → SOLUTION",
+   "title": "분석하되, 출처는 잃지 않게",
+   "items": [
+    {
+     "label": "Problem",
+     "title": "탐색 중에 사라지는 출처",
+     "body": "여러 소스를 오가며 분석하면 어떤 값이 합성 데이터이고 어떤 값이 계산 제공자의 결과인지 흐려집니다."
+    },
+    {
+     "label": "Solution",
+     "title": "읽기 전용 + 출처 표시",
+     "body": "모든 데이터에 출처와 연결 상태를 붙이고, 연결이 없으면 대체 값을 만들지 않고 N/A로 둡니다(“No synthetic fallback”)."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "features",
+   "nav": "기능",
+   "eyebrow": "FEATURES",
+   "title": "주요 기능",
+   "items": [
+    {
+     "tag": "INGEST",
+     "title": "파일 수집",
+     "body": "CSV·JSON을 끌어다 놓아 표와 SVG 차트로 확인."
+    },
+    {
+     "tag": "GRID",
+     "title": "분석 그리드",
+     "body": "업로드 데이터셋을 가져와 필터·정렬·탐색."
+    },
+    {
+     "tag": "DATABASE",
+     "title": "DB 탐색",
+     "body": "SQLite·MySQL·SQL Server 테이블을 조회 한도와 함께 읽기."
+    },
+    {
+     "tag": "STREAM",
+     "title": "스트림 관측",
+     "body": "메시지 수·uptime·로그·추이. 데모 스트림은 `demo:` 출처로 표시."
+    },
+    {
+     "tag": "INDUSTRIAL",
+     "title": "제조 데이터 연동",
+     "body": "Kafka 표본(독립 consumer group)과 OEEAnalyzer Window API를 나란히 읽기."
+    },
+    {
+     "tag": "REPORT",
+     "title": "템플릿 보고서",
+     "body": "Preview·Copy MD·Download .md. 복사·저장 내용 일치를 2026-10-25에 확인."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "id": "architecture",
+   "nav": "아키텍처",
+   "eyebrow": "ARCHITECTURE",
+   "title": "파일 경로와 제조 데이터 경로",
+   "nodes": [
+    {
+     "title": "CSV · JSON 업로드",
+     "body": "Parser · 정규화"
+    },
+    {
+     "title": "캐시",
+     "body": "Redis 또는 in-memory"
+    },
+    {
+     "title": "SVG 차트 · 그리드",
+     "body": "탐색과 비교"
+    },
+    {
+     "title": "Kafka + OEE API",
+     "body": "`oee.integration.v1` · Window API (읽기 전용)"
+    },
+    {
+     "title": "보고서",
+     "body": "출처가 남은 Markdown"
+    }
+   ],
+   "note": "구성: `DataNexus.Shared` / `.Core` / `.Infrastructure`(SQLite, MySqlConnector, Confluent.Kafka, StackExchange.Redis) / `.Web`(Blazor, SignalR). 통합 상태는 `GET /health/integration`."
+  },
+  {
+   "type": "steps",
+   "id": "flow",
+   "nav": "사용 흐름",
+   "eyebrow": "HOW TO USE",
+   "title": "파일에서 보고서까지",
+   "items": [
+    {
+     "title": "작업 선택",
+     "body": "분석 개요에서 파일 수집·DB 탐색·제조 연동 중 하나를 고릅니다."
+    },
+    {
+     "title": "파일 올리기",
+     "body": "CSV나 JSON을 끌어다 놓아 표와 차트로 확인합니다."
+    },
+    {
+     "title": "그리드 탐색",
+     "body": "분석 그리드로 데이터셋을 가져와 살펴봅니다."
+    },
+    {
+     "title": "제조 근거 비교",
+     "body": "제조 데이터 연동에서 Kafka 표본과 OEE 계산 근거를 함께 봅니다."
+    },
+    {
+     "title": "보고서 저장",
+     "body": "템플릿 보고서를 미리 보고 Markdown으로 복사·저장합니다."
+    }
+   ]
+  },
+  {
+   "type": "gallery",
+   "id": "screens",
+   "nav": "화면",
+   "eyebrow": "SCREENS",
+   "title": "실제 로컬 실행 화면",
+   "items": [
+    {
+     "image": "assets/portfolio/industry/data/after-dashboard-live.webp",
+     "alt": "분석 개요. 스트림 연결 중 수치 증가와 최신 이벤트 강조",
+     "caption": "분석 개요 — 수치 증가(녹색)·출처 변경(노랑) 강조. 데모 스트림입니다.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/after-live-monitor.webp",
+     "alt": "스트림 관측. uptime 게이지와 추세, 최신 로그 강조",
+     "caption": "스트림 관측 — 데모 스트림 데이터.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/after-chart-draw-in.webp",
+     "alt": "추세 차트가 처음 그려지는 중간 프레임",
+     "caption": "차트 전이 — 처음 그려지는 중간 프레임.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/after-file-drag.webp",
+     "alt": "파일을 끌어 올린 업로드 영역 강조",
+     "caption": "파일 수집 — 드롭 대상 강조.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/after-integration.webp",
+     "alt": "제조 데이터 연동 화면, 연동 비활성 상태",
+     "caption": "제조 데이터 연동 — 연결이 없으면 N/A로 둡니다.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/after-mobile.webp",
+     "alt": "390px 폭 스트림 관측",
+     "caption": "390px 모바일.",
+     "date": "2026-11-20"
+    },
+    {
+     "image": "assets/portfolio/industry/data/report.webp",
+     "alt": "Report Builder 화면",
+     "caption": "보고서 — Preview와 Markdown 내보내기.",
+     "date": "2026-10-25"
+    },
+    {
+     "image": "assets/portfolio/industry/data/five-systems.webp",
+     "alt": "다크 테마 Industrial Integration. OEE 89.1% Provisional",
+     "caption": "5개 시스템 연동 실험 — 로컬 Docker 구성의 Provisional 결과(이전 UI).",
+     "date": "2026-09-17"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "decisions",
+   "nav": "설계 판단",
+   "eyebrow": "DESIGN DECISIONS",
+   "title": "설계에서 지킨 선",
+   "items": [
+    "읽기·분석·보고서의 경계를 유지하고 OEE 계산을 중복하지 않습니다.",
+    "데모와 합성 데이터에 출처를 표시합니다.",
+    "연동 서비스의 상태와 앱 자체의 준비 상태를 구분합니다.",
+    "2026-10-09 OEE API 연결은 확인했지만 Kafka 미연결·최신 sample null로 전체 흐름은 미완료였습니다."
+   ]
+  },
+  {
+   "type": "list",
+   "id": "update",
+   "nav": "최근 개선",
+   "variant": "tech",
+   "eyebrow": "2026-11-20 UPDATE",
+   "title": "최근 개선과 검증",
+   "items": [
+    "**호스트 안정성** — OEE 요청 타임아웃 한 번에 웹 호스트가 종료되던 문제, OEE 첫 페이지만 조회하고 빈 결과에서 이전 창을 현재처럼 보이던 문제",
+    "**정확한 집계** — Kafka 커밋 전 카운터 증가로 재처리 시 이중 집계, 브로커가 죽어도 연결됨으로 표시되던 문제 수정",
+    "**백프레셔** — Kafka 소비 루프와 SignalR 방송을 분리하고 오프셋을 배치 커밋, 화면 갱신은 250ms 주기 일괄",
+    "**데이터 정확성** — 차트 NaN·무한대, CSV 수식 주입, JSON 대소문자 키, SQL Server 비 dbo 스키마 등 수정",
+    "**검증** — .NET 56/56(기존 26 + 30), 커밋 트리 단독 빌드·테스트 통과, 브라우저 콘솔 오류 0"
+   ]
+  },
+  {
+   "type": "docs",
+   "id": "docs",
+   "nav": "문서",
+   "eyebrow": "DOCUMENTS",
+   "title": "매뉴얼과 자료",
+   "items": [
+    {
+     "label": "웹 사용 매뉴얼",
+     "href": "/manual-data.html",
+     "meta": "동작별 캡처와 사용 순서",
+     "icon": "book-open"
+    },
+    {
+     "label": "사용 매뉴얼 PDF",
+     "href": "/assets/docs/manuals/solutions/data-user-manual-2026-10-25.pdf",
+     "meta": "2026-10-25 복구판",
+     "icon": "file-down"
+    },
+    {
+     "label": "사용 매뉴얼 PPTX",
+     "href": "/assets/docs/manuals/solutions/data-user-manual-2026-10-25.pptx",
+     "meta": "발표용 슬라이드",
+     "icon": "file-down"
+    },
+    {
+     "label": "아키텍처와 검증 기록",
+     "href": "/technical.html",
+     "meta": "일곱 제품의 책임 경계",
+     "icon": "workflow"
+    }
+   ]
+  }
+ ],
+ "pending": [
+  "실제 Kafka 브로커·OEEAnalyzer와의 런타임 연동은 단위 테스트와 데모 스트림으로만 확인했습니다.",
+  "운영 인증 공급자가 없어 운영 요청은 기본 503이며, MySqlConnector 2.5.0 취약성 경고(NU1902)는 남아 있습니다.",
+  "README에 있는 AI 보고서 설정 키의 실제 외부 호출 여부는 확인하지 않았습니다. 이 페이지는 템플릿 보고서만 소개합니다."
+ ]
+}

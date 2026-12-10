@@ -1,0 +1,121 @@
+/* Page transitions. Same-origin pages cross-fade through View Transitions. A jump out of the
+   city (CityWarp.go or a[data-warp]) runs the black-hole tunnel below instead: the city zooms
+   into the pressed point, the tunnel loops while the next page loads, and that page opens out
+   of the light at the tunnel's end. Everything that moves here is transform or opacity, so it
+   keeps running on the compositor while the arriving page is busy on the main thread. Glows are
+   small pixel sprites drawn by the script, not CSS gradients: a gradient's first use costs the GPU
+   a shader compile that froze the first frames of the tunnel for 100-250 ms. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: .31s; animation-timing-function: cubic-bezier(.22,.7,.22,1); }
+  ::view-transition-old(root) { animation: page-leaves .17s ease-out both; }
+  ::view-transition-new(root) { animation: page-enters .30s ease-out both; }
+  @keyframes page-leaves { to { opacity: 0; translate: 0 -5px; } }
+  @keyframes page-enters { from { opacity: 0; translate: 0 8px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s; }
+}
+
+/* --- warp tunnel ------------------------------------------------------------------------------ */
+/* Every custom property is --warp-*: pages register their own (Industry has @property --a). */
+.warp {
+  --warp-color: #6fd3ff; --warp-light: #c5edff; --warp-ink: #04050b; --warp-age: 0;
+  position: fixed; inset: 0; z-index: 2147483647; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; contain: strict; background: transparent; color: #fff;
+  pointer-events: auto; cursor: progress; user-select: none; -webkit-user-select: none;
+  /* If the script dies, the page still shows. */
+  animation: warp-bail .3s 7s forwards;
+}
+.warp-leave { animation-delay: 12s; }
+.warp i, .warp b { position: absolute; left: 50%; top: 50%; display: block; pointer-events: none; }
+@keyframes warp-bail { to { opacity: 0; visibility: hidden; } }
+
+/* The edges of the city darken toward the pressed point. */
+.warp .warp-veil {
+  left: var(--warp-x); top: var(--warp-y); width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+  background: var(--warp-veil-img) center / 100% 100%;
+  animation: warp-in .42s cubic-bezier(.4,0,.8,.6) both;
+}
+@keyframes warp-in { from { opacity: 0; } }
+
+/* The hole: a square portal (like the tunnel's frames) wide enough to cover the screen from any
+   centre. Square on purpose: a round clip made the GPU build a mask for everything inside it
+   (a 100-140 ms freeze on the first frame); a rectangular clip is free. Solid, so its inside is
+   not rastered either. */
+.warp-hole {
+  position: absolute; left: 50%; top: 50%; width: 145vmax; height: 145vmax; margin: -72.5vmax 0 0 -72.5vmax;
+  overflow: hidden; background: var(--warp-ink); box-shadow: 0 0 0 .5vmax var(--warp-light), 0 0 0 1.1vmax var(--warp-color);
+}
+.warp-leave .warp-hole { animation: warp-hole .6s both; }
+@keyframes warp-hole {
+  0% { transform: translate(var(--warp-dx), var(--warp-dy)) scale(.001); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  22% { transform: translate(calc(var(--warp-dx) * .96), calc(var(--warp-dy) * .96)) scale(.03); animation-timing-function: cubic-bezier(.62,0,.84,.36); }
+  100% { transform: none; }
+}
+.warp-arrive .warp-hole { box-shadow: none; }
+.warp .warp-glow, .warp .warp-core { image-rendering: pixelated; will-change: transform; }
+.warp .warp-glow { width: 80vmax; height: 80vmax; margin: -40vmax 0 0 -40vmax; background: var(--warp-glow-img) center / 100% 100%; }
+
+/* Square frames rush past; their scale grows exponentially, so the speed reads as constant. */
+.warp-ring {
+  width: 64vmax; height: 64vmax; margin: -32vmax 0 0 -32vmax; box-sizing: border-box;
+  border: 1.2vmax solid var(--warp-color); outline: .5vmax dashed var(--warp-light); outline-offset: -2.9vmax;
+  rotate: calc(var(--warp-i) * 13deg); opacity: 0; will-change: transform, opacity;
+  animation: warp-ring 1.56s linear infinite;
+  animation-delay: calc(var(--warp-i) * -260ms - var(--warp-age) * 1ms);
+}
+.warp-ring:nth-of-type(odd) { border-color: var(--warp-light); outline-color: var(--warp-color); }
+@keyframes warp-ring {
+  0% { transform: scale(.02); opacity: 0; }
+  12.5% { transform: scale(.036); }
+  25% { transform: scale(.066); opacity: .9; }
+  37.5% { transform: scale(.12); }
+  50% { transform: scale(.22); }
+  62.5% { transform: scale(.4); }
+  75% { transform: scale(.72); opacity: 1; }
+  87.5% { transform: scale(1.3); }
+  100% { transform: scale(2.4); opacity: 1; }
+}
+
+/* Light streaks fly outward along their own angle. */
+.warp-streak {
+  width: .32vmax; height: 9vmax; margin: -9vmax 0 0 -.16vmax; transform-origin: 50% 100%;
+  background: var(--warp-light); rotate: var(--warp-a); opacity: 0; will-change: transform, opacity;
+  animation: warp-streak .94s linear infinite;
+  animation-delay: calc(var(--warp-d) * -1ms - var(--warp-age) * 1ms);
+}
+@keyframes warp-streak {
+  0% { transform: translateY(-2vmax) scaleY(.1); opacity: 0; }
+  25% { transform: translateY(-4.5vmax) scaleY(.22); opacity: .7; }
+  50% { transform: translateY(-10vmax) scaleY(.5); }
+  75% { transform: translateY(-24vmax) scaleY(1.1); opacity: .85; }
+  100% { transform: translateY(-62vmax) scaleY(2.6); opacity: .85; }
+}
+
+/* The far end of the tunnel. */
+.warp .warp-core {
+  width: 24vmax; height: 24vmax; margin: -12vmax 0 0 -12vmax; background: var(--warp-core-img) center / 100% 100%;
+  animation: warp-breathe 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--warp-age) * -1ms);
+}
+@keyframes warp-breathe { from { transform: scale(.84); } to { transform: scale(1); } }
+
+/* Arrival: the light at the end comes near and the tunnel gives way to a round gate whose rim of
+   light widens past the screen. The page itself is never transformed: scaling a whole page made
+   the browser raster it again (0.4-1 s stalls on heavy pages) and moved its fixed elements. The gate is a disc
+   with a shadow out to a square and an outline beyond it: all solid fills, cheap to raster. */
+.warp .warp-gate {
+  width: 141vmax; height: 141vmax; margin: -70.5vmax 0 0 -70.5vmax; outline: 300vmax solid var(--warp-ink); opacity: 0;
+}
+.warp-gate::before {
+  content: ""; position: absolute; inset: 2.5vmax; border-radius: 50%;
+  box-shadow: 0 0 0 .5vmax #fff, 0 0 0 1.3vmax var(--warp-light), 0 0 0 2.2vmax var(--warp-color), 0 0 0 32vmax var(--warp-ink);
+}
+.warp.warp-open { pointer-events: none; cursor: auto; animation: warp-gone .16s .74s linear forwards; }
+.warp-open .warp-core { animation: warp-near .4s cubic-bezier(.55,0,.8,.4) forwards; }
+@keyframes warp-near { from { transform: scale(.92); } to { transform: scale(6); } }
+.warp-open .warp-hole { animation: warp-gone .2s .24s linear forwards; }
+.warp-open .warp-gate { will-change: transform, opacity; animation: warp-gate .64s .2s cubic-bezier(.42,0,.2,1) both; }
+@keyframes warp-gate { 0% { opacity: 0; transform: scale(.17); } 10% { opacity: 1; } 100% { opacity: 1; transform: scale(1.12); } }
+@keyframes warp-gone { to { opacity: 0; } }

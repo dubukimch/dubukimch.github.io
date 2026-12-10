@@ -1,3 +1,6 @@
 .local-preview/
+/Game/Bihyeong/
+/Game/Unity3D-AOS/
+/Game/media/aos3d-field.webp
 __pycache__/
 *.pyc

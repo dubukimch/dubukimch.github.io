@@ -1,0 +1,18 @@
+name: dubukimch-portfolio
+services:
+  portfolio:
+    image: caddy:2
+    pull_policy: missing
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-5190}:80"
+    volumes:
+      - type: bind
+        source: ./.local-preview/public
+        target: /srv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true

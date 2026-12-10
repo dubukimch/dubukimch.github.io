@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Field · 산업 데이터 솔루션</title>
+<meta name="description" content="일곱 산업 데이터 솔루션의 실제 화면을 한 관계도에서 살펴보세요. 설비의 신호부터 공정·효율·자산 분석까지 이어지는 경로를 담았습니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+<link rel="stylesheet" href="/Industry/industry.css"><link rel="stylesheet" href="/Industry/field.css">
+<script src="/Industry/directory.js" defer></script>
+<script src="/Industry/field-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
+</head>
+<body class="field-page">
+<a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
+<a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
+</div></header><main id="main">
+<section class="field-hero scene-pin" data-scene data-steps="9" style="--scene-length:430vh" aria-labelledby="field-title"><div class="scene-sticky field-stage">
+<header class="field-heading"><div><h1 id="field-title" lang="en">Signal Field<span>.</span></h1><p>산업 데이터 솔루션 관계도</p></div>
+<p class="field-intro">설비의 신호가 생산 지표가 되는 경로를 따라가세요. 화면을 선택하면 해당 솔루션이 열립니다.</p></header>
+<section id="solutions" class="atlas" aria-label="산업 솔루션 7종 관계도">
+  <div class="map-perspective" id="paths"><div class="field-map">
+      <div class="pitch" aria-hidden="true"><span></span><i></i><b></b></div>
+      <svg class="route-lines wide-lines" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="trace" data-ends="plc gateway" d="M130 300 C220 300 288 280 380 280"/>
+        <path class="trace" data-ends="gateway twin" d="M380 280 C490 280 512 200 630 200"/>
+        <path class="trace" data-ends="gateway oee" d="M380 280 C467 280 450 425 546 425 H870"/>
+        <path class="trace" data-ends="twin oee" d="M630 200 H715 Q765 200 765 247 V332 Q765 420 870 420"/>
+        <path class="trace" data-ends="plc ai" d="M130 300 V570 Q130 590 140 611 V780"/>
+        <path class="trace" data-ends="gateway ai" d="M380 280 V428 Q380 496 324 515 L202 560 Q140 583 140 648 V780"/>
+        <path class="trace" data-ends="data ai" d="M750 810 V885 Q750 957 720 957 H175 Q140 957 140 889 V780"/>
+        <path class="trace reference" data-ends="gateway asset" d="M380 280 V545 Q380 574 400 596 T420 656 V760"/>
+        <path class="trace input-trace" data-ends="data" d="M570 810 H750"/>
+      </svg><svg class="route-lines phone-lines" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="trace" data-ends="plc gateway" d="M250 120 V360"/>
+        <path class="trace" data-ends="gateway twin" d="M250 360 V610"/>
+        <path class="trace" data-ends="gateway oee" d="M250 360 H435 Q500 360 500 425 V504 Q500 529 525 529 H729 Q750 529 750 554 V610"/>
+        <path class="trace" data-ends="twin oee" d="M250 610 H750"/>
+        <path class="trace" data-ends="plc ai" d="M250 120 H750"/>
+        <path class="trace" data-ends="gateway ai" d="M250 360 H438 Q492 360 492 320 V200 Q492 169 533 169 H690 Q750 169 750 120"/>
+        <path class="trace" data-ends="data ai" d="M590 860 H904 Q965 860 965 818 V163 Q965 120 914 120 H750"/>
+        <path class="trace reference" data-ends="gateway asset" d="M250 360 H750"/>
+        <path class="trace input-trace" data-ends="data" d="M105 852 H585"/>
+      </svg>
+      <span class="file-port">파일 · DB · 스트림</span>
+        <a class="rig-link" data-id="plc" href="/Industry/PLC_Simulation/" style="--k:0;--x:13%;--y:30%;--mx:25%;--my:12%" aria-describedby="about-plc">
+          <span class="rig-screen"><img src="/Industry/media/plc-cell.webp" alt="" decoding="async"><span class="rig-bar">가상 생산 신호</span></span>
+          <span class="rig-label"><strong lang="en">PLC Simulator</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="gateway" href="/Industry/IIoT.Gateway.Solution/" style="--k:1;--x:38%;--y:28%;--mx:25%;--my:36%" aria-describedby="about-gateway">
+          <span class="rig-screen"><img src="/Industry/media/gateway-channel.webp" alt="" decoding="async"><span class="rig-bar">설비 태그 수집</span></span>
+          <span class="rig-label"><strong lang="en">IIoT Gateway</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="twin" href="/Industry/TwinForge/" style="--k:2;--x:63%;--y:20%;--mx:25%;--my:61%" aria-describedby="about-twin">
+          <span class="rig-screen"><img src="/Industry/media/assembly-floor.webp" alt="" decoding="async"><span class="rig-bar">3D 제조 공간</span></span>
+          <span class="rig-label"><strong lang="en">ForgeTwin</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="oee" href="/Industry/OEEAnalyzer/" style="--k:3;--x:87%;--y:42%;--mx:75%;--my:61%" aria-describedby="about-oee">
+          <span class="rig-screen"><img src="/Industry/media/oee-window.webp" alt="" decoding="async"><span class="rig-bar">설비종합효율</span></span>
+          <span class="rig-label"><strong lang="en">OEEAnalyzer</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="data" href="/Industry/DataNexus-Analytics/" style="--k:4;--x:75%;--y:81%;--mx:59%;--my:86%" aria-describedby="about-data">
+          <span class="rig-screen"><img src="/Industry/media/data-observe.webp" alt="" decoding="async"><span class="rig-bar">데이터 탐색·보고서</span></span>
+          <span class="rig-label"><strong lang="en">DataNexus Analytics</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="asset" href="/Industry/Industrial.AssetHub/" style="--k:5;--x:42%;--y:76%;--mx:75%;--my:36%" aria-describedby="about-asset">
+          <span class="rig-screen"><img src="/Industry/media/asset-studio.webp" alt="" decoding="async"><span class="rig-bar">자산 의미 모델</span></span>
+          <span class="rig-label"><strong lang="en">Industrial AssetHub</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a class="rig-link" data-id="ai" href="/Industry/industrial-ai-assistant/" style="--k:6;--x:14%;--y:78%;--mx:75%;--my:12%" aria-describedby="about-ai">
+          <span class="rig-screen"><img src="/Industry/media/assistant-query.webp" alt="" decoding="async"><span class="rig-bar">근거 기반 조회</span></span>
+          <span class="rig-label"><strong lang="en">Industrial AI Assistant</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+  </div></div>
+  <div class="map-key"><span><i></i>데이터 흐름</span><span><i class="dashed"></i>의미 모델 참조</span><p class="wire-caption" aria-hidden="true"></p><a href="#connections">연결 해설 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+</div></section>
+<section class="showcase scene-pin" id="showcase" data-scene data-steps="7" style="--scene-length:600vh" aria-labelledby="showcase-title"><div class="scene-sticky showcase-stage">
+<h2 class="showcase-title" id="showcase-title">산업 솔루션 7종</h2>
+<ol class="showcase-list">
+<li class="showcase-item tone-plc" data-step-item="0" style="--k:0"><div class="showcase-copy"><p class="showcase-no"><b>01</b> / 07 · 가상 생산 신호</p><h3><small lang="en">PLC Simulator</small><span>가상 라인에서</span> <span>먼저 돌려보세요.</span></h3><p class="showcase-text">시작 버튼, 센서, 모터. 컨베이어의 신호가 래더 로직을 따라 바뀌는 순간을 살펴보세요.</p><a class="showcase-link" href="/Industry/PLC_Simulation/">제품 살펴보기<span class="visually-hidden"> · PLC Simulator</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/plc-cell.webp" width="853" height="529" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/plc-ladder.webp" width="639" height="373" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-gateway" data-step-item="1" style="--k:1"><div class="showcase-copy"><p class="showcase-no"><b>02</b> / 07 · 설비 태그 수집</p><h3><small lang="en">IIoT Gateway</small><span>여러 장치의 신호를</span> <span>한 곳에서.</span></h3><p class="showcase-text">채널에 장치를 등록하고 수집할 태그를 선택하세요. 구독 중인 값의 상태와 마지막 관측 시점을 함께 읽습니다.</p><a class="showcase-link" href="/Industry/IIoT.Gateway.Solution/">제품 살펴보기<span class="visually-hidden"> · IIoT Gateway</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/gateway-observe.webp" width="422" height="320" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-twin" data-step-item="2" style="--k:2"><div class="showcase-copy"><p class="showcase-no"><b>03</b> / 07 · 3D 제조 공간</p><h3><small lang="en">ForgeTwin</small><span>공장을 짓고,</span> <span>그 안을 들여다보세요.</span></h3><p class="showcase-text">로봇과 이송 장치를 배치한 자동차 조립 셀. 같은 설비를 설계 공간과 운영 화면에서 오가며 살펴보세요.</p><a class="showcase-link" href="/Industry/TwinForge/">제품 살펴보기<span class="visually-hidden"> · ForgeTwin</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/assembly-floor.webp" width="1169" height="734" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/twin-monitor.webp" width="866" height="413" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-oee" data-step-item="3" style="--k:3"><div class="showcase-copy"><p class="showcase-no"><b>04</b> / 07 · 설비종합효율</p><h3><small lang="en">OEEAnalyzer</small><span>가동한 시간에서</span> <span>생산의 효율까지.</span></h3><p class="showcase-text">가동률·성능률·양품률을 조정하며 OEE가 달라지는 과정을 보세요. 각 계산 구간에 사용된 표본과 확정 결과를 함께 확인합니다.</p><a class="showcase-link" href="/Industry/OEEAnalyzer/">제품 살펴보기<span class="visually-hidden"> · OEEAnalyzer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/oee-window.webp" width="948" height="363" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/oee-viewer.webp" width="734" height="403" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-data" data-step-item="4" style="--k:4"><div class="showcase-copy"><p class="showcase-no"><b>05</b> / 07 · 데이터 탐색·보고서</p><h3><small lang="en">DataNexus Analytics</small><span>한 줄의 관측에서</span> <span>한 편의 보고서로.</span></h3><p class="showcase-text">파일과 스트림을 열어 시간별 변화를 찾으세요. 분석 과정에서 고른 수치와 관찰을 보고서에 담습니다.</p><a class="showcase-link" href="/Industry/DataNexus-Analytics/">제품 살펴보기<span class="visually-hidden"> · DataNexus Analytics</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/data-observe.webp" width="640" height="397" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/data-grid.webp" width="952" height="312" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-asset" data-step-item="5" style="--k:5"><div class="showcase-copy"><p class="showcase-no"><b>06</b> / 07 · 자산 의미 모델</p><h3><small lang="en">Industrial AssetHub</small><span>태그에 설비의</span> <span>맥락을 더하세요.</span></h3><p class="showcase-text">라인, 설비, 계측 지점을 자산으로 연결하세요. 단위와 위치, 후보 개념을 대조하며 신호가 뜻하는 바를 정리합니다.</p><a class="showcase-link" href="/Industry/Industrial.AssetHub/">제품 살펴보기<span class="visually-hidden"> · Industrial AssetHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="" decoding="async" loading="lazy"><img class="showcase-inset" src="/Industry/media/asset-review.webp" width="759" height="506" alt="" decoding="async" loading="lazy"></div></div></li>
+<li class="showcase-item tone-ai" data-step-item="6" style="--k:6"><div class="showcase-copy"><p class="showcase-no"><b>07</b> / 07 · 근거 기반 조회</p><h3><small lang="en">Industrial AI Assistant</small><span>설비에 묻고,</span> <span>기록에서 확인하세요.</span></h3><p class="showcase-text">설비의 최근 알람을 물으면 관측 시각과 출처가 답변에 함께 표시됩니다. 모의 기록을 바꿔 근거가 달라질 때의 답변을 살펴보세요.</p><a class="showcase-link" href="/Industry/industrial-ai-assistant/">제품 살펴보기<span class="visually-hidden"> · Industrial AI Assistant</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="showcase-screen" aria-hidden="true"><div class="showcase-tilt"><img class="showcase-front" src="/Industry/media/assistant-query.webp" width="792" height="570" alt="" decoding="async" loading="lazy"></div></div></li>
+</ol>
+<ol class="showcase-rail" aria-hidden="true"><li data-step-item="0"><i></i>PLC</li><li data-step-item="1"><i></i>Gateway</li><li data-step-item="2"><i></i>ForgeTwin</li><li data-step-item="3"><i></i>OEE</li><li data-step-item="4"><i></i>DataNexus</li><li data-step-item="5"><i></i>AssetHub</li><li data-step-item="6"><i></i>Assistant</li></ol>
+</div></section>
+<section class="connection-notes" id="connections"><div class="notes-heading" data-drift="0.06"><h2 data-reveal="clip">신호가 <br>이어지는 곳</h2><p data-reveal data-reveal-delay="160">제품별 입력과 출력</p></div><div class="notes-index" data-reveal-group>
+<details data-reveal="right"><summary><span>PLC Simulator</span><small>가상 생산 신호</small></summary><div><p id="about-plc">PLC가 만든 가상 운전 신호를 Gateway에서 수집하고, 읽기 전용 기록을 Assistant에서 조회합니다.</p><a href="/Industry/PLC_Simulation/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>IIoT Gateway</span><small>설비 태그 수집</small></summary><div><p id="about-gateway">가상 설비의 태그를 ForgeTwin과 OEEAnalyzer에 제공합니다. Assistant는 상태를 읽고, AssetHub에서는 원본 태그의 의미를 별도로 검토합니다.</p><a href="/Industry/IIoT.Gateway.Solution/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>ForgeTwin</span><small>3D 제조 공간</small></summary><div><p id="about-twin">Gateway의 태그를 공간 속 설비에 연결합니다. OEEAnalyzer와 작업지시 맥락과 확정된 OEE 결과를 주고받습니다.</p><a href="/Industry/TwinForge/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>OEEAnalyzer</span><small>설비종합효율</small></summary><div><p id="about-oee">Gateway의 운전·생산 값과 ForgeTwin의 작업지시를 기준으로 구간의 OEE를 계산합니다.</p><a href="/Industry/OEEAnalyzer/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>DataNexus Analytics</span><small>데이터 탐색·보고서</small></summary><div><p id="about-data">CSV·DB·스트림을 직접 탐색해 보고서를 만듭니다. Assistant는 선택한 DataNexus 커넥터로 이력과 데이터 카탈로그를 읽을 수 있습니다.</p><a href="/Industry/DataNexus-Analytics/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>Industrial AssetHub</span><small>자산 의미 모델</small></summary><div><p id="about-asset">Gateway 등에서 쓰는 태그를 참고해 자산과 계측 지점의 의미를 독립 스튜디오에서 정리합니다.</p><a href="/Industry/Industrial.AssetHub/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+<details data-reveal="right"><summary><span>Industrial AI Assistant</span><small>근거 기반 조회</small></summary><div><p id="about-ai">PLC 또는 Gateway에서 상태와 알람을 읽고, 선택한 DataNexus 커넥터로 이력을 조회해 근거를 제시합니다. 화면은 모의 조회 예제입니다.</p><a href="/Industry/industrial-ai-assistant/">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></details>
+</div></section>
+</main><footer class="field-foot"><a href="/">포트폴리오 홈 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#solutions">관계도로 돌아가기</a></footer>
+</body></html>

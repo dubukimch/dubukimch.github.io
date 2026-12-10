@@ -1,0 +1,256 @@
+/* Project screens sit on a single industrial routing field. */
+.field-page {
+  --canvas:#c83b27; --letter:#fff3df; --field-dark:#331a15; --trace:#fae0a8;
+  color:var(--letter);background:var(--canvas);
+}
+.field-page ::selection {background:#302820;color:#fff1dd}
+.field-page .skip {color:#241d17}
+.field-page :focus-visible {outline:3px solid #e7fc89;outline-offset:5px}
+.field-page .top {background:transparent;color:var(--letter);border-bottom:1px solid #f9cead6b}
+.field-page .top-inner,.field-heading,.atlas,.field-foot {width:min(1560px,91%);margin-inline:auto}
+.field-page .brand svg,.field-page .top nav a[aria-current] {color:var(--letter)}
+.field-page .top nav a[aria-current]::after {background:currentColor}
+.field-heading {display:flex;align-items:end;justify-content:space-between;gap:2rem;padding-top:clamp(1.35rem,3.4vh,2.7rem)}
+.field-heading h1 {font-size:clamp(3.4rem,7.4vw,7.3rem);font-weight:750;letter-spacing:-.04em;line-height:.93}
+.field-heading h1 span {color:#fadb85}
+.field-heading>div>p {margin-top:.55rem;font-size:clamp(.9rem,1.22vw,1.16rem);font-weight:600}
+.field-intro {width:min(29rem,40%);font-size:clamp(.9rem,1.14vw,1.08rem);line-height:1.55;max-width:35ch}
+.atlas {padding-top:1rem}
+.map-perspective {perspective:1150px;perspective-origin:50% 45%}
+.field-map {
+  --rx:0deg;--ry:0deg;position:relative;isolation:isolate;
+  height:clamp(405px,64svh,690px);
+  transform:rotateX(calc(var(--tilt,8deg) + var(--rx))) rotateY(var(--ry)) rotateZ(-1.15deg);
+  transition:transform .32s ease-out;
+}
+.pitch {position:absolute;inset:4% 1% 2%;border:1.5px solid #ffdfbb8c;pointer-events:none;overflow:hidden}
+.pitch::before,.pitch::after {position:absolute;content:"";top:27%;bottom:27%;width:6.5%;border:1px solid #ffdfbb80}
+.pitch::before {left:-1px}.pitch::after {right:-1px}
+.pitch span {position:absolute;inset:0 50% auto auto;height:100%;border-right:1px solid #ffdfbb6b}
+.pitch i {position:absolute;inset:26% auto auto 50%;width:11%;height:45%;border:1px solid #ffdfbb65;border-radius:50%;transform:translateX(-50%)}
+.pitch b {position:absolute;inset:0;opacity:.27;background-image:radial-gradient(#fff4cf 1px,transparent 1px);background-size:36px 36px}
+.route-lines {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.phone-lines {display:none}
+.trace,.input-trace {fill:none;stroke:var(--trace);stroke-width:2.1px;vector-effect:non-scaling-stroke;transition:stroke .2s,opacity .2s,stroke-width .2s}
+.trace.reference {stroke-dasharray:5 5}
+.input-trace {stroke-width:1.7px}
+.field-map.is-tracing .trace:not(.is-related) {opacity:.22}
+.field-map.is-tracing .trace.is-related {stroke:#fcff9f;stroke-width:3.4px}
+.file-port {position:absolute;left:56%;top:81%;transform:translate(-50%,-50%);background:var(--canvas);color:#fff1da;padding:.15rem .4rem;font-size:clamp(.65rem,.8vw,.8rem);font-weight:630}
+.rig-link {position:absolute;left:var(--x);top:var(--y);width:clamp(135px,15vw,229px);transform:translate(-50%,-50%);z-index:1;outline-offset:5px;border-radius:3px;transition:box-shadow .2s,transform .25s;box-shadow:0 14px 16px -6px #58211466}
+.rig-link:hover,.rig-link:focus-visible {text-decoration:none;z-index:2;transform:translate(-50%,calc(-50% - 7px)) scale(1.07);box-shadow:0 22px 22px -8px #4a1d1477}
+.rig-screen {position:relative;display:block;aspect-ratio:2.23;overflow:hidden;background:#efeee4;border:2px solid #402d25;border-bottom:0;border-radius:3px 3px 0 0}
+.rig-screen img {width:100%;height:100%;object-fit:cover;object-position:center}
+.rig-link[data-id=twin] .rig-screen {background:#e8e5d6}
+.rig-link[data-id=twin] .rig-screen img {object-fit:contain}
+.rig-link[data-id=ai] .rig-screen img {object-position:center 60%}
+.rig-bar {position:absolute;left:0;top:0;max-width:92%;font-size:clamp(.59rem,.65vw,.7rem);line-height:1;background:#f6efdc;color:#382d22;padding:.26rem .43rem;font-weight:650}
+.rig-label {display:flex;justify-content:space-between;align-items:center;gap:.3rem;background:#302725;color:#fff7eb;padding:.28rem .5rem .34rem;font-size:clamp(.75rem,1.05vw,1.05rem);line-height:1.18}
+.rig-label strong {font-weight:620;letter-spacing:-.022em}
+.rig-label svg,.map-key svg,.field-foot svg,.connection-notes a svg {width:.95em;height:.95em;flex-shrink:0}
+.rig-link:hover .rig-label,.rig-link:focus-visible .rig-label {background:#0e211b;color:#f5ffd5}
+.map-key {display:flex;gap:1.4rem;align-items:center;padding:.8rem 0 1.1rem;font-size:.83rem;color:var(--letter);font-weight:550}
+.map-key span,.map-key a,.field-foot a,.connection-notes a {display:inline-flex;align-items:center;gap:.5rem}
+.map-key span i {width:1.55rem;border-top:2px solid var(--trace)}.map-key span .dashed {border-top-style:dashed}
+.map-key a {margin-left:auto;min-height:44px}
+.connection-notes {background:#f5f2e9;color:#292b25;padding:clamp(3.5rem,7vw,7rem) max(4.5%,calc((100% - 1560px)/2));display:grid;grid-template-columns:.8fr 1.3fr;gap:5vw}
+.notes-heading h2 {font-size:clamp(2.3rem,4.7vw,5rem);letter-spacing:-.04em;line-height:1.04}
+.notes-heading p {color:#70584f;font-size:.95rem;margin-top:1rem}
+.notes-index details {border-top:1px solid #c9c7bb}
+.notes-index details:last-child {border-bottom:1px solid #c9c7bb}
+.notes-index summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:.7rem;padding:1rem 0;min-height:48px}
+.notes-index summary::-webkit-details-marker {display:none}
+.notes-index summary::after {content:"";width:.5rem;height:.5rem;border:solid #84614b;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 .3rem}
+.notes-index details[open] summary::after {transform:rotate(225deg)}
+.notes-index summary span {font-size:clamp(1.04rem,1.65vw,1.55rem);font-weight:660;letter-spacing:-.03em}
+.notes-index summary small {margin-left:auto;color:#655b4d}
+.notes-index details>div {padding:.1rem 0 1.4rem;max-width:53ch;color:#4d4d43}
+.notes-index a {min-height:44px;color:#9e3820;font-weight:680}
+.field-foot {padding-block:1.4rem;display:flex;align-items:center;justify-content:space-between;font-size:.88rem}
+@media(min-width:1700px){.rig-link{width:232px}}
+@media(max-width:850px) and (min-width:681px){
+ .field-map{height:440px}.rig-link{width:20%}.rig-label{font-size:.73rem}.rig-screen{aspect-ratio:1.95}.rig-bar{font-size:.55rem}
+}
+@media(max-width:680px){
+ .field-heading{align-items:start;flex-direction:column;gap:.75rem}.field-intro{width:auto;max-width:39ch;font-size:.86rem}
+ .field-heading h1{font-size:clamp(3.25rem,14vw,5rem)}.field-heading>div>p{margin-top:.4rem}
+ .field-map{height:clamp(578px,149vw,780px);transform:none;perspective:none}.wide-lines{display:none}.phone-lines{display:block}
+ .pitch{inset:1% 0}.pitch i{top:42%;height:16%;width:29%}.pitch::before,.pitch::after{top:35%;bottom:35%;width:4%}
+ .rig-link{left:var(--mx);top:var(--my);width:41%}
+ .rig-label{font-size:clamp(.67rem,2.75vw,.91rem);padding:.36rem .31rem}.rig-screen{aspect-ratio:1.93}
+ .rig-bar{font-size:.58rem}
+ .file-port{left:18%;top:85.2%;font-size:.59rem;max-width:23%;text-align:center}
+ .rig-link:hover,.rig-link:focus-visible{transform:translate(-50%,-50%) scale(1.025)}
+ .map-key{gap:.7rem;font-size:.7rem}.map-key span,.map-key a{gap:.3rem}.map-key span i{width:1rem}
+ .connection-notes{grid-template-columns:1fr;gap:1.5rem}.notes-heading h2 br{display:none}.notes-heading p{margin-top:.45rem}.notes-index summary small{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){.field-map,.rig-link{transition:none}.field-map{transform:none}.rig-link:hover,.rig-link:focus-visible{transform:translate(-50%,-50%)}}
+
+.travel-signal {pointer-events:none;fill:none;stroke:#fff9d9;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-dasharray:4 96;opacity:0}
+.travel-signal.is-running {opacity:1;animation:field-delivery 1.9s linear infinite}
+@keyframes field-delivery {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.wire-caption {flex:1;max-width:70ch;font-size:.78rem;line-height:1.4;align-self:center}
+.map-key>span,.map-key>a {flex:none}
+@media(max-width:850px){.wire-caption {display:none}}
+@media(prefers-reduced-motion:reduce){.travel-signal.is-running{animation:none;opacity:0}}
+.route-tip {fill:none;stroke:var(--trace);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8px;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* ---------- Scroll scenes: /assets/studio/scroll-scenes.js supplies --p and the steps ---------- */
+/* scroll-scenes.js rewrites --p on each scene root every frame. Left inherited, that
+   restyles every cable, screen and caption below the root per frame, so on this page it
+   stops at the root. Values derived from it are numbers that only flow down when they
+   change, and field-motion.js hands the running progress (--q) to the few parts that
+   follow it continuously. */
+@property --p {syntax:"<number>";inherits:false;initial-value:0}
+@property --enter {syntax:"<number>";inherits:false;initial-value:1}
+@property --exit {syntax:"<number>";inherits:false;initial-value:0}
+@property --a {syntax:"<number>";inherits:true;initial-value:0}
+@property --out {syntax:"<number>";inherits:true;initial-value:0}
+@property --dim {syntax:"<number>";inherits:true;initial-value:0}
+@property --q {syntax:"<number>";inherits:true;initial-value:0}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.flow-draw,.flow-captions,.showcase-rail {display:none}
+.connection-notes {overflow-x:clip}
+.rig-label strong::before {content:"";display:inline-block;width:.42em;height:.42em;margin-right:.45em;border-radius:50%;background:#b9f36c;vertical-align:.12em;animation:lamp-beat 2.6s ease-in-out infinite}
+@keyframes lamp-beat {0%,100%{opacity:.45;transform:scale(.8)}45%{opacity:1;transform:scale(1.15)}}
+.travel-signal.is-streaming {opacity:.8;animation:field-delivery 2.6s linear infinite}
+/* While the page moves the drawn cables carry the motion; the signal resumes on rest. */
+.route-lines.is-moving .travel-signal.is-streaming {animation-play-state:paused}
+.travel-signal.is-running {opacity:1;animation-duration:1.9s}
+@media(prefers-reduced-motion:reduce){.travel-signal.is-streaming{animation:none;opacity:0}.rig-label strong::before{animation:none;opacity:1}}
+
+/* Seven products, one band each. Reads as a plain directory without motion. */
+.tone-plc,.showcase[data-step="0"] {--ground:#101d29;--letter:#eef6fa;--dim:#bacbd7;--signal:#a5e1ca}
+.tone-gateway,.showcase[data-step="1"] {--ground:#062e34;--letter:#effbf6;--dim:#bddee0;--signal:#adedd4}
+.tone-twin,.showcase[data-step="2"] {--ground:#e0e5d8;--letter:#152d25;--dim:#40574c;--signal:#275e42}
+.tone-oee,.showcase[data-step="3"] {--ground:#201e26;--letter:#fff3e5;--dim:#dccdc9;--signal:#f5cd83}
+.tone-data,.showcase[data-step="4"] {--ground:#dce9e7;--letter:#122f35;--dim:#3d5b5c;--signal:#15675e}
+.tone-asset,.showcase[data-step="5"] {--ground:#dfdce9;--letter:#252239;--dim:#534f63;--signal:#624f82}
+.tone-ai,.showcase[data-step="6"] {--ground:#152821;--letter:#f5fae9;--dim:#c1cfc0;--signal:#d4eb9f}
+.showcase {background:var(--field-dark);color:var(--letter)}
+.showcase-title {padding:clamp(2.4rem,5vw,4.5rem) max(4.5%,calc((100% - 1560px)/2)) clamp(1.3rem,2.6vw,2.4rem);font-size:clamp(2rem,4.2vw,4.2rem);letter-spacing:-.04em;line-height:1.08}
+.showcase-list {list-style:none;margin:0;padding:0}
+.showcase-item {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,6rem);align-items:center;padding:clamp(2.6rem,6vw,6rem) max(4.5%,calc((100% - 1560px)/2));background:var(--ground);color:var(--letter)}
+.showcase-no {color:var(--signal);font-size:.86rem;font-weight:650}
+.showcase-no b {font-variant-numeric:tabular-nums}
+.showcase-item h3 {margin-top:.8rem;font-size:clamp(2.1rem,4.7vw,5rem);font-weight:730;letter-spacing:-.045em;line-height:1.07}
+.showcase-item h3 small {display:block;margin-bottom:.75rem;color:var(--signal);font-size:clamp(1.02rem,1.5vw,1.45rem);font-weight:660;letter-spacing:-.02em;line-height:1.2}
+.showcase-item h3 span {display:block}
+.showcase-text {max-width:35ch;margin-top:1.15rem;color:var(--dim);font-size:clamp(.94rem,1.14vw,1.13rem);line-height:1.66}
+.showcase-link {display:inline-flex;align-items:center;gap:.7rem;min-height:44px;margin-top:1.4rem;padding:.62rem 1.12rem;border-radius:4px;background:var(--letter);color:var(--ground);font-size:.92rem;font-weight:680}
+.showcase-link svg {width:1em;height:1em;transition:transform .25s}
+.showcase-link:hover {text-decoration:none}.showcase-link:hover svg {transform:translate(2px,-2px)}
+.showcase-screen {min-width:0;perspective:1500px}
+.showcase-tilt {position:relative;transform-style:preserve-3d}
+.showcase-front {width:100%;border:5px solid #121a1b;border-radius:9px;background:#f3f4f2;box-shadow:0 32px 60px -26px #050e10a6}
+.showcase-inset {position:absolute;right:-2.5%;bottom:-9%;width:41%;border:3px solid #263633;border-radius:6px;background:#f3f4f2;box-shadow:0 22px 36px -18px #050e10b0}
+.tone-twin .showcase-front {border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 20px 18px #475c4238)}
+.tone-plc .showcase-front,.tone-oee .showcase-front {background:#152132}
+@media(max-width:680px){
+ .showcase-item {grid-template-columns:1fr;gap:1.6rem;padding-block:2.4rem 3.2rem}
+ .showcase-screen {order:-1;width:min(100%,30rem);margin-inline:auto}
+ .showcase-item h3 {font-size:clamp(1.9rem,8.6vw,2.7rem)}
+ .showcase-text {font-size:.92rem;margin-top:.8rem}.showcase-link {margin-top:1rem}
+}
+
+@media screen and (min-height:600px){
+ /* Hero: the title recedes, the field flattens, then the signal passes node by node. */
+ .scroll-scenes .field-hero {--a:clamp(0,calc(var(--p,0)*9),1);--out:clamp(0,calc((var(--p,0)*9 - 8)*1.7),1);--dim:calc(var(--a)*(1 - var(--out)))}
+ .scroll-scenes .field-stage {--zone:9.6rem}
+ .scroll-scenes .field-heading {transform-origin:0 0;transform:translate3d(0,calc(var(--a)*-2.6rem),0) scale(calc(1 - var(--a)*.32));opacity:calc(1 - var(--a)*1.7)}
+ .scroll-scenes .field-hero .atlas {transform-origin:50% 0;transform:translate3d(0,calc(var(--a)*var(--lift,0)*-1px),0) scale(calc(1 + var(--a)*(var(--fit,1) - 1)))}
+ .scroll-scenes .field-hero .field-map {--tilt:calc(8deg - var(--a)*5.5deg);transition:none;will-change:transform}
+ .scroll-scenes .field-hero .atlas,.scroll-scenes .field-heading {will-change:transform}
+ .scroll-scenes .field-hero .route-lines {will-change:transform}
+ .scroll-scenes .field-hero .trace,.scroll-scenes .field-hero .route-tip {opacity:calc(1 - var(--dim)*.74)}
+ .scroll-scenes .field-hero .field-map.is-tracing .trace.is-related {opacity:1}
+ .scroll-scenes .field-hero .flow-draw {
+  --t:clamp(0,calc((var(--q)*9 - var(--k) - .28)/.62),1);
+  display:block;fill:none;stroke:#fff8c4;stroke-width:3.2px;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;
+  opacity:calc(min(1,var(--t)*12)*(1 - var(--out)));
+  stroke-dasharray:calc(var(--len,3000)*1px);stroke-dashoffset:calc(var(--len,3000)*(1 - var(--t))*1px);
+ }
+ .scroll-scenes .field-hero .flow-ref {stroke-dasharray:5 5;stroke-dashoffset:0;stroke-linecap:butt;opacity:calc(var(--t)*(1 - var(--out)))}
+ .scroll-scenes .field-hero .rig-link {opacity:calc(1 - var(--dim)*.68);transition:opacity .35s ease,box-shadow .2s,transform .25s}
+ .scroll-scenes .field-hero .file-port {opacity:calc(1 - var(--dim)*.7);transition:opacity .35s ease}
+ .scroll-scenes .field-hero .rig-link.is-lit,.scroll-scenes .field-hero .file-port.is-lit {opacity:1}
+ .scroll-scenes .rig-link::after {content:"";position:absolute;inset:-7px;border:2px solid #fcff9f;border-radius:7px;opacity:0;pointer-events:none}
+ .scroll-scenes .rig-link.is-live {z-index:2}
+ .scroll-scenes .rig-link.is-live::after {animation:rig-ping 1.7s cubic-bezier(.2,.7,.3,1) infinite}
+ .scroll-scenes .rig-link.is-live .rig-label {background:#0e211b;color:#f5ffd5}
+ @keyframes rig-ping {0%{opacity:.95;transform:scale(.97)}70%,100%{opacity:0;transform:scale(1.13)}}
+ .scroll-scenes .flow-captions {display:grid;position:absolute;top:0;left:0;right:0;z-index:3;width:min(1560px,91%);height:var(--zone);margin-inline:auto;padding-bottom:.4rem;align-items:end;pointer-events:none}
+ .flow-caption {grid-area:1/1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:.5rem clamp(1.5rem,4vw,5rem);opacity:0;transform:translate3d(0,1.4rem,0);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+ .flow-caption.is-past {transform:translate3d(0,-1.4rem,0)}
+ .flow-caption.is-current {opacity:1;transform:none}
+ .flow-name {display:flex;flex-direction:column;gap:.25rem}
+ .flow-name small {font-size:.86rem;font-weight:650;color:#fadb85}
+ .flow-name small b {font-variant-numeric:tabular-nums}
+ .flow-name strong {font-size:clamp(2rem,4.4vw,4.3rem);font-weight:750;letter-spacing:-.04em;line-height:1}
+ .flow-text {max-width:56ch;justify-self:end;font-size:clamp(.92rem,1.2vw,1.14rem);line-height:1.6;padding-bottom:.25rem}
+ .flow-caption.flow-outro {grid-template-columns:1fr}.flow-outro .flow-text {justify-self:start;font-size:clamp(1.1rem,1.9vw,1.7rem);font-weight:620;letter-spacing:-.025em;line-height:1.4;max-width:40ch}
+
+ /* Stage: each product takes the whole viewport in its own colours. */
+ /* Each product paints its own ground on a layer promoted ahead of time, so a step change
+    never repaints the whole viewport. */
+ .scroll-scenes .showcase-stage {background:var(--ground);color:var(--letter)}
+ .scroll-scenes .showcase-title {position:absolute;top:clamp(1rem,3vh,2rem);left:max(4.5%,calc((100% - 1560px)/2));z-index:2;padding:0;font-size:.9rem;font-weight:680;letter-spacing:0;opacity:.8}
+ .scroll-scenes .showcase-list {display:grid;height:100%}
+ .scroll-scenes .showcase-item {--l:.5;grid-area:1/1;height:100%;padding-block:4.4rem 5.4rem;background:var(--ground);opacity:0;pointer-events:none;contain:layout paint;will-change:opacity}
+ /* The outgoing product cuts away at once while the incoming one builds in: a cross-fade of
+    two full-viewport layers under the line-by-line entrance was the main cost of this scene. */
+ .scroll-scenes .showcase-item.is-current {--l:clamp(0,calc(var(--q)*7 - var(--k)),1);opacity:1;pointer-events:auto}
+ .scroll-scenes .showcase-screen {will-change:transform}
+ .scroll-scenes .showcase-copy>*,.scroll-scenes .showcase-item h3>* {opacity:0;transform:translate3d(0,2.4rem,0);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+ .scroll-scenes .showcase-copy>h3 {opacity:1;transform:none}
+ .scroll-scenes .is-past .showcase-copy>*,.scroll-scenes .is-past h3>* {transform:translate3d(0,-2.4rem,0)}
+ .scroll-scenes .is-past .showcase-copy>h3 {transform:none}
+ .scroll-scenes .is-current .showcase-copy>*,.scroll-scenes .is-current h3>* {opacity:1;transform:none}
+ .scroll-scenes .is-current h3>small {transition-delay:.06s}
+ .scroll-scenes .is-current h3>span {transition-delay:.13s}
+ .scroll-scenes .is-current h3>span+span {transition-delay:.21s}
+ .scroll-scenes .is-current .showcase-text {transition-delay:.3s}
+ .scroll-scenes .is-current .showcase-link {transition-delay:.38s}
+ .scroll-scenes .showcase-screen {transform:translate3d(0,calc((.5 - var(--l))*9vh),0)}
+ .scroll-scenes .showcase-tilt {transform:translate3d(16vw,5vh,0) rotateY(-26deg) rotateX(7deg) scale(.84);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+ .scroll-scenes .is-past .showcase-tilt {transform:translate3d(-9vw,-7vh,0) rotateY(15deg) scale(.9)}
+ .scroll-scenes .is-current .showcase-tilt {transform:rotateY(calc((.5 - var(--l))*7deg))}
+ .scroll-scenes .showcase-inset {transform:translate3d(0,calc((.5 - var(--l))*7vh),60px)}
+ .scroll-scenes .showcase-rail {display:flex;position:absolute;left:max(4.5%,calc((100% - 1560px)/2));right:max(4.5%,calc((100% - 1560px)/2));bottom:clamp(1rem,3.2vh,2.2rem);margin:0;padding:.85rem 0 0;list-style:none;justify-content:space-between;font-size:.78rem;font-weight:620}
+ .scroll-scenes .showcase-rail::before,.scroll-scenes .showcase-rail::after {content:"";position:absolute;top:0;left:0;right:0;height:2px;background:currentColor;opacity:.22}
+ .scroll-scenes .showcase-rail::after {opacity:.9;transform-origin:0 50%;transform:scaleX(var(--q))}
+ .scroll-scenes .showcase-rail li {display:flex;align-items:center;gap:.4rem;opacity:.5;transition:opacity .3s}
+ .scroll-scenes .showcase-rail li i {width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid currentColor}
+ .scroll-scenes .showcase-rail li.is-past {opacity:.78}.scroll-scenes .showcase-rail li.is-past i {background:currentColor}
+ .scroll-scenes .showcase-rail li.is-current {opacity:1}
+ .scroll-scenes .showcase-rail li.is-current i {background:var(--signal);border-color:var(--signal);animation:lamp-beat 1.8s ease-in-out infinite}
+
+ /* Notes: rules draw under each row as the list arrives. */
+ .scroll-scenes .notes-index details {border-top-color:transparent;position:relative}
+ .scroll-scenes .notes-index details::before {content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#c9c7bb;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--reveal-order,0)*70ms + 120ms)}
+ .scroll-scenes .notes-index details.is-in::before {transform:scaleX(1)}
+}
+@media screen and (min-height:600px) and (max-width:680px){
+ .scroll-scenes .field-stage {--zone:10.4rem}
+ .flow-caption {grid-template-columns:1fr;gap:.35rem}
+ .flow-name {flex-direction:row;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+ .flow-name strong {font-size:clamp(1.5rem,7vw,2.1rem)}
+ .flow-text {justify-self:start;font-size:.84rem;line-height:1.5}
+ .flow-outro .flow-text {font-size:1.06rem}
+ .scroll-scenes .showcase-item {align-content:center;padding-block:3.4rem 4.6rem;gap:2.1rem}
+ .scroll-scenes .showcase-inset {bottom:-6%;width:38%}
+ .scroll-scenes .showcase-screen {width:min(88%,26rem)}
+ .scroll-scenes .showcase-item h3 {font-size:clamp(1.75rem,8vw,2.5rem)}
+ .scroll-scenes .showcase-text {font-size:.88rem;line-height:1.55}
+ .scroll-scenes .showcase-rail {font-size:0;gap:0}
+ .scroll-scenes .showcase-rail li.is-current {font-size:.74rem}
+}
+/* Short viewports keep the plain layout: nothing is pinned. */
+@media screen and (max-height:599.98px){
+ .scroll-scenes .field-hero.scene-pin,.scroll-scenes .showcase.scene-pin {height:auto}
+ .scroll-scenes .field-stage,.scroll-scenes .showcase-stage {position:static;height:auto;overflow:visible}
+}
+
+/* Ambient loops stop while their section is off screen (field-motion.js sets .is-away);
+   the section stays visible so its links keep their place in the tab order. */
+.is-away *,.is-away *::before,.is-away *::after {animation-play-state:paused!important}

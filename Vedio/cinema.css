@@ -1,0 +1,220 @@
+.cinema{--paper:#19131c;--ink:#f6ece6;--muted:#cbb8c6;--line:#4b3b49;--blue:#efb6ce;min-height:100vh;color:var(--ink);background:var(--paper)}
+.cinema .brand svg{color:#f3adca}.cinema .skip{background:#ffeaf7;color:#2b192b}
+.marquee{display:flex;justify-content:space-between;gap:15px;align-items:baseline;padding:clamp(35px,5.2vw,84px) 0 29px}
+.marquee h1{font-weight:640;font-size:clamp(55px,8.6vw,145px);line-height:.9;letter-spacing:-.071em}.marquee h1 em{font-family:Georgia,serif;font-weight:400;color:#f0b8d0}
+.channel{padding:10px 0;border-bottom:1px solid #a18294;font-size:14px;font-weight:580;white-space:nowrap}.channel span{margin-left:8px}
+.screening{display:grid;grid-template-columns:2.2fr 1fr;align-items:center;background:#2b202b;border-top:1px solid #56404f;border-bottom:1px solid #56404f;scroll-margin-top:16px}
+.projector{background:#0c0b0d;padding:clamp(9px,1.4vw,22px)}.screen{aspect-ratio:16/9;position:relative;overflow:hidden;background:repeating-linear-gradient(126deg,#573348 0,#573348 2px,#352236 3px,#352236 7px)}
+.screen iframe,.screen-poster,.screen-poster img,.still img{display:block;width:100%;height:100%;border:0}.screen-poster img,.still img{object-fit:cover;aspect-ratio:16/9}
+.screen-poster,.still{position:relative}.screen-poster img,.still img{position:absolute;top:50%;left:50%;width:100%;height:auto;min-height:100%;transform:translate(-50%,-50%);aspect-ratio:auto}
+.play,.mini-play{display:grid;place-items:center;color:#2d1c2a;background:#fff2e9;border-radius:50%;font-family:Arial,sans-serif}.play{position:absolute;top:50%;left:50%;width:68px;height:68px;transform:translate(-50%,-50%);padding-left:4px;font-size:23px;box-shadow:0 3px 24px #1b0c1a55}.screen-poster:hover .play{background:#f1b4d0}
+.feature-notes{padding:clamp(22px,3vw,50px)}.feature-notes>span,.reel-caption>span{font-size:13px;color:#eebcce}.feature-notes h2{font-size:clamp(30px,3.5vw,64px);line-height:1.07;letter-spacing:-.059em;word-break:keep-all;margin-top:12px}.feature-notes p{line-height:1.65;word-break:keep-all;margin:18px 0;color:var(--muted);font-size:15px}
+.program{padding:clamp(46px,6vw,96px) 0}.cinema .heading{align-items:end}.cinema .heading h2{font-size:clamp(32px,3.3vw,56px);letter-spacing:-.065em}.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:33px 20px}
+.still{overflow:hidden;aspect-ratio:16/9;background:repeating-linear-gradient(128deg,#523445 0,#523445 2px,#42283a 3px,#42283a 8px)}.still img{transition:scale .25s}.reel:hover h3,.reel[aria-current] h3{color:#f5b8cf}.mini-play{position:absolute;right:12px;bottom:12px;width:30px;height:30px;padding-left:2px;font-size:11px}
+.reel-caption{padding-top:12px}.reel-caption h3{font-weight:550;font-size:clamp(20px,2.1vw,36px);letter-spacing:-.045em;line-height:1.15;margin-top:4px}.cinema .foot{border-top:1px solid var(--line)}
+@media(max-width:830px){.screening{grid-template-columns:1.7fr 1fr}.feature-notes{padding:20px}.feature-notes p{margin:12px 0}.reels{gap:25px 16px}}
+@media(max-width:620px){.marquee{align-items:flex-start;flex-direction:column;gap:8px;padding-bottom:20px}.channel{font-size:13px}.screening{grid-template-columns:1fr}.feature-notes{padding:20px}.feature-notes p{margin:8px 0}.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.reel-caption h3{font-size:19px}.play{width:52px;height:52px;font-size:19px}}
+.cinema [hidden]{display:none!important}
+.feature-meta,.transport,.transport-buttons,.genre-controls,.motifs,.card-motifs{display:flex;align-items:center}
+.feature-meta{gap:10px;color:#edb7cf;font-size:.86rem}
+.feature-meta time,.duration{font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.feature-meta time{border-left:1px solid #755467;padding-left:10px;color:#ecdae3}
+.motifs,.card-motifs{list-style:none;padding:0;flex-wrap:wrap}
+.motifs{gap:4px 14px;margin:0 0 19px;color:#e7bccf;font-size:.85rem}
+.motifs li+li::before,.card-motifs li+li::before{content:"·";color:#b098a7;margin-right:11px}
+.transport{border-top:1px solid #644d5e;margin-top:20px;padding-top:14px;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.transport-status{font-size:.8rem;color:#cfb9c5;font-variant-numeric:tabular-nums}
+.transport-buttons,.genre-controls{gap:6px}.transport button,.genre-controls button{cursor:pointer;font:inherit;font-size:.85rem;font-weight:560;background:transparent;border:1px solid #79616e;color:#f9eef2;padding:7px 12px;min-height:40px;border-radius:2px}
+.transport button:hover,.genre-controls button:hover{background:#4b3444}
+.transport button:disabled{opacity:.45;cursor:default}
+.genre-controls{flex-wrap:wrap;margin:17px 0 23px}
+.genre-controls button[aria-pressed=true]{background:#ecc3d1;border-color:#ecc3d1;color:#2d1a26}
+.program .heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#program-count{font-size:.87rem;color:#d9c2cf;font-variant-numeric:tabular-nums}
+.still .duration{position:absolute;left:11px;bottom:11px;background:#160f18ed;color:#fff5fa;padding:3px 7px;font-size:.78rem;line-height:1.2}
+.reel-caption .film-note{font-size:.91rem;line-height:1.65;color:var(--muted);margin:9px 0 0;word-break:keep-all}
+.card-motifs{color:#d6b2c4;gap:3px 8px;font-size:.79rem;margin:7px 0 0}.card-motifs li+li::before{margin-right:8px}
+.reel{min-width:0}.reel[aria-current=true] .still{outline:2px solid #e5a9c3;outline-offset:2px}
+.reel:focus-visible{outline-offset:5px}
+.shutter{position:absolute;inset:0;z-index:1;pointer-events:none;background:#271624;transform-origin:top;animation:projector-open .27s cubic-bezier(.12,.75,.25,1) both}
+@keyframes projector-open{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@media(max-width:620px){.reel-caption .film-note{font-size:.84rem;line-height:1.55}.card-motifs{font-size:.73rem}.transport{margin-top:14px;padding-top:10px}.genre-controls{gap:4px;margin-top:12px}.genre-controls button{padding:6px 10px}.feature-notes h2{margin-top:7px}}
+@media(max-width:410px){.reels{grid-template-columns:1fr;gap:26px}.reel-caption{padding-top:9px}.reel-caption h3{font-size:1.45rem}.card-motifs{font-size:.79rem}.still .mini-play{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.cinema *,.cinema *::before,.cinema *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Layout pieces added for the scroll scenes. Without scripts, with reduced motion and in
+   print the page stays a plain document: marquee, screen with notes, a grid of six films. */
+.curtains,.beam,.cue,.strip-meter,.tail,.leader{display:none}
+.cinema .heading h2 span{font:inherit;color:inherit}
+.screen-poster,.still{isolation:isolate}
+.still .duration,.still .mini-play{z-index:3}
+.finale{border-top:1px solid var(--line);padding:clamp(64px,10vw,170px) 0 clamp(50px,7vw,110px);text-align:center}
+.end-title{font-weight:640;font-size:clamp(55px,12.5vw,220px);line-height:.92;letter-spacing:-.071em}
+.end-title span,.end-title em{display:inline-block}
+.end-title em{font-family:Georgia,serif;font-weight:400;color:#f0b8d0;padding-right:.09em}
+.end-channel{display:inline-block;margin-top:clamp(24px,3.2vw,52px);font-size:clamp(15px,1.35vw,21px)}
+
+/* Posters come alive under the pointer and under keyboard focus. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .still{transition:translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease}
+  .still::after,.screen-poster::before{content:"";position:absolute;inset:-25% -70%;z-index:2;pointer-events:none;
+    background:linear-gradient(105deg,#0000 43%,#fff2 48%,#ffeaf359 50%,#fff2 52%,#0000 57%);transform:translate3d(-75%,0,0)}
+  .reel:hover .still,.reel:focus-visible .still{translate:0 -6px;box-shadow:0 18px 44px #0009}
+  .reel:hover .still::after,.reel:focus-visible .still::after,.screen-poster:hover::before,.screen-poster:focus-visible::before{animation:light-sweep 1s cubic-bezier(.3,.1,.3,1)}
+  .reel:hover .still img,.reel:focus-visible .still img,.screen-poster:hover img,.screen-poster:focus-visible img{animation:ken-burns 7s ease-in-out infinite alternate}
+  .reel:hover .mini-play,.reel:focus-visible .mini-play{animation:play-pulse 1.4s ease-in-out infinite}
+  .play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #fff2e9;animation:play-ring 2.6s ease-out infinite}
+  .screen-poster:hover .play,.screen-poster:focus-visible .play{animation:play-pulse 1.4s ease-in-out infinite}
+  /* Fine grain and a slow lamp flicker over the waiting poster only, never over the player. */
+  .screen-poster::after{content:"";position:absolute;inset:-14%;z-index:1;pointer-events:none;opacity:.09;will-change:transform;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23g%29'/%3E%3C/svg%3E");
+    animation:grain-shift 1.4s steps(1) infinite}
+  .screen-poster img{animation:lamp-flicker 6.4s ease-in-out infinite}
+  @keyframes light-sweep{to{transform:translate3d(75%,0,0)}}
+  @keyframes ken-burns{from{scale:1.03;translate:0 0}to{scale:1.14;translate:-1.6% 1.1%}}
+  @keyframes play-pulse{50%{scale:1.14}}
+  @keyframes play-ring{from{scale:1;opacity:.7}70%,to{scale:1.75;opacity:0}}
+  @keyframes grain-shift{0%{transform:translate3d(0,0,0)}17%{transform:translate3d(-6%,4%,0)}34%{transform:translate3d(5%,-8%,0)}51%{transform:translate3d(-9%,-3%,0)}68%{transform:translate3d(8%,6%,0)}85%{transform:translate3d(-3%,9%,0)}}
+  @keyframes lamp-flicker{0%,41%,47%,100%{opacity:1}44%{opacity:.9}78%{opacity:.95}}
+}
+
+/* Curtain call: theatre.js sets html.curtain-call before the first frame (never with
+   reduced motion). The curtains part by themselves and are never in the way of a click. */
+html.curtain-call .curtains{display:block;position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
+html.curtain-call .curtains i{position:absolute;top:-2%;bottom:-2%;width:51%;
+  background:repeating-linear-gradient(90deg,#0000 0 2.6vw,#1a04104d 3.4vw,#0000 4.6vw,#ff9fc714 5.6vw,#0000 6.6vw),linear-gradient(180deg,#6a2145,#4a1531 55%,#2c0b1e);
+  box-shadow:inset 0 -40px 60px #1206107a;animation:curtain-left 1.15s cubic-bezier(.66,0,.2,1) .3s forwards}
+html.curtain-call .curtains i:first-child{left:0;transform-origin:0 50%}
+html.curtain-call .curtains i:last-child{right:0;transform-origin:100% 50%;animation-name:curtain-right}
+html.curtain-call .curtains::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 70% at 50% 0,#ffd9a84d,#0000 72%);animation:house-lights 1.05s ease-out forwards}
+html.curtain-call .curtains::after{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:max(44px,8vh);
+  background:radial-gradient(ellipse 60% 100% at 50% 0,#0000 62%,#e6b06a 64% 68%,#0000 70%) 0 100%/7vw 26px repeat-x,linear-gradient(180deg,#3c0f27,#5a1a3a);
+  box-shadow:0 12px 30px #0008;animation:valance-up .8s cubic-bezier(.6,0,.3,1) 1.15s forwards}
+html.curtain-call .marquee h1 .ch{display:inline-block;animation:letter-land .72s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:calc(.85s + var(--n,0) * 60ms)}
+html.curtain-call .marquee .channel{animation:rise-in .6s ease-out 1.5s both}
+html.curtain-call .screen{animation:lamp-on 1.15s linear .95s both}
+html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
+@keyframes curtain-left{to{transform:translate3d(-100%,0,0) scaleX(.55);visibility:hidden}}
+@keyframes curtain-right{to{transform:translate3d(100%,0,0) scaleX(.55);visibility:hidden}}
+@keyframes house-lights{to{opacity:0}}
+@keyframes valance-up{to{transform:translate3d(0,-115%,0);visibility:hidden}}
+@keyframes letter-land{from{opacity:0;transform:translate3d(0,.42em,0) rotate(7deg) scale(.9);filter:blur(8px)}}
+@keyframes rise-in{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes lamp-on{0%{opacity:0}28%{opacity:1}44%{opacity:.5}62%{opacity:1}}
+@keyframes beam-on{0%{opacity:0}30%{opacity:.9}46%{opacity:.25}}
+
+@media screen{
+  /* overflow: clip is not scrollable, so focus can never drag a pinned frame sideways.
+     .flat is set by theatre.js when a scene's content is taller than the window. */
+  .scroll-scenes .cinema .scene-pin:not(.flat) .scene-sticky{display:grid;grid-template-columns:minmax(0,1fr);overflow:clip}
+  .scroll-scenes .cinema .scene-pin.flat{height:auto}
+  .scroll-scenes .cinema .scene-pin.flat .scene-sticky{position:static;height:auto;overflow:visible}
+
+  /* Opening: a small framed picture under the marquee grows until it nearly fills the
+     window, then settles into place beside its notes. The settled state is untransformed. */
+  .scroll-scenes .premiere:not(.flat){
+    --grow:clamp(0,calc(var(--p,0) / .44),1);
+    --settle:clamp(0,calc((var(--p,0) - .5) / .28),1);
+    --notes:clamp(0,calc((var(--p,0) - .62) / .2),1);
+    --s0:.64;--s1:1.3;--shift:22.7%;--mid:0px}
+  .scroll-scenes .premiere:not(.flat) .scene-sticky{align-items:center}
+  .scroll-scenes .premiere:not(.flat) .marquee{position:absolute;z-index:3;top:0;left:0;right:0;width:min(100%,1740px);margin-inline:auto;padding-inline:var(--gutter);
+    transform:translate3d(0,calc(var(--grow) * -115%),0);opacity:calc(1 - var(--grow) * 1.5)}
+  .scroll-scenes .premiere:not(.flat) .screening{position:relative;z-index:1;background:none;border-color:#0000}
+  .scroll-scenes .premiere:not(.flat) .screening::before{content:"";position:absolute;inset:-1px 0;background:#2b202b;border-block:1px solid #56404f;opacity:var(--notes)}
+  .scroll-scenes .premiere:not(.flat) .projector{position:relative;z-index:2;will-change:transform;box-shadow:0 18px 40px #000a;
+    transform:translate3d(calc(var(--shift) * (1 - var(--settle))),calc((1 - var(--grow)) * var(--y0,calc((1 - var(--s0)) * 50%)) + var(--mid) * (var(--grow) - var(--settle))),0)
+      scale(calc(var(--s0) + (var(--s1) - var(--s0)) * var(--grow) - (var(--s1) - 1) * var(--settle)))}
+  .scroll-scenes .premiere:not(.flat) .feature-notes{position:relative;z-index:1;opacity:var(--notes);transform:translate3d(0,calc((1 - var(--notes)) * 3.2rem),0)}
+  .scroll-scenes .premiere:not(.flat) .beam{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;--from:222deg}
+  /* The beam fades on its own layers: opacity on their parent would add a full-screen render pass. */
+  .scroll-scenes .premiere:not(.flat) .beam::before{content:"";position:absolute;inset:0;will-change:opacity;opacity:calc(1 - var(--settle) * .5);
+    background:conic-gradient(from var(--from) at 103% -8%,#0000 0deg,#ffe9f21f 7deg,#fff1e43d 16deg,#ffe9f21f 25deg,#0000 32deg);
+}
+  .scroll-scenes .premiere:not(.flat) .dust{position:absolute;inset:-300px -360px 0 0;opacity:calc(.55 - var(--settle) * .27);will-change:transform,opacity;
+    background-image:radial-gradient(circle,#fff9 0 1.1px,#0000 1.8px),radial-gradient(circle,#ffe6f280 0 1.7px,#0000 2.5px),radial-gradient(circle,#fff6 0 .8px,#0000 1.4px);
+    background-size:180px 150px,360px 300px,120px 100px;background-position:0 0,70px 110px,45px 20px;animation:dust-drift 46s linear infinite}
+  .scroll-scenes .premiere:not(.flat) .cue{display:block;position:absolute;z-index:1;left:50%;bottom:calc(80px + 3svh);width:1px;height:46px;background:#a1829466;opacity:calc(1 - var(--grow) * 5)}
+  .scroll-scenes .premiere:not(.flat) .cue::after{content:"";position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:#f0b8d0;animation:cue-fall 2.2s cubic-bezier(.5,0,.4,1) infinite}
+  @keyframes beam-breathe{0%,100%{opacity:.82}37%{opacity:1}61%{opacity:.88}}
+  @keyframes dust-drift{to{transform:translate3d(-360px,300px,0)}}
+  @keyframes cue-fall{from{transform:translate3d(0,0,0);opacity:0}25%{opacity:1}to{transform:translate3d(0,42px,0);opacity:0}}
+
+  /* Programme: the six films travel as one strip of film; the frame at the centre is lit. */
+  .scroll-scenes .program:not(.flat){padding:0;--pp:clamp(0,calc((var(--p,0) - .06) / .88),1)}
+  .scroll-scenes .program:not(.flat) .scene-sticky{align-content:center}
+  .scroll-scenes .program:not(.flat) .program-fit{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.2svh,26px);padding-block:14px}
+  .scroll-scenes .program:not(.flat) .program-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px 28px}
+  .scroll-scenes .program:not(.flat) .heading,.scroll-scenes .program:not(.flat) .genre-controls{margin:0}
+  .scroll-scenes .program:not(.flat) .reels{
+    --frame:max(220px,min(44vw,calc((100svh - 25rem) * 1.6)));--band:clamp(18px,2.4vw,32px);
+    display:flex;gap:clamp(10px,1.2vw,18px);width:max-content;max-width:none;margin:0;position:relative;counter-reset:frame;
+    padding:var(--band) calc((var(--view,100vw) - var(--frame)) / 2) 0;will-change:transform;
+    transform:translate3d(calc(var(--pp) * var(--travel,0px) * -1 + (1 - var(--enter,1)) * 30vw),0,0)}
+  .scroll-scenes .program:not(.flat) .reels::before{content:"";position:absolute;left:-50vw;right:-50vw;top:0;height:calc(var(--frame) * .5625 + var(--band) * 2);
+    background:
+      linear-gradient(90deg,#0000 10px,#3a2a36 10px 24px,#0000 24px) 0 calc(var(--band) * .27)/34px calc(var(--band) * .46) repeat-x,
+      linear-gradient(90deg,#0000 10px,#3a2a36 10px 24px,#0000 24px) 0 calc(100% - var(--band) * .27)/34px calc(var(--band) * .46) repeat-x,
+      linear-gradient(#0b090c,#0b090c)}
+  .scroll-scenes .program:not(.flat) .reel{flex:0 0 var(--frame);position:relative;counter-increment:frame;
+    --d:calc(var(--pp) * var(--n1,0) - var(--i,0));
+    --near:clamp(-1,var(--d),1);
+    --f:clamp(0,calc(1 - max(var(--d),var(--d) * -1)),1)}
+  .scroll-scenes .program:not(.flat) .reel::before{content:counter(frame,decimal-leading-zero);position:absolute;z-index:2;left:4px;top:calc(var(--frame) * .5625 + var(--band) * .5);translate:0 -50%;
+    padding:2px 6px;background:#0b090c;color:#e8b072;font:700 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em}
+  .scroll-scenes .program:not(.flat) .still{z-index:1;will-change:transform;transform:scale(calc(1 + .08 * var(--f))) rotate(calc((1 - var(--f)) * var(--tilt,0deg)))}
+  .scroll-scenes .program:not(.flat) .still::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#110b13;will-change:opacity;opacity:calc((1 - var(--f)) * .6)}
+  .scroll-scenes .program:not(.flat) .still img{will-change:transform;transform:translate(calc(-50% + var(--near) * -4%),-50%) scale(1.12)}
+  /* An outline, not a box-shadow: a shadow on this scaling frame costs a full redraw every scroll frame. */
+  .scroll-scenes .program:not(.flat) .reel.is-centre:not([aria-current=true]) .still{outline:1px solid #f0b8d0b3;outline-offset:2px}
+  .scroll-scenes .program:not(.flat) .reel:focus-visible .still{outline:3px solid #695bee;outline-offset:3px}
+  .scroll-scenes .program:not(.flat) .reel-caption{padding-top:calc(var(--band) + 16px);will-change:transform,opacity;opacity:calc(.14 + .86 * var(--f));transform:translate3d(calc(var(--near) * -22px),calc((1 - var(--f)) * 12px),0)}
+  .scroll-scenes .program:not(.flat) .strip-meter{display:flex;align-items:center;gap:14px;color:#d9c2cf;font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em}
+  .scroll-scenes .program:not(.flat) .strip-meter i{flex:1;height:2px;overflow:hidden;background:#4b3b49}
+  .scroll-scenes .program:not(.flat) .strip-meter b{display:block;height:100%;background:#f0b8d0;transform-origin:0 50%;transform:scaleX(var(--pp))}
+
+  /* data-reveal="wipe": the element stays in place and its children are uncovered. (A
+     target clipped to nothing never intersects, so the clip sits on the children.) */
+  .scroll-scenes .cinema [data-reveal="wipe"]{opacity:1;transform:none}
+  .scroll-scenes .cinema [data-reveal="wipe"]>*{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease,filter .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+  .scroll-scenes .cinema [data-reveal="wipe"].is-in>*{clip-path:inset(0 -.1em 0 0)}
+  .scroll-scenes .cinema .end-title>span{clip-path:none;opacity:0;filter:blur(16px);transform:translate3d(0,.2em,0)}
+  .scroll-scenes .cinema .end-title.is-in>span{clip-path:none;opacity:1;filter:none;transform:none}
+  .scroll-scenes .cinema .end-title>em{transition-delay:.18s}
+
+  /* End of the reel: the tail of the strip runs out and the leader's hand follows the scroll. */
+  .scroll-scenes .finale{position:relative;overflow:clip;--e:clamp(0,calc(var(--enter,1) * 1.7),1)}
+  .scroll-scenes .finale .end-title{transform-origin:50% 100%;transform:scale(calc(.8 + .2 * var(--e)))}
+  .scroll-scenes .tail{display:block;position:absolute;top:clamp(18px,3vw,40px);left:-20%;width:140%;height:clamp(20px,2.6vw,34px);rotate:-1.6deg;
+    background:linear-gradient(90deg,#0000 10px,#3a2a36 10px 24px,#0000 24px) 0 50%/34px 46% repeat-x,linear-gradient(#0b090c,#0b090c);
+    transform:translate3d(calc((1 - var(--e)) * -46%),0,0)}
+  .scroll-scenes .leader{display:block;position:relative;width:clamp(84px,10vw,150px);aspect-ratio:1;margin:0 auto clamp(20px,3vw,44px);border-radius:50%;border:1px solid #a18294;
+    background:linear-gradient(#a1829466,#a1829466) 50% 0/1px 100% no-repeat,linear-gradient(#a1829466,#a1829466) 0 50%/100% 1px no-repeat;
+    box-shadow:inset 0 0 0 clamp(8px,1vw,14px) #19131c,inset 0 0 0 calc(clamp(8px,1vw,14px) + 1px) #a1829480}
+  .scroll-scenes .leader::before{content:"";position:absolute;left:50%;top:50%;width:50%;height:2px;margin-top:-1px;background:#f0b8d0;transform-origin:0 50%;transform:rotate(calc(-90deg + var(--e) * 360deg))}
+}
+@media screen and (max-width:1100px){
+  .scroll-scenes .program:not(.flat) .reels{--frame:max(220px,min(58vw,calc((100svh - 26rem) * 1.6)))}
+}
+@media screen and (max-width:830px){
+  .scroll-scenes .premiere:not(.flat){--shift:29.4%}
+}
+@media screen and (max-width:620px){
+  .scroll-scenes .premiere:not(.flat){--s0:.8;--s1:1.12;--shift:0%;--mid:17svh}
+  .scroll-scenes .premiere:not(.flat) .beam{--from:196deg}
+  .scroll-scenes .program:not(.flat) .reels{--frame:max(220px,min(78vw,calc((100svh - 27rem) * 1.6)))}
+  .scroll-scenes .program:not(.flat) .program-head{align-items:start;flex-direction:column}
+}
+@media print{
+  .curtains,.beam,.cue,.strip-meter,.tail,.leader{display:none!important}
+  .cinema{--paper:#fff;--ink:#111;--muted:#333;--line:#999;background:#fff;color:#111}
+  .cinema :is(.marquee h1 em,.end-title em,.feature-meta,.feature-meta time,.motifs,.card-motifs,.kind,.reel h3,#program-count,.transport-status){color:#222!important}
+  .screening{background:none}
+  .cinema button{color:#111!important;border-color:#777!important}
+}
+/* Frame budget: what the scroll changes sits on its own layer; loops pause off screen (theatre.js). */
+.cinema .is-away,.cinema .is-away *,.cinema .is-away::before,.cinema .is-away::after,.cinema .is-away *::before,.cinema .is-away *::after{animation-play-state:paused!important}
+@media screen{
+  .scroll-scenes .premiere:not(.flat) :is(.marquee,.cue,.feature-notes){will-change:transform,opacity}
+  .scroll-scenes .premiere:not(.flat) .screening::before{will-change:opacity}
+}

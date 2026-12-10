@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PLC Simulator · dubukimch</title>
+<meta name="description" content="가상 설비와 래더 로직으로 센서·모터의 상태 변화를 재현합니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+<link rel="stylesheet" href="/Industry/industry.css">
+<link rel="stylesheet" href="/Industry/workspaces.css">
+<script src="/Industry/workspaces.js" defer></script>
+<link rel="stylesheet" href="/Industry/product.css">
+<script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
+<a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
+</div></header><main id="main" class="product-work plc-product"><section class="product-launch launch-plc scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
+    <div class="product-pitch">
+      <h1 id="product-name" lang="en">PLC Simulator</h1>
+      <h2>가상 라인에서<br>먼저 돌려보세요.</h2>
+      <p>시작 버튼, 센서, 모터. 컨베이어의 신호가 래더 로직을 따라 바뀌는 순간을 살펴보세요.</p>
+      <div class="launch-actions"><a class="launch-cta" href="#instrument">컨베이어 체험<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="launch-tour" href="#workflow">사용 흐름 보기</a></div>
+    </div>
+    <div class="product-scene">
+      <svg class="product-schematic" viewBox="0 0 800 520" fill="none" aria-hidden="true"><path d="M0 248h72v-54h74v54h79v-98h67v98h175v-44h79v44h121v-82h70v82h107"/></svg>
+      <figure class="product-front"><img src="/Industry/media/plc-cell.webp" width="853" height="529" alt="가상 컨베이어의 센서·모터 위치와 운전 신호" decoding="async"><figcaption>컨베이어 운전</figcaption></figure>
+      <figure class="product-detail"><img src="/Industry/media/plc-ladder.webp" width="639" height="373" alt="운전 상태가 유지되는 래더 로직" decoding="async"><figcaption>자기 유지 회로</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+<nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
+<section class="product-role launch-plc scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>PLC가 만든 가상 운전 신호를 Gateway에서 수집하고, 읽기 전용 기록을 Assistant에서 조회합니다.</p>
+<div class="role-flow" data-in="0" data-out="2">
+<p class="role-self"><small>가상 생산 신호</small><strong lang="en">PLC Simulator</strong></p>
+<div class="role-side role-out"><h3>출력</h3><ul><li><a class="role-chip" href="/Industry/IIoT.Gateway.Solution/"><small>설비 태그 수집</small><strong lang="en">IIoT Gateway</strong></a></li><li><a class="role-chip" href="/Industry/industrial-ai-assistant/"><small>근거 기반 조회</small><strong lang="en">Industrial AI Assistant</strong></a></li></ul></div>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument plc-desk"><div class="wrap machine-console">
+ <div class="machine-top">
+<div class="panel-brand">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M4 19h10v7h7v-7h7 M4 13h24 M9 8v5m7-5v5m7-5v5"></path></svg><strong>PLC Simulator</strong>
+</div>
+<span class="lamp-caption"><i></i> 로컬 가상 셀</span>
+</div>
+ <div class="plc-head">
+<div>
+<h2 class="instrument-title">컨베이어 운전 패널</h2>
+<p>컨베이어 자동 제어</p>
+</div>
+<a class="trace-jump" href="#workflow">래더 동작 해설 <svg class="arrow down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
+</div>
+ <div class="plc-rig">
+<figure class="conveyor-feed"><img src="/Industry/media/plc-cell.webp" width="853" height="529" alt="가상 컨베이어와 광전 센서, 구동 모터의 배치" decoding="async" loading="eager"><figcaption>PLC Studio · 가상 제조 셀</figcaption></figure>
+ <section class="plc-controls"><h2>운전반</h2>
+<p>기동 입력을 넣고 떼어 모터의 자기 유지를 확인하세요.</p>
+<div class="lamp-line">
+<span data-lamp="input"><i></i>기동 입력</span><span data-lamp="motor"><i></i>모터 출력</span><span data-lamp="trip"><i></i>비상 입력</span>
+</div>
+ <div class="belt" aria-hidden="true">
+<b></b><i></i>
+</div>
+<div class="plc-buttons onlyjs">
+<button type="button" data-action="start">기동 누르기</button><button type="button" data-action="release">기동 떼기</button><button type="button" data-action="trip">비상 정지</button><button type="button" data-action="clear">비상 해제</button>
+</div>
+<output class="plc-status" aria-live="polite">대기 · 모터가 정지해 있습니다.</output>
+ <noscript><p>기동 → 입력 해제 뒤에도 운전 유지 → 비상 정지 → 해제 후 정지 유지.</p></noscript></section>
+</div>
+</div></section><div class="wrap">
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">컨베이어의 한 사이클</h2>
+<p data-reveal>기동 버튼에서 모터까지, 같은 동작을 세 가지 화면으로 추적합니다.</p>
+</div>
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
+<div class="study-board" aria-label="선택한 단계의 해설 화면">
+<nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 설비 셀</a><a href="#chapter-2" data-step-link="1"><b>02</b> 래더 스캔</a><a href="#chapter-3" data-step-link="2"><b>03</b> 태그 관측</a></nav><div class="study-plates">
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/plc-cell.webp" width="853" height="529" alt="가상 컨베이어의 센서, 모터와 표시등" decoding="async" loading="lazy"><figcaption><span>가상 컨베이어의 센서, 모터와 표시등</span><a href="/Industry/media/plc-cell.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/plc-ladder.webp" width="639" height="373" alt="자기 유지 접점과 컨베이어 출력 코일" decoding="async" loading="lazy"><figcaption><span>자기 유지 접점과 컨베이어 출력 코일</span><a href="/Industry/media/plc-ladder.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/plc-tags.webp" width="614" height="346" alt="모의 센서 값, GOOD 품질, 관측 시각" decoding="async" loading="lazy"><figcaption><span>모의 센서 값, GOOD 품질, 관측 시각</span><a href="/Industry/media/plc-tags.webp">화면 확대</a></figcaption></figure>
+</div>
+<div class="study-meter" aria-hidden="true"><i></i></div>
+</div>
+<div class="study-copy">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
+<span>01</span>설비 셀</div>
+<h3>시작 버튼에서 운전 신호까지</h3>
+<p>가상 셀의 입력은 버튼·센서이고 출력은 모터·밸브·표시등입니다. 화면에서 상자의 위치와 센서 상태를 동시에 보며 어떤 신호가 먼저 바뀌어야 하는지 정합니다.</p>
+<dl>
+<dt>관찰할 대상</dt>
+<dd>기동 입력 → 모터·컨베이어 출력</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/plc-cell.webp" width="853" height="529" alt="가상 컨베이어의 센서, 모터와 표시등" decoding="async" loading="lazy"><figcaption><span>가상 컨베이어의 센서, 모터와 표시등</span><a href="/Industry/media/plc-cell.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
+<span>02</span>래더 스캔</div>
+<h3>버튼에서 손을 떼어도 움직이는 이유</h3>
+<p>한 번의 스캔이 위쪽 런부터 조건을 평가합니다. 예제의 병렬 자기 유지 접점이 모터를 계속 켭니다. 정지 조건이 성립하면 유지 경로도 함께 끊깁니다.</p>
+<dl>
+<dt>핵심 조건</dt>
+<dd>기동 또는 유지 접점이 연결되고 정지 조건이 해제된 상태</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/plc-ladder.webp" width="639" height="373" alt="자기 유지 접점과 컨베이어 출력 코일" decoding="async" loading="lazy"><figcaption><span>자기 유지 접점과 컨베이어 출력 코일</span><a href="/Industry/media/plc-ladder.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
+<span>03</span>태그 관측</div>
+<h3>출력 값과 신호 품질을 따로 읽기</h3>
+<p>모니터에서는 값 옆의 품질과 마지막 관측 시각을 함께 봅니다. 수치는 같은데 시각이 갱신되지 않는 경우와 새로 수집한 같은 값을 구분할 수 있습니다.</p>
+<dl>
+<dt>판독 기준</dt>
+<dd>숫자 · 품질 · 관측 시각</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/plc-tags.webp" width="614" height="346" alt="모의 센서 값, GOOD 품질, 관측 시각" decoding="async" loading="lazy"><figcaption><span>모의 센서 값, GOOD 품질, 관측 시각</span><a href="/Industry/media/plc-tags.webp">화면 확대</a></figcaption></figure></div></article>
+</div>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">래더 실행기의 판정표</h2>
+<table>
+<thead><tr>
+<th>구분</th>
+<th>관찰 조건</th>
+<th>판정과 동작</th>
+</tr></thead>
+<tbody>
+<tr data-reveal>
+<th scope="row">병렬 접점</th>
+<td>기동 후 버튼을 뗍니다.</td>
+<td>유지 접점이 닫혀 모터 출력은 계속 켜집니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">타이머</th>
+<td>광전 센서가 1초 미만 켜졌다 꺼집니다.</td>
+<td>예제 타이머가 완료되지 않아 밸브는 열리지 않습니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">타이머 완료</th>
+<td>100ms 스캔 열 번 동안 센서 입력을 유지합니다.</td>
+<td>1초에 도달하면 타이머와 밸브 출력이 켜집니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">비상 복귀</th>
+<td>기동 버튼을 뗀 상태에서 비상 입력을 켰다가 해제합니다.</td>
+<td>유지 회로가 끊겼으므로 새 기동 입력 전까지 정지합니다.</td>
+</tr>
+</tbody>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
+<div>
+<div data-reveal>
+<h3>동작 확인</h3>
+<p>래더 예제에 기동 입력을 넣고 해제한 뒤 모터 유지, 비상 입력에 따른 출력 해제, 비상 해제 뒤 정지 유지를 확인했습니다.</p>
+</div>
+<div data-reveal>
+<h3>검증 결과</h3>
+<p>2026.12.08 로컬 Release 실행본의 래더·매핑·시나리오·호스트 검사 <span data-count-to="35">35</span>개를 다시 실행해 모두 통과했습니다.</p>
+</div>
+<div data-reveal>
+<h3>적용 범위</h3>
+<p>이 페이지의 버튼은 가상 셀의 교육용 입력입니다. 실장비의 안전회로 시험은 별도 환경에서 수행합니다.</p>
+</div>
+</div></section>
+</div>
+<nav class="adjacent launch-gateway" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/IIoT.Gateway.Solution/"><span class="next-copy"><small>다음 제품 · 설비 태그 수집</small><strong lang="en">IIoT Gateway</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/gateway-channel.webp" width="640" height="296" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
+<a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
+</div></footer>
+</body>
+</html>

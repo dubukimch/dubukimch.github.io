@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>DataNexus Analytics · dubukimch</title>
+<meta name="description" content="파일·DB·스트림을 탐색하고 관찰한 내용을 템플릿 보고서로 정리합니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+<link rel="stylesheet" href="/Industry/industry.css">
+<link rel="stylesheet" href="/Industry/workspaces.css">
+<script src="/Industry/workspaces.js" defer></script>
+<link rel="stylesheet" href="/Industry/product.css">
+<script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
+<a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
+</div></header><main id="main" class="product-work data-product"><section class="product-launch launch-data scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
+    <div class="product-pitch">
+      <h1 id="product-name" lang="en">DataNexus Analytics</h1>
+      <h2>한 줄의 관측에서<br>한 편의 보고서로.</h2>
+      <p>파일과 스트림을 열어 시간별 변화를 찾으세요. 분석 과정에서 고른 수치와 관찰을 보고서에 담습니다.</p>
+      <div class="launch-actions"><a class="launch-cta" href="#instrument">관측 데이터 체험<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="launch-tour" href="#workflow">사용 흐름 보기</a></div>
+    </div>
+    <div class="product-scene">
+      <svg class="product-schematic" viewBox="0 0 800 520" fill="none" aria-hidden="true"><path d="M30 415h765M30 325h765M30 235h765M30 145h765M70 355l116-60 64 14 98-125 65 62 91-46 71 33 113-121"/></svg>
+      <figure class="product-front"><img src="/Industry/media/data-observe.webp" width="640" height="397" alt="스트림 상태와 도착 메시지 및 시계열 추이를 보여주는 대시보드" decoding="async"><figcaption>스트림 관찰</figcaption></figure>
+      <figure class="product-detail"><img src="/Industry/media/data-grid.webp" width="952" height="312" alt="온도 관측값을 정리한 분석 그리드" decoding="async"><figcaption>분석 그리드</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+<nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
+<section class="product-role launch-data scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>CSV·DB·스트림을 직접 탐색해 보고서를 만듭니다. Assistant는 선택한 DataNexus 커넥터로 이력과 데이터 카탈로그를 읽을 수 있습니다.</p>
+<div class="role-flow" data-in="1" data-out="1">
+<div class="role-side role-in"><h3>입력</h3><ul><li><span class="role-chip"><small>입력 자료</small><strong>파일 · DB · 스트림</strong></span></li></ul></div>
+<p class="role-self"><small>데이터 탐색·보고서</small><strong lang="en">DataNexus Analytics</strong></p>
+<div class="role-side role-out"><h3>출력</h3><ul><li><a class="role-chip" href="/Industry/industrial-ai-assistant/"><small>근거 기반 조회</small><strong lang="en">Industrial AI Assistant</strong></a></li></ul></div>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument data-desk"><div class="wrap">
+<div class="data-top">
+<div class="panel-brand">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M5 6h22v20H5z M5 12h22 M12 12v14 M15 21l3-4 3 2 3-4"></path></svg><strong>DataNexus Analytics</strong>
+</div>
+<span>분석 그리드 / 교육용 예제</span>
+</div>
+<div class="notebook">
+<aside class="data-index"><h2>작업공간</h2>
+<a href="#data-grid">분석 그리드</a><a href="#workflow">데이터 탐색</a><a href="#evidence">검증 기록</a></aside><div class="data-sheet">
+<h2 class="instrument-title">시계열 관측 노트</h2>
+<p>파일·DB·실시간 스트림을 출처와 함께 탐색하는 분석 작업공간</p>
+<section id="data-grid"><h2>온도 관측 보고서</h2>
+<div class="data-records">
+<table>
+<caption>실습 파일의 세 관측값</caption>
+<thead><tr>
+<th>시각</th>
+<th>온도</th>
+<th>직전 차이</th>
+<th>방향</th>
+</tr></thead>
+<tbody>
+<tr data-reveal>
+<th scope="row">09:00</th>
+<td><span data-count-to="72.5" data-count-decimals="2">72.50</span></td>
+<td>—</td>
+<td>첫 관측</td>
+</tr>
+<tr data-reveal>
+<th scope="row">09:01</th>
+<td><span data-count-to="74.1" data-count-decimals="2">74.10</span></td>
+<td>+1.60</td>
+<td>상승</td>
+</tr>
+<tr data-reveal>
+<th scope="row">09:02</th>
+<td><span data-count-to="73.2" data-count-decimals="2">73.20</span></td>
+<td>−0.90</td>
+<td>하락</td>
+</tr>
+</tbody>
+</table>
+<div class="data-plot">
+<svg role="img" aria-label="온도가 72.5에서 74.1까지 올랐다가 73.2로 낮아지는 예제 추이" viewBox="0 0 250 92"><path class="plot-grid" d="M8 20h234M8 47h234M8 75h234"></path><path class="trend-line" d="m12 75 112-53 112 30"></path><g class="dots"><circle cx="12" cy="75" r="5"></circle><circle cx="124" cy="22" r="5"></circle><circle cx="236" cy="52" r="5"></circle></g></svg><label class="onlyjs" for="obs">관측 시각 <select id="obs"><option>09:00</option>
+<option>09:01</option>
+<option>09:02</option></select></label><output id="obs-text" aria-live="polite">09:00 · 첫 관측 72.50</output>
+</div>
+</div></section>
+</div>
+</div>
+</div></section><div class="wrap">
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">원본 행에서 보고서까지</h2>
+<p data-reveal>교육용 시계열 파일의 행을 고르고, 실시간 관측과 보고서가 어떻게 다른지 비교합니다.</p>
+</div>
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
+<div class="study-board" aria-label="선택한 단계의 해설 화면">
+<nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 데이터 그리드</a><a href="#chapter-2" data-step-link="1"><b>02</b> 스트림</a><a href="#chapter-3" data-step-link="2"><b>03</b> 보고서</a></nav><div class="study-plates">
+<figure class="study-shot" data-step-item="0"><img src="/Industry/media/data-grid.webp" width="952" height="312" alt="세 시각의 온도 관측값을 보여주는 분석 그리드" decoding="async" loading="lazy"><figcaption><span>세 시각의 온도 관측값을 보여주는 분석 그리드</span><a href="/Industry/media/data-grid.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="1"><img src="/Industry/media/data-observe.webp" width="640" height="397" alt="데모 스트림의 상태·도착 로그·시각별 추이" decoding="async" loading="lazy"><figcaption><span>데모 스트림의 상태·도착 로그·시각별 추이</span><a href="/Industry/media/data-observe.webp">화면 확대</a></figcaption></figure><figure class="study-shot" data-step-item="2"><img src="/Industry/media/data-report.webp" width="495" height="181" alt="보고서 제목과 Markdown 미리보기" decoding="async" loading="lazy"><figcaption><span>보고서 제목과 Markdown 미리보기</span><a href="/Industry/media/data-report.webp">화면 확대</a></figcaption></figure>
+</div>
+<div class="study-meter" aria-hidden="true"><i></i></div>
+</div>
+<div class="study-copy">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
+<span>01</span>데이터 그리드</div>
+<h3>파일의 행을 지표로 좁힙니다</h3>
+<p>교육용 파일을 열고 지표 이름으로 필터링하면 동일한 온도 지표 세 건을 시간순으로 읽을 수 있습니다. 정렬·필터를 바꿔도 업로드 원본의 행은 유지됩니다.</p>
+<dl>
+<dt>예제 값</dt>
+<dd>09:00 72.50 · 09:01 74.10 · 09:02 73.20</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/data-grid.webp" width="952" height="312" alt="세 시각의 온도 관측값을 보여주는 분석 그리드" decoding="async" loading="lazy"><figcaption><span>세 시각의 온도 관측값을 보여주는 분석 그리드</span><a href="/Industry/media/data-grid.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
+<span>02</span>스트림</div>
+<h3>고정된 행과 들어오는 메시지를 구분합니다</h3>
+<p>파일 그리드는 고정된 입력을 다시 탐색하기에 적합합니다. 스트림 관측은 어떤 소스에서 언제 메시지가 도착했는지, 로그와 추이에 집중합니다.</p>
+<dl>
+<dt>판독 기준</dt>
+<dd>소스 · 관측 시각 · 메시지 상태</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/data-observe.webp" width="640" height="397" alt="데모 스트림의 상태·도착 로그·시각별 추이" decoding="async" loading="lazy"><figcaption><span>데모 스트림의 상태·도착 로그·시각별 추이</span><a href="/Industry/media/data-observe.webp">화면 확대</a></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
+<span>03</span>보고서</div>
+<h3>분석 요약을 검토 가능한 문서로 남깁니다</h3>
+<p>입력한 분석 요약을 로컬 템플릿으로 조립합니다. 미리보기에서 표와 목록을 확인한 뒤 Markdown으로 복사하거나 저장합니다.</p>
+<dl>
+<dt>작업 결과</dt>
+<dd>원본 출처가 남는 템플릿 보고서</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><img src="/Industry/media/data-report.webp" width="495" height="181" alt="보고서 제목과 Markdown 미리보기" decoding="async" loading="lazy"><figcaption><span>보고서 제목과 Markdown 미리보기</span><a href="/Industry/media/data-report.webp">화면 확대</a></figcaption></figure></div></article>
+</div>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">분석 그리드의 데이터 처리 기준</h2>
+<table>
+<thead><tr>
+<th>구분</th>
+<th>관찰 조건</th>
+<th>판정과 동작</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">차트 결측</th>
+<td>숫자 칸이 비었거나 유한한 수가 아닙니다.</td>
+<td>그래프에 공백을 남기고 원본 행과 다른 계열의 위치를 유지합니다.</td>
+</tr>
+<tr>
+<th scope="row">열 정규화</th>
+<td>JSON 행 사이에서 같은 필드의 대소문자만 다릅니다.</td>
+<td>여러 행을 한 열로 정리합니다. 한 객체 안에 중복 키가 있으면 모호한 입력으로 처리합니다.</td>
+</tr>
+<tr>
+<th scope="row">표시 형식</th>
+<td>열을 필터링하고 결과를 CSV로 내보냅니다.</td>
+<td>숫자 형식과 따옴표를 일관되게 처리합니다.</td>
+</tr>
+<tr>
+<th scope="row">파일 조회</th>
+<td>잘못 입력한 경로로 기존 데이터베이스를 찾습니다.</td>
+<td>빈 데이터베이스를 새로 만든 뒤 성공으로 표시하지 않습니다.</td>
+</tr>
+</tbody>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
+<div>
+<div data-reveal>
+<h3>설계 결정</h3>
+<p>기존 데이터를 탐색하고 요약하는 읽기 전용 작업공간입니다. 외부 생성 모델 대신 입력 내용을 보존하는 보고서 템플릿을 씁니다.</p>
+</div>
+<div data-reveal>
+<h3>검증 기록</h3>
+<p>2026.11 갱신에서 줄바꿈 형식이 다른 Markdown의 표와 목록 미리보기를 수정했습니다. 재처리된 메시지의 이중 집계와 빈 OEE 구간이 이전 결과로 보이는 경우도 회귀 검증했습니다.</p>
+</div>
+<div data-reveal>
+<h3>해석 범위</h3>
+<p>합성 스트림은 데이터 출처로 명시합니다. 수집이 멈춘 외부 소스의 값을 현재 실측값으로 대체하지 않습니다.</p>
+</div>
+</div></section>
+</div>
+<nav class="adjacent launch-asset" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/Industrial.AssetHub/"><span class="next-copy"><small>다음 제품 · 자산 의미 모델</small><strong lang="en">Industrial AssetHub</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/asset-studio.webp" width="1158" height="695" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
+<a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
+</div></footer>
+</body>
+</html>

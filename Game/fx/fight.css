@@ -1,0 +1,100 @@
+/* Dokebi Punch: impact. Letters slam in, two guardians clash, hits shake the screen. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ----- entry: plays once at load; every keyframe ends in the resting layout ----- */
+  html:not(.intro-done) .theme-fight .fighter-backdrop { animation: fight-lights 1.3s cubic-bezier(.2,.7,.2,1) backwards; }
+  html:not(.intro-done) .theme-fight .arcade-letters { animation: fight-dash .5s cubic-bezier(.15,.85,.25,1) .1s backwards; }
+  html:not(.intro-done) .theme-fight .arcade-letters b { animation: fight-slam .42s cubic-bezier(.3,0,.2,1) .46s backwards; }
+  html:not(.intro-done) .theme-fight .opening-wrap { animation: fight-quake .4s linear .82s; }
+  html:not(.intro-done) .theme-fight .fighter-opening::after { animation: fight-flash .5s ease-out .82s; }
+  html:not(.intro-done) .theme-fight .selection-window { animation: fight-wipe .7s cubic-bezier(.7,0,.2,1) .3s backwards; }
+  html:not(.intro-done) .theme-fight .selection-window .opening-image { animation: fight-zoom 1.2s cubic-bezier(.2,.7,.2,1) .3s backwards; }
+  html:not(.intro-done) .theme-fight .fighter-intro > :where(.back-link,.opening-meta,h1,.opening-hook,.opening-cta,.manual-shortcut),
+  html:not(.intro-done) .theme-fight .fighter-select > p,
+  html:not(.intro-done) .theme-fight .banner-picks button { animation: fight-rise .55s cubic-bezier(.2,.7,.2,1) backwards; }
+  html:not(.intro-done) .theme-fight .fighter-intro > .back-link { animation-delay: .05s; }
+  html:not(.intro-done) .theme-fight .fighter-intro > .opening-meta { animation-delay: .15s; }
+  html:not(.intro-done) .theme-fight .fighter-intro > h1 { animation-delay: .95s; }
+  html:not(.intro-done) .theme-fight .fighter-intro > .opening-hook { animation-delay: 1.05s; }
+  html:not(.intro-done) .theme-fight .fighter-intro > .opening-cta { animation-delay: 1.15s; }
+  html:not(.intro-done) .theme-fight .fighter-intro > .manual-shortcut { animation-delay: 1.22s; }
+  html:not(.intro-done) .theme-fight .fighter-select > p { animation-delay: 1s; }
+  html:not(.intro-done) .theme-fight .banner-picks button { animation-delay: 1.1s; }
+  html:not(.intro-done) .theme-fight .banner-picks button:nth-child(2) { animation-delay: 1.16s; }
+  html:not(.intro-done) .theme-fight .banner-picks button:nth-child(3) { animation-delay: 1.22s; }
+  html:not(.intro-done) .theme-fight .banner-picks button:nth-child(4) { animation-delay: 1.28s; }
+  html:not(.intro-done) .theme-fight .banner-picks button:nth-child(5) { animation-delay: 1.34s; }
+  @keyframes fight-lights { from { filter: brightness(.15) saturate(.4); scale: 1.16; } }
+  @keyframes fight-dash { from { opacity: 0; translate: -22vw 0; } }
+  @keyframes fight-slam { from { opacity: 0; scale: 2.6; filter: blur(6px); } }
+  @keyframes fight-quake { 0%,100% { translate: 0 0; } 15% { translate: -9px 5px; } 35% { translate: 8px -6px; } 55% { translate: -5px 3px; } 75% { translate: 3px -2px; } }
+  @keyframes fight-flash { 0% { opacity: .6; } 100% { opacity: 0; } }
+  @keyframes fight-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes fight-zoom { from { scale: 1.3; } }
+  @keyframes fight-rise { from { opacity: 0; translate: 0 18px; } }
+}
+
+.theme-fight .arcade-letters b { position: relative; display: inline-block; transform-origin: 20% 60%; }
+.theme-fight .arcade-letters b::after { content: "PUNCH"; position: absolute; inset: 0; color: transparent; text-shadow: 0 0 26px #d6fc74a6,0 0 3px #d6fc74; opacity: 0; pointer-events: none; }
+.theme-fight .fighter-opening::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(60% 70% at 32% 46%,#fffbe0,#d6fc7400 70%); }
+
+@media screen {
+  /* ----- ambient: the portrait breathes, the logotype glows ----- */
+  .motion-on .theme-fight .selection-window .opening-image { animation: fight-breathe 4.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .motion-on .theme-fight .selection-window .opening-image.switched { animation: fight-pick .42s cubic-bezier(.2,.8,.2,1) both,fight-breathe 4.6s ease-in-out .42s infinite alternate; }
+  .motion-on.intro-done .theme-fight .arcade-letters b::after { animation: fight-glow 2.8s ease-in-out infinite alternate; will-change: opacity; }
+  @keyframes fight-breathe { to { transform: scale(1.028) translateY(-3px); } }
+  @keyframes fight-pick { from { transform: translateX(9%) scale(1.14); filter: brightness(2.1); } }
+  @keyframes fight-glow { to { opacity: 1; } }
+
+  /* ----- hero exit: the arena pushes in while the two halves part ----- */
+  /* The arena stays put (a moving layer this size re-rasters); the two halves of the hero part over it. */
+  .scroll-scenes .theme-fight .fighter-backdrop { transform: scale(1.04); }
+  .scroll-scenes .theme-fight .fighter-intro.hero-out { transform: translate3d(calc(var(--out,0) * -14vw),calc(var(--out,0) * -6vh),0) skewX(calc(var(--out,0) * -8deg)); }
+  .scroll-scenes .theme-fight .fighter-select { transform: translate3d(calc(var(--out,0) * 14vw),calc(var(--out,0) * -3vh),0) rotate(calc(var(--out,0) * 5deg)); opacity: calc(1 - var(--out,0) * 1.3); }
+
+  /* ----- statement: two guardians rush in from the sides and collide ----- */
+  .scroll-scenes .theme-fight .statement { --grow-from: .2; --grow-len: .3; --title-from: .5; --lead-from: .68; --specs-from: .78;
+    --c: clamp(0,calc(var(--p,0) / .15),1); --d: clamp(0,calc((var(--p,0) - .21) / .13),1); }
+  .scroll-scenes .theme-fight .statement-visual { --dim: .65; }
+  .scroll-scenes .theme-fight .clash { position: absolute; top: 50%; width: min(40vw,74vh); aspect-ratio: 520 / 440; overflow: hidden; margin-top: calc(min(40vw,74vh) * -.423); border: 3px solid #f6f3fa; opacity: calc(1 - var(--d) * 1.2); will-change: transform; }
+  .scroll-scenes .theme-fight .clash img { width: 100%; height: 100%; object-fit: cover; }
+  .scroll-scenes .theme-fight .clash-left { right: 50%; clip-path: polygon(0 0,100% 0,84% 100%,0 100%); transform: translate3d(calc((1 - var(--c)) * -62vw - var(--d) * 42vw + 4%),0,0) rotate(calc(var(--d) * -8deg)); }
+  .scroll-scenes .theme-fight .clash-right { left: 50%; clip-path: polygon(16% 0,100% 0,100% 100%,0 100%); transform: translate3d(calc((1 - var(--c)) * 62vw + var(--d) * 42vw - 4%),0,0) rotate(calc(var(--d) * 8deg)); }
+  .scroll-scenes .theme-fight .clash-right img { transform: scaleX(-1); }
+  /* Drawn lines on their own layer: a masked conic gradient would cost a mask pass every frame. */
+  .scroll-scenes .theme-fight .clash-burst { position: absolute; left: 50%; top: 50%; width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; overflow: visible;
+    --b: clamp(0,calc(1 - max(var(--p,0) - .18,.18 - var(--p,0)) / .055),1);
+    opacity: var(--b); transform: scale(calc(.35 + var(--b) * .75)) rotate(calc(var(--p,0) * 90deg)); }
+  .theme-fight .clash-burst line { stroke-width: .55; }
+  .theme-fight .clash-burst line.b { stroke-width: 1.1; }
+  @media (max-width: 680px) {
+    .scroll-scenes .theme-fight .clash { width: 58vw; margin-top: -24.5vw; }
+  }
+  .motion-on .theme-fight .statement .scene-sticky.is-hit { animation: fight-quake .4s linear; }
+  .scroll-scenes .theme-fight .statement-copy h2 .w { font-style: italic; }
+  .scroll-scenes .theme-fight .statement-copy h2 .w:last-child { color: var(--accent); }
+
+  /* ----- guide: every new step lands like a hit ----- */
+  .motion-on .theme-fight .manual-deck.is-hit { animation: fight-quake .34s linear; }
+  .scroll-scenes .theme-fight .manual-panel figure::after { content: ""; position: absolute; inset: -20% 0; pointer-events: none; background: linear-gradient(105deg,#0000 42%,#fffde8 48%,#d6fc74 50%,#0000 56%); transform: translateX(-120%); opacity: 0; }
+  .motion-on .theme-fight .manual-deck.is-hit .manual-panel.is-current figure::after { animation: fight-slash .5s cubic-bezier(.3,0,.2,1) .12s; }
+  @keyframes fight-slash { 0% { transform: translateX(-120%); opacity: 1; } 100% { transform: translateX(120%); opacity: 1; } }
+
+  /* ----- screens: frames lean with the scroll speed ----- */
+  .scroll-scenes .theme-fight .filmroll .frames figure { transform: skewX(calc(var(--v,0) * -7deg)); }
+  .scroll-scenes .theme-fight .filmroll .frames img { border: 2px solid var(--edge); }
+
+  /* ----- viewers: a new guardian steps in, a new stage irises open, the duel flashes ----- */
+  .motion-on.scroll-scenes .theme-fight .roster .view-panel.switched { animation: fight-step-in .36s cubic-bezier(.2,.8,.2,1) both; }
+  .motion-on.scroll-scenes .theme-fight .locations .view-panel.switched .view-image { animation: fight-iris .55s cubic-bezier(.3,0,.2,1) both; }
+  .motion-on .theme-fight .duel-stage.is-hit { animation: fight-quake .34s linear; }
+  .motion-on .theme-fight .duel-stage.is-hit img { animation: fight-pick .4s ease-out both; }
+  @keyframes fight-step-in { from { opacity: .2; transform: translateX(6%) skewX(-6deg); } }
+  @keyframes fight-iris { from { clip-path: circle(0% at 50% 60%); } to { clip-path: circle(80% at 50% 60%); } }
+}
+
+/* Everything the scroll moves sits on its own layer, so a frame only recomposites. */
+@media screen {
+  .scroll-scenes .theme-fight :is(.fighter-select,.clash,.clash-burst,.filmroll .frames figure) { will-change: transform, opacity; }
+}

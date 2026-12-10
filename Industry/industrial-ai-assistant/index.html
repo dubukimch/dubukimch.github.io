@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Industrial AI Assistant · dubukimch</title>
+<meta name="description" content="자연어로 설비 상태를 조회하고 답변에 사용한 근거를 살펴봅니다.">
+<link rel="stylesheet" href="/assets/studio/scroll-scenes.css">
+<link rel="stylesheet" href="/Industry/industry.css">
+<link rel="stylesheet" href="/Industry/workspaces.css">
+<script src="/Industry/workspaces.js" defer></script>
+<link rel="stylesheet" href="/Industry/product.css">
+<script src="/Industry/product-motion.js" defer></script>
+<script src="/assets/studio/scroll-scenes.js" defer></script>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">본문 바로가기</a><header class="top"><div class="wrap top-inner">
+<a href="/" class="brand" aria-label="포트폴리오 홈"><svg width="26" height="26" aria-hidden="true" fill="currentColor" viewBox="0 0 28 28"><path d="M2 22 12 4h5L7 22zm9 0L21 4h5L16 22zm9 0 7-12v9l-2 3z"></path></svg>dubukimch</a><nav aria-label="포트폴리오 분야"><a href="/">Home</a><a href="/Industry/" aria-current="true">Industry</a><a href="/TeamProject/">Team Project</a><a href="/Game/">Game</a><a href="/Vedio/">Vedio</a></nav>
+</div></header><main id="main" class="product-work assistant-product"><section class="product-launch launch-ai scene-pin" data-scene style="--scene-length:250vh" aria-labelledby="product-name">
+  <div class="scene-sticky launch-stage"><div class="product-layout">
+    <div class="product-pitch">
+      <h1 id="product-name" lang="en">Industrial AI Assistant</h1>
+      <h2>설비에 묻고,<br>기록에서 확인하세요.</h2>
+      <p>설비의 최근 알람을 물으면 관측 시각과 출처가 답변에 함께 표시됩니다. 모의 기록을 바꿔 근거가 달라질 때의 답변을 살펴보세요.</p>
+      <div class="launch-actions"><a class="launch-cta" href="#instrument">알람 조회 체험<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="launch-tour" href="#workflow">사용 흐름 보기</a></div>
+    </div>
+    <div class="product-scene">
+      <svg class="product-schematic" viewBox="0 0 800 520" fill="none" aria-hidden="true"><path d="M55 142h145c35 0 35 42 67 42h76m-255 75h132c30 0 33-45 64-45h105m-270 150h98c54 0 67-111 132-111h200m-46 54h160m-186 46h213"/></svg>
+      <figure class="product-front"><img src="/Industry/media/assistant-query.webp" width="792" height="570" alt="포트폴리오의 조업 조회 예제에서 표시한 질문과 관측 근거" decoding="async"><figcaption>모의 알람 조회</figcaption></figure>
+      <div class="product-detail evidence-slip"><span>예제 관측 시각</span><strong>14:20</strong><p>설비 B · 온도 경고</p></div>
+    </div>
+  </div></div>
+</section>
+<nav class="product-menu" aria-label="제품 소개 메뉴"><div><a href="/Industry/">산업 관계도</a><span></span><a href="#instrument">조작 시연</a><a href="#workflow">작업 흐름</a><a href="#evidence">검증 기록</a></div></nav>
+<section class="product-role launch-ai scene-pin" data-scene style="--scene-length:260vh" aria-labelledby="role-title">
+<div class="scene-sticky role-stage"><div class="role-inner">
+<h2 class="role-kicker" id="role-title">신호가 이어지는 곳</h2>
+<p class="role-statement" data-words>PLC 또는 Gateway에서 상태와 알람을 읽고, 선택한 DataNexus 커넥터로 이력을 조회해 근거를 제시합니다. 화면은 모의 조회 예제입니다.</p>
+<div class="role-flow" data-in="3" data-out="0">
+<div class="role-side role-in"><h3>입력</h3><ul><li><a class="role-chip" href="/Industry/PLC_Simulation/"><small>가상 생산 신호</small><strong lang="en">PLC Simulator</strong></a></li><li><a class="role-chip" href="/Industry/IIoT.Gateway.Solution/"><small>설비 태그 수집</small><strong lang="en">IIoT Gateway</strong></a></li><li><a class="role-chip" href="/Industry/DataNexus-Analytics/"><small>데이터 탐색·보고서</small><strong lang="en">DataNexus Analytics</strong></a></li></ul></div>
+<p class="role-self"><small>근거 기반 조회</small><strong lang="en">Industrial AI Assistant</strong></p>
+</div>
+</div></div></section>
+<section id="instrument" data-scene class="instrument assistant-desk"><div class="wrap assistant-work">
+<aside class="dialog-shelf"><div class="panel-brand">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32"><path d="M4 7h24v15H14l-6 5v-5H4z M9 12h14 M9 17h9"></path></svg><strong>Industrial AI Assistant</strong>
+</div>
+<h2>조업 조회 노트</h2>
+<p>설비 상태<br>최근 알람<br>작업 이력</p>
+<a class="trace-jump" href="#workflow">근거를 모으는 과정 <svg class="arrow down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a></aside><div class="dialog-stream">
+<h2 class="instrument-title">알람 조회 노트</h2>
+<p class="dialog-lead">설비에 관한 질문과 그 답을 뒷받침하는 관측 기록</p>
+<p class="prompt-bubble">설비 B의 최근 알람은?</p>
+<section class="dialog-answer"><h2>근거 상태에 따른 예제 응답</h2>
+<div class="case-set" aria-label="조건별 예시">
+<details class="case" open><summary>모의 알람 기록</summary><div class="case-answer">
+<h3>설비 B에서 온도 경고 1건을 관측했습니다.</h3>
+<p>교육용 기록을 기준으로 만든 예제 응답입니다. 원본의 관측 시각과 상태를 답변 옆에 표시합니다.</p>
+<dl>
+<dt>출처</dt>
+<dd>모의 알람 이력</dd>
+<dt>관측 시각</dt>
+<dd>예제 14:20</dd>
+</dl>
+</div></details><details class="case"><summary>부분 관측</summary><div class="case-answer">
+<h3>상태 값은 확인했고 최근 알람 이력은 확인 중입니다.</h3>
+<p>상태 소스만 응답한 예입니다. 조회하지 못한 알람을 없다고 판단하지 않도록 누락을 표시합니다.</p>
+<dl>
+<dt>확인한 출처</dt>
+<dd>모의 상태 기록</dd>
+<dt>누락</dt>
+<dd>알람 이력</dd>
+</dl>
+</div></details><details class="case"><summary>관측 없음</summary><div class="case-answer">
+<h3>대상 시간의 알람을 확인할 자료가 없습니다.</h3>
+<p>근거가 없을 때는 조업 상태를 단정할 수 없습니다. 대상 설비와 시간 범위를 다시 확인합니다.</p>
+<dl>
+<dt>출처</dt>
+<dd>제공된 기록 없음</dd>
+<dt>응답 범위</dt>
+<dd>조회 조건 안내</dd>
+</dl>
+</div></details>
+</div></section><small>개인 연구용 프로토타입 · 미리 작성한 예제 대화</small>
+</div>
+</div></section><div class="wrap">
+<section id="workflow" class="study"><div class="study-head" data-reveal-group>
+<h2 data-reveal="clip">질문에서 출처가 있는 답변까지</h2>
+<p data-reveal>모의 알람 조회를 예로 들어 질문 범위와 관측 근거가 응답에 남는 과정을 설명합니다.</p>
+</div>
+ <div class="study-layout scene-pin" data-scene data-steps="3" style="--scene-length:340vh"><div class="scene-sticky study-stage">
+<div class="study-board" aria-label="선택한 단계의 해설 화면">
+<nav class="steps-nav" aria-label="해설 단계"><a href="#chapter-1" data-step-link="0"><b>01</b> 질문 범위</a><a href="#chapter-2" data-step-link="1"><b>02</b> 관측 근거</a><a href="#chapter-3" data-step-link="2"><b>03</b> 답변 검토</a></nav><div class="study-plates">
+<figure class="study-shot" data-step-item="0"><div class="concept">
+<strong>질문</strong><span>설비 B</span><i></i><b>최근 알람</b>
+</div>
+<figcaption><span>예제 질문과 선택된 설비 범위</span></figcaption></figure><figure class="study-shot" data-step-item="1"><div class="concept">
+<strong>관측</strong><span>모의 알람 이력</span><i></i><b>14:20 관측</b>
+</div>
+<figcaption><span>소스와 관측 시각의 연결</span></figcaption></figure><figure class="study-shot" data-step-item="2"><div class="concept">
+<strong>응답</strong><span>알람 요약</span><i></i><b>근거와 누락 표시</b>
+</div>
+<figcaption><span>응답과 출처 상태를 함께 읽는 구조</span></figcaption></figure>
+</div>
+<div class="study-meter" aria-hidden="true"><i></i></div>
+</div>
+<div class="study-copy">
+<article id="chapter-1" data-step="0" data-step-item="0"><div class="step-meta">
+<span>01</span>질문 범위</div>
+<h3>설비와 질문의 종류를 먼저 좁힙니다</h3>
+<p>“설비 B의 최근 알람은?”이라는 질문에서 조회 대상과 필요한 기록의 종류를 구분합니다. 조회 목적에 맞게 상태, 알람, 이력 등 서로 다른 도구를 고릅니다.</p>
+<dl>
+<dt>입력</dt>
+<dd>설비 B · 최근 알람</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><div class="concept">
+<strong>질문</strong><span>설비 B</span><i></i><b>최근 알람</b>
+</div>
+<figcaption><span>예제 질문과 선택된 설비 범위</span></figcaption></figure></div></article><article id="chapter-2" data-step="1" data-step-item="1"><div class="step-meta">
+<span>02</span>관측 근거</div>
+<h3>읽어 온 기록의 출처와 시각을 묶습니다</h3>
+<p>도구가 받은 관측을 응답의 근거로 전달합니다. 모의 값인지 실제 연동 조회인지, 어느 시각을 기준으로 읽었는지를 구분하도록 설계했습니다.</p>
+<dl>
+<dt>판독 기준</dt>
+<dd>소스 종류 · 품질 · 관측 시각</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><div class="concept">
+<strong>관측</strong><span>모의 알람 이력</span><i></i><b>14:20 관측</b>
+</div>
+<figcaption><span>소스와 관측 시각의 연결</span></figcaption></figure></div></article><article id="chapter-3" data-step="2" data-step-item="2"><div class="step-meta">
+<span>03</span>답변 검토</div>
+<h3>빠진 자료도 답변에 드러냅니다</h3>
+<p>일부 소스가 응답하지 않으면 확보한 근거와 누락을 구분합니다. 답변을 따라 설비 상태를 확인하더라도 제품에서 제어 명령을 전송하지 않습니다.</p>
+<dl>
+<dt>작업 결과</dt>
+<dd>근거를 추적할 수 있는 조회 설명</dd>
+</dl>
+<div class="fallback-shot"><figure class="study-shot"><div class="concept">
+<strong>응답</strong><span>알람 요약</span><i></i><b>근거와 누락 표시</b>
+</div>
+<figcaption><span>응답과 출처 상태를 함께 읽는 구조</span></figcaption></figure></div></article>
+</div>
+</div></div></section>
+ <section class="field-table" data-reveal-group><h2 data-reveal="clip">이력에 남길 알람의 기준</h2>
+<table>
+<thead><tr>
+<th>구분</th>
+<th>관찰 조건</th>
+<th>판정과 동작</th>
+</tr></thead>
+<tbody>
+<tr data-reveal>
+<th scope="row">활성 전환</th>
+<td>경고가 비활성에서 활성으로 바뀝니다.</td>
+<td>새 알람 발생 기록을 만듭니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">중복 관측</th>
+<td>같은 활성 상태가 연속으로 들어옵니다.</td>
+<td>동일한 발생을 새 알람 여러 건으로 기록하지 않습니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">해제와 재발</th>
+<td>활성 알람이 해제된 뒤 다시 발생합니다.</td>
+<td>해제와 재발을 구분해 상태 변화를 읽을 수 있습니다.</td>
+</tr>
+<tr data-reveal>
+<th scope="row">원본 시각 누락</th>
+<td>조회 시각은 있지만 소스의 원본 시각이 없습니다.</td>
+<td>조회 시각과 원본 시각을 구분하고 누락된 근거를 표시합니다.</td>
+</tr>
+</tbody>
+</table></section><section id="evidence" class="findings" data-reveal-group><h2 data-reveal="clip">설계와 검증 기록</h2>
+<div>
+<div data-reveal>
+<h3>설계 결정</h3>
+<p>조업 조회를 읽기 전용으로 제한하고, 응답 텍스트와 데이터 근거를 구분했습니다. 어떤 자료를 사용했는지 검토하기 위해서입니다.</p>
+</div>
+<div data-reveal>
+<h3>검증 기록</h3>
+<p>2026.10 로컬 검증 기록에는 결정적 모의 채팅과 가상 PLC 읽기 응답 확인이 별도로 남아 있습니다. 모의 응답 성공을 전체 실설비 연동 성공으로 해석하지 않습니다.</p>
+</div>
+<div data-reveal>
+<h3>공개 범위</h3>
+<p>개인 연구 프로젝트입니다. 이 페이지의 질문과 기록은 사용 흐름을 설명하는 정적 예시입니다.</p>
+</div>
+</div></section>
+</div>
+<nav class="adjacent launch-plc" aria-label="다른 제품" data-scene>
+<a class="adjacent-all" href="/Industry/"><svg class="arrow back" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg> 전체 솔루션</a>
+<a class="adjacent-next" href="/Industry/PLC_Simulation/"><span class="next-copy"><small>다음 제품 · 가상 생산 신호</small><strong lang="en">PLC Simulator</strong><span class="next-go">제품 살펴보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span><span class="next-screen"><img src="/Industry/media/plc-cell.webp" width="853" height="529" alt="" decoding="async" loading="lazy"></span></a>
+</nav>
+</main><footer class="foot"><div class="wrap foot-inner">
+<a href="/Industry/">Industry</a><a href="/">포트폴리오 홈 <svg class="arrow next" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"></path></svg></a>
+</div></footer>
+</body>
+</html>
