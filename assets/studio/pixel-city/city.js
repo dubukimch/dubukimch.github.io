@@ -3,7 +3,8 @@
 (() => {
   "use strict";
   const P = window.PixelCity, {hash, surface, pen} = P;
-  const LOT_W = 64, LOT_D = 62, ROAD = 20, WALK = 5, LANE = 5;
+  const LOT_W = 64, ROAD = 20, WALK = 5, LANE = 5;
+  let LOT_D = 62;  // a little shallower in the portrait plan, so the town stands whole on a tablet
 
   /* Rows run north (back) to south (front). The gate lot always faces a road. */
   const DISTRICTS = {
@@ -39,6 +40,7 @@
   const TREES = ["tree-round0", "tree-cherry0", "tree-round1", "tree-ginkgo0", "tree-maple0", "tree-pine0", "tree-cherry1", "tree-ginkgo1", "tree-maple1"];
 
   function plan(mode) {
+    LOT_D = mode === "tall" ? 56 : 62;
     const spec = PLANS[mode], statics = [], cranes = [], diggers = [], workers = [], smoke = [], districts = [], lots = [];
     const add = (name, x, y, more) => { const item = Object.assign({name, x, y, z: 0, turn: 0}, more); statics.push(item); return item; };
     const lines = (counts, size) => {
@@ -121,22 +123,78 @@
     }
     add("shelter", xs[0] + 70, ys[ys.length - 1] - ROAD / 2 - 5);
 
-    /* --- the land around the town, still waiting ------------------------------------------------- */
-    const GX = mode === "wide" ? 230 : 120, GY = mode === "wide" ? 200 : 300;
-    for (const x of xs) for (const [y, way] of [[-ROAD / 2 - 36, -1], [cityD + ROAD / 2 + 36, 1]]) { add("cone", x - 5, y); add("cone", x + 4, y + way); }
-    for (const y of ys) for (const [x, way] of [[-ROAD / 2 - 36, -1], [cityW + ROAD / 2 + 36, 1]]) { add("cone", x, y - 5); add("cone", x + way, y + 4); }
-    for (let n = 0; n < 70; n += 1) {
-      const side = n % 4, along = hash(n, 3, 7), out = 26 + hash(n, 5, 1) * (side % 2 ? GX - 40 : GY - 40);
-      const x = side === 1 ? cityW + out : side === 3 ? -out : -GX + 30 + along * (cityW + GX * 2 - 60);
-      const y = side === 0 ? -out : side === 2 ? cityD + out : -GY + 30 + along * (cityD + GY * 2 - 60);
-      if (xs.some(line => Math.abs(line - x) < 18) || ys.some(line => Math.abs(line - y) < 18)) continue;
-      add(hash(n, 1, 1) < .2 ? "bush" : TREES[n % TREES.length], x, y);
-    }
-    const yard = mode === "wide" ? [[-120, cityD * .5], [cityW + 110, cityD * .3]] : [[cityW * .3, -110], [cityW * .7, cityD + 100]];
-    for (const [x, y] of yard) {
-      add("board", x, y + 14, {notice: 2});
-      for (const [dx, dy] of [[-30, -18], [30, -18], [-30, 22], [30, 22]]) add("flag", x + dx, y + dy);
-      add("mound2", x + 18, y - 6);
+    /* --- the outskirts: the street grid carries on to the edge of the picture, and the land along it is
+       being built, less and less the further it lies from the town ---------------------------------- */
+    const {lean} = P.view, MX = mode === "wide" ? 330 : 210, GY = mode === "wide" ? 330 : 300;
+    // The ground needed so that the whole picture is covered once it is drawn slanting.
+    const world = {x0: Math.floor(-MX - (cityD + GY) * lean) - 2, x1: Math.ceil(cityW + cityD * lean + MX + GY * lean) + 2, y0: -GY, y1: cityD + GY};
+    const PX = ROAD + WALK * 2 + 3 * LOT_W, PY = ROAD + WALK * 2 + 2 * LOT_D, gx = [...xs], gy = [...ys];
+    while (gx[0] > world.x0 - PX) gx.unshift(gx[0] - PX);
+    while (gx[gx.length - 1] < world.x1 + PX) gx.push(gx[gx.length - 1] + PX);
+    while (gy[0] > world.y0 - PY) gy.unshift(gy[0] - PY);
+    while (gy[gy.length - 1] < world.y1 + PY) gy.push(gy[gy.length - 1] + PY);
+    const ix = [gx.indexOf(xs[0]), gx.indexOf(xs[xs.length - 1])], iy = [gy.indexOf(ys[0]), gy.indexOf(ys[ys.length - 1])];
+    const ring = (i, j) => Math.max(i < ix[0] ? ix[0] - i : i >= ix[1] ? i - ix[1] + 1 : 0, j < iy[0] ? iy[0] - j : j >= iy[1] ? j - iy[1] + 1 : 0);
+    const edge = [], plots = [], blocks = [];
+    const seen = (x, y) => { const X = MX + x + y * lean; return X > -50 && X < cityW + cityD * lean + MX * 2 + 50 && y > world.y0 - 4 && y < world.y1 + 60; };
+    const put = (name, x, y, more) => { if (seen(x, y)) edge.push(Object.assign({name, x, y, z: 0, turn: 0, order: y}, more)); };
+    let cranesOut = 0;
+    for (let i = 0; i + 1 < gx.length; i += 1) for (let j = 0; j + 1 < gy.length; j += 1) {
+      const r = ring(i, j);
+      if (!r) continue;
+      const x0 = gx[i] + ROAD / 2, y0 = gy[j] + ROAD / 2, w = gx[i + 1] - gx[i] - ROAD, d = gy[j + 1] - gy[j] - ROAD;
+      if (!seen(x0 + w / 2, y0 + d / 2) && !seen(x0, y0 + d) && !seen(x0 + w, y0)) continue;
+      blocks.push({x: x0, y: y0, w, d, ring: r});
+      const nx = Math.max(1, Math.round((w - WALK * 2) / LOT_W)), ny = Math.max(1, Math.round((d - WALK * 2) / LOT_D));
+      const lw = (w - WALK * 2) / nx, ld = (d - WALK * 2) / ny;
+      let posted = false;  // one notice to a block
+      for (let a = 0; a < nx; a += 1) for (let b = 0; b < ny; b += 1) {
+        const left = x0 + WALK + a * lw, top = y0 + WALK + b * ld, x = left + lw / 2, y = top + ld / 2, s = Math.floor(hash(i * 5 + a, j * 3 + b, 17) * 1e6), k = hash(s, 1, 2);
+        // Tall things in front of the town or just west of it would stand over its roads and buildings.
+        const near = y > cityD && y - cityD < 130 || x < 0 && x > -150 && y > -30 && y < cityD + 30;
+        let type = r === 1 ? (k < .24 ? "frame" : k < .38 ? "steel" : k < .58 ? "dig" : k < .72 ? "yard" : k < .88 ? "graded" : "green")
+          : r === 2 ? (k < .07 ? "frame" : k < .3 ? "dig" : k < .42 ? "yard" : k < .7 ? "graded" : k < .82 ? "green" : "survey")
+          : (k < .1 ? "dig" : k < .3 ? "graded" : k < .82 ? "survey" : "field");
+        if (near && (type === "frame" || type === "steel")) type = k < .3 ? "dig" : k < .5 ? "yard" : k < .75 ? "graded" : "green";
+        // Notices just behind the town would peek out between its signs.
+        const quiet = y < 0 && y > -170 && x > -60 && x < cityW + 60;
+        plots.push({type, x: left + 1, y: top + 1, w: lw - 2, d: ld - 2, ring: r, seed: s});
+        const notice = (nx2, ny2, n) => { if (posted || quiet) return false; posted = true; put("board", nx2, ny2, {notice: n}); return true; };
+        const say = hash(s, 3, 4), flags = () => { for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) put(r > 2 ? "stake" : "flag", x + dx * (lw / 2 - 4), y + dy * (ld / 2 - 4)); };
+        if (type === "frame") {
+          const f = s % 4, tall = f % 2 ? 58 : 72, cx = x + 26, cy = y - 14;
+          put("frame" + f, x - 5, y - 3);
+          put("mast" + tall, cx, cy, {unit: "crane" + cranesOut});
+          put("jib" + (s % 16), cx, cy, {z: tall - 12, order: cy + .2, unit: "crane" + cranesOut++});
+          if (!(say < .2 && notice(x - 6, y + 27, 0))) { put("cone", x - 8, y + 27); put("cone", x - 2, y + 28); }
+          if (r === 1 && say > .6) crew(x + 8, y + 18, 9);
+        } else if (type === "steel") {
+          put("steel" + (s % 2), x - 6, y - 6);
+          put("pallet", x + 25, y - 14); put("rebar", x + 18, y + 12);
+          if (!(say < .16 && notice(x - 4, y + 27, 0))) put("barrels", x + 22, y + 1);
+        } else if (type === "dig") {
+          put("mound", x + 16, y - 14); put(say < .5 ? "mound2" : "gravel", x + 20, y + 2);
+          if (say < .55) put("digger" + (s % 3), x - 6, y - 4); else put("car-dump", x - 14, y + 10, {turn: s % 2 ? 0 : 2});
+          if (r === 1 && say > .45) for (let n = 0; n < 4; n += 1) put("fence", x - 30 + n * 16, y + ld / 2 - 2);
+          else put("hazard", x - 22, y + 20);
+        } else if (type === "yard") {
+          put("pipes", x - 18, y - 14); put("pallet", x + 4, y - 16); put("pallet", x + 15, y - 16);
+          put(say < .5 ? "rebar" : "barrels", x - 14, y + 4); put("gravel", x + 16, y + 4);
+          if (say < .35) put("cabin", x + 2, y + 18); else if (say < .6) put("toilet", x + 22, y + 18);
+          for (let n = 0; n < 4; n += 1) if (r === 1 || n % 2) put("hoard", x - 30 + n * 16, y - ld / 2 + 3);
+        } else if (type === "graded") {
+          flags();
+          if (!(say < .3 && notice(x, y + 12, say < .05 ? 0 : 2))) put("cone", x + 10, y + 6);
+          if (say > .7) put("mound2", x - 12, y - 8);
+        } else if (type === "green") {
+          for (let a2 = 0; a2 < 3; a2 += 1) for (let b2 = 0; b2 < 2; b2 += 1) put("sapling", x - 18 + a2 * 18, y - 10 + b2 * 20);
+          if (say < .15) notice(x, y + 14, 2);
+        } else if (type === "survey") {
+          flags();
+          if (say < .15 && notice(x, y + 10, 2)) { /* staked out and for sale */ }
+          else if (say > .78) put(TREES[s % TREES.length], x + (say - .9) * 80, y - 8);
+        } else if (say < .5) put(say < .25 ? "bush" : TREES[s % TREES.length], x - lw / 2 + 6, y + 4);
+      }
     }
 
     /* --- traffic: a loop round each cell, and one round the whole town the other way -------------- */
@@ -152,12 +210,13 @@
     }
     routes.push({points: loop(xs[0], ys[0], xs[xs.length - 1], ys[ys.length - 1], false), cars: [TRAFFIC[car++ % 12], TRAFFIC[car++ % 12], TRAFFIC[car++ % 12]]});
 
-    return {mode, cityW, cityD, GX, GY, xs, ys, statics, cranes, diggers, workers, smoke, routes, districts, lots, ground: () => paint({cityW, cityD, GX, GY, xs, ys, districts, lots})};
+    return {mode, cityW, cityD, MX, GY, world, xs, ys, statics, edge, cranes, diggers, workers, smoke, routes, districts, lots,
+      ground: () => paint({cityW, cityD, world, xs, ys, gx, gy, ix, iy, districts, lots, plots, blocks})};
   }
 
   /* --- the ground, painted once, flat, before it is laid into the view ---------------------------- */
-  function paint({cityW, cityD, GX, GY, xs, ys, districts, lots}) {
-    const W = cityW + GX * 2, D = cityD + GY * 2, canvas = surface(W, D), c = pen(canvas);
+  function paint({cityW, cityD, world, xs, ys, gx, gy, ix, iy, districts, lots, plots, blocks}) {
+    const GX = -world.x0, GY = -world.y0, W = world.x1 - world.x0, D = world.y1 - world.y0, canvas = surface(W, D), c = pen(canvas);
     const rect = (tone, x, y, w, h) => { c.fillStyle = tone; c.fillRect(Math.round(x + GX), Math.round(y + GY), Math.round(w), Math.round(h)); };
     // Grain is a small tile of specks laid as a pattern: one fill per area instead of one per speck.
     const tiles = new Map();
@@ -170,37 +229,81 @@
       }
       c.fillStyle = tiles.get(key); c.fillRect(Math.round(x + GX), Math.round(y + GY), Math.round(w), Math.round(h));
     };
-    rect("#b8b487", -GX, -GY, W, D);
-    speck(-GX, -GY, W, D, ["#aca87b", "#c5c294", "#a3a074", "#bdb98c"], W * D / 12, 1);
-    // Fields and graded plots waiting at the edge of town.
-    for (let n = 0; n < 9; n += 1) {
-      const w = 60 + hash(n, 2, 2) * 70, h = 36 + hash(n, 4, 4) * 40, side = n % 4;
-      const x = side === 1 ? cityW + 30 + hash(n, 6, 1) * (GX - w - 40) : side === 3 ? -GX + 10 + hash(n, 6, 1) * (GX - w - 40) : -GX / 2 + hash(n, 7, 1) * (cityW + GX - w);
-      const y = side === 0 ? -GY + 14 + hash(n, 8, 1) * (GY - h - 50) : side === 2 ? cityD + 40 + hash(n, 8, 1) * (GY - h - 50) : hash(n, 9, 1) * (cityD - h);
-      const furrow = n % 3 === 0;
-      rect(furrow ? "#a48b5e" : "#c4ab7f", x, y, w, h);
-      if (furrow) for (let k = 2; k < h; k += 4) rect("#927a50", x + 2, y + k, w - 4, 1);
-      else { speck(x, y, w, h, ["#b49b6f", "#d2ba8e"], w * h / 10, n + 20); for (let k = 0; k < w; k += 6) rect("#f4efe2", x + k, y, 3, 1); for (let k = 0; k < w; k += 6) rect("#f4efe2", x + k, y + h - 1, 3, 1); }
+    // Open land: dry grass with bare patches, laid as one large tile so that no stretch of it is flat.
+    const land = surface(96, 96), l = pen(land);
+    l.fillStyle = "#b3b07f"; l.fillRect(0, 0, 96, 96);
+    for (let n = 0; n < 16; n += 1) {
+      const px = Math.floor(hash(n, 7, 7) * 96), py = Math.floor(hash(n, 8, 8) * 96), r = 3 + Math.floor(hash(n, 9, 9) * 7);
+      l.fillStyle = n % 3 ? "#bba981" : "#a6a473";
+      for (let j = -r; j <= r; j += 1) { const half = Math.round(Math.sqrt(r * r - j * j) * 1.6); l.fillRect(px - half, (py + j + 96) % 96, half * 2, 1); l.fillRect(px - half + 96, (py + j + 96) % 96, half * 2, 1); l.fillRect(px - half - 96, (py + j + 96) % 96, half * 2, 1); }
     }
-    // Dirt tracks carry each street out of town.
-    for (const x of xs) { rect("#a98e62", x - 7, -GY, 14, GY); rect("#a98e62", x - 7, cityD, 14, GY); }
-    for (const y of ys) { rect("#a98e62", -GX, y - 7, GX, 14); rect("#a98e62", cityW, y - 7, GX, 14); }
+    for (let n = 0; n < 700; n += 1) { l.fillStyle = ["#a29f70", "#c6c392", "#9c9a6b", "#c9b994", "#8f9562"][n % 5]; l.fillRect(Math.floor(hash(n, 1, 5) * 96), Math.floor(hash(n, 2, 5) * 96), hash(n, 3, 5) < .3 ? 2 : 1, 1); }
+    c.fillStyle = c.createPattern(land, "repeat"); c.fillRect(0, 0, W, D);
+    // Blocks next to the town are graded and kerbed; further out the land is only staked out.
+    for (const b of blocks) {
+      if (b.ring === 1) { rect("#b9b19c", b.x, b.y, b.w, b.d); rect("#c6b591", b.x + 3, b.y + 3, b.w - 6, b.d - 6); speck(b.x + 3, b.y + 3, b.w - 6, b.d - 6, ["#b8a682", "#d1c19e"], b.w * b.d / 9, 5); }
+      else if (b.ring === 2) { rect("#bfae86", b.x + 2, b.y + 2, b.w - 4, b.d - 4); speck(b.x + 2, b.y + 2, b.w - 4, b.d - 4, ["#b3a27c", "#a9a675", "#c9b994"], b.w * b.d / 7, 6); }
+    }
+    const dashed = (x, y, w, h, tone, step = 4) => {
+      for (let k = 0; k < w; k += step) { rect(tone, x + k, y, 2, 1); rect(tone, x + k, y + h - 1, 2, 1); }
+      for (let k = 0; k < h; k += step) { rect(tone, x, y + k, 1, 2); rect(tone, x + w - 1, y + k, 1, 2); }
+    };
+    for (const p of plots) {
+      const {x, y, w, d: h, seed: s} = p;
+      if (p.type === "frame" || p.type === "steel") {
+        rect("#c2ad86", x, y, w, h); speck(x, y, w, h, ["#b29b72", "#cdb993", "#a88f66"], w * h / 6, s);
+        rect("#b3aa98", x + 8, y + 8, w - 22, h - 20);
+        for (let k = 0; k < w; k += 3) { rect("#9f875f", x + k, y + h - 7, 2, 1); rect("#9f875f", x + k + 1, y + h - 4, 2, 1); }
+      } else if (p.type === "dig") {
+        rect("#b39468", x, y, w, h); speck(x, y, w, h, ["#a3835b", "#c2a477"], w * h / 6, s);
+        rect("#8f6f4a", x + 6, y + 6, w - 24, h - 14); rect("#7a5a3c", x + 10, y + 10, w - 32, h - 22); rect("#664a31", x + 14, y + 14, w - 40, h - 30);
+        speck(x + 6, y + 6, w - 24, h - 14, ["#6f5236", "#9a7a52"], 60, s + 1);
+      } else if (p.type === "yard") {
+        rect("#b8ae9c", x, y, w, h); speck(x, y, w, h, ["#a59c8a", "#cbc3b1", "#9b927f"], w * h / 5, s);
+        for (let k = 4; k < w - 4; k += 1) { rect("#9d927c", x + k, y + h / 2 + Math.round(Math.sin(k / 9) * 3), 1, 1); rect("#9d927c", x + k, y + h / 2 + 5 + Math.round(Math.sin(k / 9) * 3), 1, 1); }
+      } else if (p.type === "graded") {
+        rect("#c9b089", x, y, w, h); speck(x, y, w, h, ["#bba27b", "#d6bf98"], w * h / 7, s);
+        dashed(x + 2, y + 2, w - 4, h - 4, "#f4efe2");
+      } else if (p.type === "green") {
+        rect("#9dbb6a", x, y, w, h); speck(x, y, w, h, ["#8aab5b", "#b0cd7b", "#93b462"], w * h / 5, s);
+        rect("#d8c79e", x, y + h / 2 - 1, w, 3); rect("#d8c79e", x + w / 2 - 1, y, 3, h);
+        dashed(x + 1, y + 1, w - 2, h - 2, "#eef2dc", 5);
+      } else if (p.type === "survey") {
+        dashed(x + 3, y + 3, w - 6, h - 6, p.ring > 3 ? "#cbc79e" : "#e8e1c6", p.ring > 3 ? 6 : 4);
+      } else if (p.type === "field") {
+        rect("#a48b5e", x + 2, y + 2, w - 4, h - 4);
+        for (let k = 4; k < h - 2; k += 4) rect("#927a50", x + 4, y + k, w - 8, 1);
+      }
+    }
+    // Streets: the town's own run asphalt to the edge of the picture; new ones are asphalt next to the
+    // town and gravel beyond, closed off where the asphalt ends.
+    const near = [gx[ix[0] - 1], gy[iy[0] - 1], gx[ix[1] + 1], gy[iy[1] + 1]], gravel = "#a99a7c";
+    const outer = (lines, from, to, across) => lines.forEach((at, n) => {
+      if (n >= from && n <= to) return;
+      if (across) { rect(gravel, at - ROAD / 2 + 2, world.y0, ROAD - 4, D); speck(at - ROAD / 2 + 2, world.y0, ROAD - 4, D, ["#988a6d", "#b8aa8c"], D * 4, at); }
+      else { rect(gravel, world.x0, at - ROAD / 2 + 2, W, ROAD - 4); speck(world.x0, at - ROAD / 2 + 2, W, ROAD - 4, ["#988a6d", "#b8aa8c"], W * 4, at + 1); }
+    });
+    outer(gx, ix[0], ix[1], true); outer(gy, iy[0], iy[1], false);
+    const fresh = "#454b55";
+    for (const at of [gx[ix[0] - 1], gx[ix[1] + 1]]) { rect("#b7b09e", at - ROAD / 2 - 3, near[1], ROAD + 6, near[3] - near[1]); rect(fresh, at - ROAD / 2, near[1] - ROAD / 2, ROAD, near[3] - near[1] + ROAD); }
+    for (const at of [gy[iy[0] - 1], gy[iy[1] + 1]]) { rect("#b7b09e", near[0], at - ROAD / 2 - 3, near[2] - near[0], ROAD + 6); rect(fresh, near[0] - ROAD / 2, at - ROAD / 2, near[2] - near[0] + ROAD, ROAD); }
+    for (const x of [near[0], near[2]]) for (const y of [near[1], near[3]]) {
+      for (let k = -10; k < 10; k += 4) { rect(k % 8 ? "#f4efe2" : "#d8443c", x + k, y + (y < 0 ? -ROAD / 2 - 2 : ROAD / 2), 4, 2); rect(k % 8 ? "#f4efe2" : "#d8443c", x + (x < 0 ? -ROAD / 2 - 2 : ROAD / 2), y + k, 2, 4); }
+    }
     rect("#aaa391", -3, -3, cityW + 6, cityD + 6);
     rect("#c4bdae", -1, -1, cityW + 2, cityD + 2);
     speck(0, 0, cityW, cityD, ["#bbb4a5", "#cbc5b7"], cityW * cityD / 16, 2);
     const asphalt = "#4a505b";
-    for (const x of xs) rect(asphalt, x - ROAD / 2, -ROAD / 2 - 40, ROAD, cityD + ROAD + 80);
-    for (const y of ys) rect(asphalt, -ROAD / 2 - 40, y - ROAD / 2, cityW + ROAD + 80, ROAD);
-    for (const x of xs) speck(x - ROAD / 2, -40, ROAD, cityD + 80, ["#424852", "#545a65"], cityD * 2, x);
-    for (const y of ys) speck(-40, y - ROAD / 2, cityW + 80, ROAD, ["#424852", "#545a65"], cityW * 2, y + 3);
-    for (const x of xs) for (let y = -40; y < cityD + 40; y += 10) if (!ys.some(line => Math.abs(line - y - 3) < ROAD / 2 + 4)) rect("#e2b33c", x - 1, y, 1, 6);
-    for (const y of ys) for (let x = -40; x < cityW + 40; x += 10) if (!xs.some(line => Math.abs(line - x - 3) < ROAD / 2 + 4)) rect("#e2b33c", x, y, 6, 1);
+    for (const x of xs) rect(asphalt, x - ROAD / 2, world.y0, ROAD, D);
+    for (const y of ys) rect(asphalt, world.x0, y - ROAD / 2, W, ROAD);
+    for (const x of xs) speck(x - ROAD / 2, world.y0, ROAD, D, ["#424852", "#545a65"], D * 2, x);
+    for (const y of ys) speck(world.x0, y - ROAD / 2, W, ROAD, ["#424852", "#545a65"], W * 2, y + 3);
+    for (const x of xs) for (let y = world.y0 + 2; y < world.y1; y += 10) if (!gy.some(line => Math.abs(line - y - 3) < ROAD / 2 + 4)) rect("#e2b33c", x - 1, y, 1, 6);
+    for (const y of ys) for (let x = world.x0 + 2; x < world.x1; x += 10) if (!gx.some(line => Math.abs(line - x - 3) < ROAD / 2 + 4)) rect("#e2b33c", x, y, 6, 1);
     for (const x of xs) for (const y of ys) for (let k = -8; k < 9; k += 3) {
       rect("#e6e1d0", x + k, y - ROAD / 2 - 6, 2, 5); rect("#e6e1d0", x + k, y + ROAD / 2 + 1, 2, 5);
       rect("#e6e1d0", x - ROAD / 2 - 6, y + k, 5, 2); rect("#e6e1d0", x + ROAD / 2 + 1, y + k, 5, 2);
     }
-    for (const x of xs) for (const y of [-ROAD / 2 - 40, cityD + ROAD / 2 + 38]) for (let k = -10; k < 10; k += 4) rect(k % 8 ? "#f4efe2" : "#d8443c", x + k, y, 4, 2);
-    for (const y of ys) for (const x of [-ROAD / 2 - 40, cityW + ROAD / 2 + 38]) for (let k = -10; k < 10; k += 4) rect(k % 8 ? "#f4efe2" : "#d8443c", x, y + k, 2, 4);
 
     for (const district of districts) {
       const tone = DISTRICTS[district.field];

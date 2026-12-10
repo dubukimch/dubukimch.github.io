@@ -8,7 +8,7 @@
   const canvas = stage.querySelector("canvas"), view = canvas.getContext("2d", {alpha: false});
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const workLinks = [...stage.querySelectorAll(".work")], gateLinks = [...stage.querySelectorAll(".gate")];
-  const ROW = 34, NOTICE_TOP = 15 * ROW, NOTICE_ROW = 26, OUTSKIRT = "#b8b487", STEP = 1000 / 30 - 2, CELL = 48;
+  const ROW = 34, NOTICE_TOP = 15 * ROW, NOTICE_ROW = 26, OUTSKIRT = "#b3b07f", STEP = 1000 / 30 - 2, CELL = 48;
   const TONES = Object.fromEntries(Object.entries(P.DISTRICTS).map(([field, district]) => [field, district.tone]));
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -17,7 +17,9 @@
   let composite = null, ink = null, OX = 0, OY = 0, CW = 1, CH = 1, bounds = [0, 0, 1, 1];
   let statics = [], grid = [], gridW = 1, stamp = new Uint32Array(1), stampNow = 0, works = [], gates = {};
   let cars = [], cranes = [], diggers = [], workers = [], smoke = [], intro = null;
-  let pixel = 2, dpr = 1, unit = 2, W = 1, H = 1, cssW = 1, cssH = 1, mastH = 0, fitPixel = 1, zoomed = false;
+  let pixel = 2, dpr = 1, unit = 2, W = 1, H = 1, cssW = 1, cssH = 1, mastH = 0, fitPixel = 1, minPixel = 1, maxPixel = 3, zoomed = false;
+  let marks = [], framed = null;
+  const legend = stage.querySelector(".city-legend");
   let camX = 0, camY = 0, hot = null, busy = false, frame = 0, last = 0, lastDraw = -1e9, clock = 0, dirty = true;
   const stats = {ms: 0, dynamic: 0, pieces: 0, statics: 0, bake: 0};
   P.stats = stats;
@@ -155,13 +157,14 @@
     P.resetSprites(); boards.length = 0;
     plan = P.plan(mode);
     const {lean, squash} = P.view;
-    OX = plan.GX + plan.GY * lean; OY = plan.GY * squash;
-    CW = Math.ceil(plan.cityW + plan.GX * 2 + (plan.cityD + plan.GY * 2) * lean); CH = Math.ceil((plan.cityD + plan.GY * 2) * squash);
-    // The town without the outer half of its ring road, so that it fills a phone's width.
-    bounds = [OX + 8, OY - 92, OX + plan.cityW + plan.cityD * lean - 8, OY + plan.cityD * squash + 4];
+    const {world} = plan;
+    OX = plan.MX; OY = plan.GY * squash;
+    CW = Math.ceil(plan.cityW + plan.cityD * lean + plan.MX * 2); CH = Math.floor((plan.cityD + plan.GY * 2) * squash);
+    // Until the signs are up, a guess at the town's extent.
+    bounds = [OX + 8, OY - 92, OX + plan.cityW + plan.cityD * lean - 8, OY + plan.cityD * squash + 4]; marks = [];
     composite = P.surface(CW, CH); ink = P.pen(composite);
     ink.fillStyle = OUTSKIRT; ink.fillRect(0, 0, CW, CH);
-    ink.setTransform(1, 0, lean, squash, 0, 0); ink.drawImage(plan.ground(), 0, 0); ink.setTransform(1, 0, 0, 1, 0, 0);
+    ink.setTransform(1, 0, lean, squash, OX + world.x0 + world.y0 * lean, OY + world.y0 * squash); ink.drawImage(plan.ground(), 0, 0); ink.setTransform(1, 0, 0, 1, 0, 0);
     statics = []; works = []; gates = {}; cars = []; cranes = []; diggers = []; workers = []; smoke = [];
     fit(); centre(); dirty = true; wake();
     const started = performance.now();
@@ -179,11 +182,28 @@
     for (let pose = 0; pose < 3; pose += 1) { if (!await pause()) return; P.sprite("digger" + pose); }
     if (!await pause()) return;
     raiseSigns();
-    // Fit the view to what was actually built, not to the land around it.
-    const inside = statics.filter(o => o.x > 0 && o.x < plan.cityW && o.y > 0 && o.y < plan.cityD);
-    bounds = [OX + 8, Math.min(...inside.map(o => o.top)) - 2, OX + plan.cityW + plan.cityD * lean - 8, OY + plan.cityD * squash + 4];
+    // Fit the view to what has to be seen: every gate, work and sign, by their drawn pixels.
+    marks = [...Object.values(gates), ...works.flatMap(o => [o, o.child])].map(tight);
+    bounds = [Math.min(...marks.map(r => r[0])), Math.min(...marks.map(r => r[1])), Math.max(...marks.map(r => r[2])), Math.max(...marks.map(r => r[3]))];
     fit(); centre();
     arrange();
+    // The outskirts go into the picture before the town: nothing there stands in front of it.
+    const edge = [], cut = new Set(), cityFront = OY + plan.cityD * squash, cityRight = OX + plan.cityW + plan.cityD * lean;
+    for (const item of plan.edge) {
+      if (!await pause()) return;
+      const o = object(item.notice !== undefined ? board(item.notice) : P.sprite(item.name, item.turn), item.x, item.y, item.z, {order: item.order, unit: item.unit});
+      if (o.right <= 0 || o.left >= CW || o.bottom <= 0 || o.top >= CH) continue;
+      const south = o.y > plan.cityD - 4 && o.top < cityFront + 2 && o.right > OX && o.left < cityRight;
+      const east = o.x > plan.cityW && o.y > -4 && o.y < plan.cityD + 4 && o.left < OX + plan.cityW + o.y * lean + 2 && o.top < cityFront;
+      if (south || east || o.y > -2 && near(o.left, o.top, o.right, o.bottom, front).length) { if (o.unit) cut.add(o.unit); continue; }
+      edge.push(o);
+    }
+    const laid = edge.filter(o => !cut.has(o.unit)).sort((a, b) => a.order - b.order || a.x - b.x);
+    ink.globalAlpha = .27;
+    for (const o of laid) if (o.sprite.shade) ink.drawImage(o.sprite.shade, o.left, o.top);
+    ink.globalAlpha = 1;
+    for (const o of laid) { if (!await pause()) return; ink.drawImage(o.sprite.canvas, o.left, o.top); }
+    stats.edge = laid.length;
     stats.bake = Math.round(performance.now() - started); stats.statics = statics.length;
     ink.globalAlpha = .27;
     for (const o of statics) if (o.sprite.shade) ink.drawImage(o.sprite.shade, o.left, o.top);
@@ -356,11 +376,54 @@
   /* --- the view ------------------------------------------------------------------------------------- */
   const mastHeight = () => document.querySelector(".mast")?.offsetHeight || 0;
   const pickMode = () => stage.clientWidth >= (stage.clientHeight - mastHeight()) * .95 ? "wide" : "tall";
+  /* The drawn part of a still thing, as [left, top, right, bottom] in picture pixels. */
+  function tight(o) {
+    const s = o.sprite;
+    if (!s.box) {
+      let data = s.alpha;
+      if (!data) { const c = P.surface(s.width, s.height).getContext("2d", {willReadFrequently: true}); c.drawImage(s.canvas, 0, 0); data = c.getImageData(0, 0, s.width, s.height).data; }
+      const box = [s.width, s.height, 0, 0];
+      for (let y = 0; y < s.height; y += 1) for (let x = 0; x < s.width; x += 1) if (data[(y * s.width + x) * 4 + 3] > 60) {
+        if (x < box[0]) box[0] = x; if (y < box[1]) box[1] = y; if (x >= box[2]) box[2] = x + 1; if (y >= box[3]) box[3] = y + 1;
+      }
+      s.box = box[2] > box[0] ? box : [0, 0, s.width, s.height];
+    }
+    return [o.left + s.box[0], o.top + s.box[1], o.left + s.box[2], o.top + s.box[3]];
+  }
+  /* Keep the view inside the picture; the strip under the menu bar may run past its top. */
+  function inside(x, y, w, h, top) {
+    return [CW >= w ? clamp(x, 0, CW - w) : (CW - w) / 2, CH + top >= h ? clamp(y, -top, CH - h) : (CH - h - top) / 2];
+  }
+  /* Where the view sits at a scale so that every gate, work and sign shows whole, clear of the menu bar
+     and of the key; null when they cannot all be seen at that scale. */
+  function framing(p, key) {
+    const u = p / dpr, w = Math.ceil(cssW / u), h = Math.ceil(cssH / u), top = mastH / u, pad = 2 / u;
+    const [l, t, r, b] = bounds, tall = b - t, room = h - top - 2 * pad;
+    if (r - l + 2 * pad > cssW / u || tall > room) return null;
+    const x = (l + r) / 2 - cssW / u / 2, above = key.top / u - pad - top - pad;
+    const tries = tall <= above ? [[top + pad + (above - tall) / 2, false]]
+      : [.5, 0, 1].flatMap(at => [[top + pad + (room - tall) * at, false], [top + pad + (room - tall) * at, true]]);
+    for (const [y, east] of tries) {
+      const [cx, cy] = inside(x, t - y, w, h, top);
+      if (l - cx < pad * .5 || r - cx > cssW / u - pad * .5 || t - cy < top + pad * .5 || b - cy > cssH / u - pad * .5) continue;
+      const kx = (east ? cssW - key.margin - key.width : key.margin) / u, ky = key.top / u, kw = key.width / u, kh = key.height / u;
+      if (marks.some(m => m[0] - cx < kx + kw + 1 && kx - 1 < m[2] - cx && m[1] - cy < ky + kh + 1 && ky - 1 < m[3] - cy)) continue;
+      return {pixel: p, x: cx, y: cy, east};
+    }
+    return null;
+  }
   function fit() {
     cssW = stage.clientWidth; cssH = stage.clientHeight; dpr = window.devicePixelRatio || 1; mastH = mastHeight();
-    const bw = bounds[2] - bounds[0], bh = bounds[3] - bounds[1];
-    fitPixel = Math.max(1, Math.floor(Math.min(cssW / bw, (cssH - mastH - 14) / bh) * dpr));
-    pixel = zoomed ? clamp(pixel, fitPixel, fitPixel * 3) : fitPixel;
+    // The furthest the view may zoom out: the picture still covers the whole screen.
+    minPixel = 1;
+    while (minPixel < 40 && (Math.ceil(cssW * dpr / minPixel) > CW || Math.ceil(cssH * dpr / minPixel) - mastH * dpr / minPixel > CH)) minPixel += 1;
+    const east = legend.classList.contains("east"), width = legend.offsetWidth;
+    const key = {width, height: legend.offsetHeight, top: legend.offsetTop, margin: east ? cssW - legend.offsetLeft - width : legend.offsetLeft};
+    framed = null;
+    for (let p = Math.max(minPixel, Math.ceil(dpr * 12)); p >= minPixel && !framed; p -= 1) framed = framing(p, key);
+    fitPixel = framed ? framed.pixel : minPixel;
+    maxPixel = fitPixel * 3;
+    pixel = zoomed ? clamp(pixel, minPixel, maxPixel) : fitPixel;
     zoomed = pixel !== fitPixel;
     unit = pixel / dpr; W = Math.ceil(cssW / unit); H = Math.ceil(cssH / unit);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -369,19 +432,15 @@
     stage.style.setProperty("--u", String(unit));
   }
   function centre() {
-    camX = (bounds[0] + bounds[2]) / 2 - W / 2;
-    camY = (bounds[1] + bounds[3]) / 2 - (mastH / unit + (H - mastH / unit) / 2);
+    if (framed && pixel === framed.pixel) { camX = framed.x; camY = framed.y; legend.classList.toggle("east", framed.east); }
+    else { camX = (bounds[0] + bounds[2]) / 2 - W / 2; camY = (bounds[1] + bounds[3]) / 2 - (mastH / unit + (H - mastH / unit) / 2); }
     hold();
   }
-  function hold() {
-    const top = -mastH / unit;
-    camX = CW >= W ? clamp(camX, 0, CW - W) : (CW - W) / 2;
-    camY = CH - top >= H ? clamp(camY, top, CH - H) : (CH - H + top) / 2;
-  }
+  function hold() { [camX, camY] = inside(camX, camY, W, H, mastH / unit); }
   function zoom(step, clientX, clientY) {
     const box = stage.getBoundingClientRect(), px = (clientX ?? box.left + cssW / 2) - box.left, py = (clientY ?? box.top + cssH / 2) - box.top;
     const gx = px / unit + camX, gy = py / unit + camY, old = pixel;
-    pixel = clamp(pixel + step, fitPixel, fitPixel * 3);
+    pixel = clamp(pixel + step, minPixel, maxPixel);
     if (pixel === old) return;
     zoomed = true; fit();
     camX = gx - px / unit; camY = gy - py / unit;
@@ -402,8 +461,8 @@
     workLinks.forEach((link, index) => {
       const o = works[index];
       if (!o) return;
-      const s = o.child, left = Math.min(o.left, s.left), top = Math.min(o.top, s.top);
-      put(link, left, top, Math.max(o.right, s.right) - left, Math.max(o.bottom, s.bottom) - top);
+      const a = tight(o), s = tight(o.child), left = Math.min(a[0], s[0]), top = Math.min(a[1], s[1]);
+      put(link, left, top, Math.max(a[2], s[2]) - left, Math.max(a[3], s[3]) - top);
     });
     gateLinks.forEach(link => {
       const o = gates[link.dataset.field];
@@ -525,7 +584,7 @@
       const box = stage.getBoundingClientRect();
       return [box.left + (o.left - camX) * unit, box.top + (o.top - camY) * unit, (o.right - o.left) * unit, (o.bottom - o.top) * unit];
     },
-    state: () => ({ready, intro: Boolean(intro), mode, pixel, fitPixel, unit, W, H, camX, camY})
+    state: () => ({ready, intro: Boolean(intro), mode, pixel, fitPixel, minPixel, maxPixel, unit, W, H, camX, camY, CW, CH, bounds, east: legend.classList.contains("east"), edge: stats.edge})
   };
 
   async function start() {

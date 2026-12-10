@@ -4,7 +4,7 @@
 
 | 페이지 | 내용 |
 | --- | --- |
-| `/` | My Ability City. 개발 중인 신도시를 그린 픽셀아트 도시다. 네 구역의 간판은 분야 홈으로, 완공된 건물과 그 간판은 작품 15곳으로 이어지고, 사이의 필지는 공사 중이다. 도시에서 누르면 터널을 지나 도착 페이지가 펼쳐진다. |
+| `/` | My Ability City. 개발 중인 신도시를 그린 픽셀아트 도시다. 네 구역의 간판은 분야 홈으로, 완공된 건물과 그 간판은 작품 15곳으로 이어지고, 사이의 필지는 공사 중이다. 도심 둘레는 중심에서 멀수록 개발이 덜 된 외곽으로 화면 끝까지 이어지며 링크가 아니다. 도시에서 누르면 터널을 지나 도착 페이지가 펼쳐진다. |
 | `/Industry/` | 7개 제품 화면과 데이터 흐름을 잇는 관계도, 솔루션별 제품 소개와 조작 시연. 스크롤에 맞춰 장면이 이어진다. |
 | `/TeamProject/` | 두 팀의 포스터 릴, 소리빛 최종 시연, Smart Grow의 온실·측정·제어 과정과 역할 기록 |
 | `/Game/` | 게임 카트리지 다섯 개와 기기별 작품 선택, 게임별 플레이 안내 |
@@ -26,7 +26,7 @@ docker compose up -d --force-recreate
 
 ## 편집과 검증
 
-각 경로의 `index.html`을 직접 편집한다. 메인의 스타일은 `assets/studio/park.css`, 도시는 `assets/studio/pixel-city/`에 있다. 도시는 Canvas 2D로 그리며, 건물은 층별 픽셀 조각을 로드할 때 한 번 쌓아 두고 움직이는 것만 다시 그린다. 건물 간판의 그림은 `python -P scripts/build-pixel-city-art.py`가 각 작품의 대표 화면을 줄여 `billboards.png`로 만든다(Pillow 필요). 분야별 스타일·스크립트·선별 이미지는 해당 분야 폴더에 있다.
+각 경로의 `index.html`을 직접 편집한다. 메인의 스타일은 `assets/studio/park.css`, 도시는 `assets/studio/pixel-city/`에 있다. 도시는 Canvas 2D로 그리며, 건물은 층별 픽셀 조각을 로드할 때 한 번 쌓아 두고 움직이는 것만 다시 그린다. 기본 배율은 구역 간판, 건물, 작품명 간판이 모두 보이는 가장 큰 정수 배율로 정해지고, 이동과 줌은 그려 둔 범위 안에서만 된다. 외곽 배치는 `city.js`에 있다. 건물 간판의 그림은 `python -P scripts/build-pixel-city-art.py`가 각 작품의 대표 화면을 줄여 `billboards.png`로 만든다(Pillow 필요). 분야별 스타일·스크립트·선별 이미지는 해당 분야 폴더에 있다.
 
 분야 페이지의 스크롤 연출은 `assets/studio/scroll-scenes.js`와 `scroll-scenes.css`를 함께 쓴다. 등장, 고정 장면의 진행률, 단계 전환, 시차를 `data-` 속성으로 지정하며 사용법은 스크립트 머리말에 있다. 모션 감소 설정이나 스크립트가 없는 환경에서는 일반 문서로 읽힌다. 홈에서 다른 페이지로 넘어가는 터널 전환과 페이지 간 화면 전환은 빌드가 모든 페이지에 넣는 `assets/studio/navigation.js`와 `navigation.css`가 맡는다. 도시는 `CityWarp.go(주소, {x, y, color})`를 호출하고, 도착 페이지는 준비가 끝나면 터널을 연다. 분야와 작품 경로의 기준은 `scripts/build-portfolio.py`의 `COLLECTIONS`다. 게임·산업·팀 프로젝트를 추가하면 해당 분야 목록에도 링크한다. 근거와 공개 자료 편집 기준은 [콘텐츠 가이드](CONTENT_GUIDE.md)에 있다.
 

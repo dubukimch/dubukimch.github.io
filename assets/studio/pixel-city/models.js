@@ -377,6 +377,13 @@
   define("toilet", () => { const v = new Vox(5, 5, 10); v.box(0, 0, 0, 5, 5, 9, C.teal); v.box(1, 4, 0, 3, 1, 7, C.white); v.box(0, 0, 9, 5, 5, 1, C.white); return v; });
   define("fence", () => { const v = new Vox(16, 2, 6); v.paint(0, 0, 1, 16, 1, 4, (i, j, k) => Math.floor((i + k) / 3) % 2 ? C.cone : C.white); for (const x of [0, 15]) v.box(x, 0, 0, 1, 2, 6, C.steelDark); return v; });
   define("cone", () => { const v = new Vox(3, 3, 5); v.box(0, 0, 0, 3, 3, 1, C.cone); v.box(1, 1, 1, 1, 1, 4, C.cone); v.box(1, 1, 2, 1, 1, 1, C.white); return v; });
+  define("gravel", () => { const v = new Vox(16, 12, 7); v.ball(8, 6, 0, 6.4, (i, j, k) => k < 0 ? 0 : hash(i + 3, j + 7, k) < .3 ? C.stone : hash(i, j, k) < .2 ? C.silver : C.concrete, .9); return v; });
+  define("stake", () => { const v = new Vox(1, 1, 4); v.box(0, 0, 0, 1, 1, 3, C.wood); v.put(0, 0, 3, C.red); return v; });
+  define("hoard", () => {  // a stretch of site hoarding
+    const v = new Vox(16, 1, 10);
+    v.paint(0, 0, 0, 16, 1, 10, (i, j, k) => k === 9 || i === 0 ? C.steelDark : k < 2 ? C.greenDark : k === 6 ? C.green : C.white);
+    return v;
+  });
   define("flag", () => { const v = new Vox(4, 1, 9); v.box(0, 0, 0, 1, 1, 9, C.white); v.box(1, 0, 6, 3, 1, 2, C.red); return v; });
   define("board", () => {  // a site notice; its words are set on the white panel after stacking
     const v = new Vox(50, 2, 34);
