@@ -50,9 +50,12 @@
 .live .work.east .work-tip { left:auto; right:0; transform:none; }
 .live .work:is(.hot,:focus-visible) .work-tip { display:block; animation:tip-rises .16s ease-out both; }
 @keyframes tip-rises { from { opacity:0; translate:0 4px; } }
-.work-tip img { display:block; width:100%; height:6.4rem; object-fit:cover; margin-bottom:.45rem; background:#0d131b; }
+.work-tip > img { display:block; width:100%; height:6.4rem; object-fit:cover; margin-bottom:.45rem; background:#0d131b; }
 .work-tip b { display:block; padding:0 .3rem; font-size:.98rem; font-weight:700; letter-spacing:-.02em; line-height:1.25; }
 .work-tip small { display:block; padding:.18rem .3rem 0; color:#c7cdc8; font-size:.72rem; font-weight:520; }
+/* A prize: its medal hangs from the corner of the tooltip's picture. No words. */
+.work-tip .prize { position:absolute; left:-.55rem; top:-.7rem; display:block; width:2.9rem; height:2.9rem; filter:drop-shadow(2px 2px 0 #0e172799); }
+.work-tip .prize-grand { left:-.9rem; top:-1.3rem; width:4.6rem; height:4.6rem; }
 .live .gate::after {
   content:attr(aria-label); position:absolute; left:50%; bottom:calc(100% + .5rem); display:none; transform:translateX(-50%);
   padding:.42rem .6rem; color:var(--ivory); background:var(--night-ink); border:2px solid var(--warp-color);
@@ -77,7 +80,7 @@
 @media(max-width:740px) {
   .city-legend { font-size:.7rem; padding:.4rem .55rem; gap:.15rem .7rem; }
   .live .work-tip { width:11rem; }
-  .work-tip img { height:5.2rem; }
+  .work-tip > img { height:5.2rem; }
 }
 /* Short screens, such as a phone held sideways: a slimmer key leaves the town more room. */
 @media(max-height:520px) {
@@ -102,12 +105,15 @@ html:not(.scripted) .works { display:grid; grid-template-columns:repeat(auto-fil
 html:not(.scripted) .work { display:block; color:var(--ivory); }
 .work-face {
   display:block; width:100%; aspect-ratio:60/32; border:3px solid #0d131b; outline:2px solid #6a7478;
-  background:url('/assets/studio/pixel-city/billboards.png') 0 calc(var(--row) * 34 / 556 * 100%) / 426.667% auto no-repeat;
+  background:url('/assets/studio/pixel-city/billboards.png') 0 calc(var(--row) * 34 / 692 * 100%) / 426.667% auto no-repeat;
   image-rendering:pixelated; transition:outline-color .16s,transform .16s;
 }
 html:not(.scripted) .work:is(:hover,:focus-visible) .work-face { outline-color:var(--signal); transform:translateY(-2px); }
 html:not(.scripted) .work-tip { display:block; padding-top:.5rem; }
-html:not(.scripted) .work-tip img { display:none; }
+html:not(.scripted) .work-tip > img { display:none; }
+html:not(.scripted) .work { position:relative; }
+html:not(.scripted) .work-tip .prize { left:-.5rem; top:-.6rem; width:2.2rem; height:2.2rem; }
+html:not(.scripted) .work-tip .prize-grand { left:-.7rem; top:-.9rem; width:3.2rem; height:3.2rem; }
 html:not(.scripted) .work-tip b { padding:0; font-size:.9rem; }
 html:not(.scripted) .work-tip small { padding:.15rem 0 0; }
 @media(max-width:740px) { html:not(.scripted) .city-links { padding-top:calc(7.2rem + env(safe-area-inset-top)); } }

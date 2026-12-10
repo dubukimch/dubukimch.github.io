@@ -3,8 +3,8 @@
 Each work's own still is cropped and reduced to pixel pictures with a small
 palette: 60x32 for the plain directory of links and 44x24 for the sign on the
 work's building. Names and the notices on the building sites are set as one-bit
-text in the site's Pretendard font. The cinema sign is drawn here instead of
-using a video thumbnail.
+text in the site's Pretendard font. The award-winning films keep the colours of
+their own stills: those are only reduced, not cut down to a palette.
 
     python -P scripts/build-pixel-city-art.py            # writes the atlas
     python -P scripts/build-pixel-city-art.py --review   # also writes an enlarged sheet
@@ -35,6 +35,8 @@ NOTICES = ("개발 중", "다음 작품 준비 중", "개발 예정")
 SHEET_WIDTH = 256
 
 # (label, source still, crop box in source pixels, palette size, gamma)
+# A palette size of 0 keeps the still's own colours. A sign has room for two short lines, so the
+# longest title is set without its first word; the link and its tooltip carry it whole.
 WORKS = [
     ("PLC Simulation", "Industry/media/plc-cell.webp", (110, 110, 710, 430), 16, .62),
     ("IIoT Gateway", "Industry/media/gateway-channel.webp", (340, 140, 640, 300), 12, 1.25),
@@ -50,18 +52,17 @@ WORKS = [
     ("리듬 서울", "Game/media/rhythm-stage.webp", (560, 43, 1150, 358), 24, .95),
     ("윷놀이 연대기", "Game/media/yut-harin.webp", (0, 20, 473, 272), 24, 1),
     ("CYBERMENTICS", "Game/media/cyber-mantis.webp", (0, 0, 1031, 550), 18, .7),
-    ("RAK 영상관", None, None, 0, 1),
+    ("도깨비\n밤마당", "Vedio/media/award-bam.webp", (0, 0, 640, 342), 0, 1),
+    ("나를 안아준 도시, 성남", "Vedio/media/award-seongnam.webp", (0, 0, 640, 342), 0, 1),
+    ("완주의 의미", "Vedio/media/award-wanju.webp", (0, 0, 640, 342), 0, 1),
+    ("제일 맛있는 샌드위치는?", "Vedio/media/award-sandwich.webp", (0, 0, 640, 342), 0, 1),
+    ("빛으로 깨어난 노동당사", "Vedio/media/award-nodong.webp", (0, 0, 640, 342), 0, 1),
 ]
-
-LETTERS = {
-    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
-    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
-    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
-}
-
 
 def picture(source, box, colours, gamma, size=FACE):
     still = Image.open(ROOT / source).convert("RGB").crop(box)
+    if not colours:
+        return ImageEnhance.Color(still.resize(size, Image.LANCZOS)).enhance(1.12)
     small = ImageOps.autocontrast(still.resize(size, Image.LANCZOS), cutoff=1, preserve_tone=True)
     small = small.point([round(255 * (value / 255) ** gamma) for value in range(256)] * 3)
     small = ImageEnhance.Contrast(small).enhance(1.1)
@@ -69,43 +70,16 @@ def picture(source, box, colours, gamma, size=FACE):
     return small.quantize(colors=colours, method=Image.MEDIANCUT, dither=Image.NONE).convert("RGB")
 
 
-def cinema_sign():
-    """A marquee with chasing bulbs, a play mark and the channel's initials."""
-    sign = Image.new("RGB", FACE, "#3a1020")
-    draw = ImageDraw.Draw(sign)
-    for y in range(3, 29):  # curtain folds
-        for x in range(2, 58):
-            if (x // 3) % 2:
-                sign.putpixel((x, y), (0x52, 0x16, 0x2a))
-    draw.rectangle((2, 3, 57, 28), outline="#f6c744")
-    for x in range(0, 60, 3):  # bulbs
-        sign.putpixel((x, 0), (0xff, 0xe9, 0xa8))
-        sign.putpixel((x + 1, 31), (0xff, 0xe9, 0xa8))
-    for y in range(1, 31, 3):
-        sign.putpixel((0, y), (0xff, 0xe9, 0xa8))
-        sign.putpixel((59, y + 1), (0xff, 0xe9, 0xa8))
-    draw.ellipse((5, 8, 20, 23), fill="#f6c744", outline="#fff3c4")
-    draw.polygon(((10, 11), (10, 20), (17, 15)), fill="#3a1020")
-    x = 24
-    for letter in "RAK":
-        for row, bits in enumerate(LETTERS[letter]):
-            for column, bit in enumerate(bits):
-                if bit == "1":
-                    draw.rectangle((x + column * 2, 9 + row * 2, x + column * 2 + 1, 10 + row * 2), fill="#fff6dc")
-                    sign.putpixel((x + column * 2 + 1, 10 + row * 2), (0xf6, 0xc7, 0x44))
-        x += 11
-    return sign
-
-
 def label(text, fit):
     """One-bit text, white on clear, in at most two centred lines no wider than fit.
-    A single word that is still too wide is set a size smaller."""
+    A single word that is still too wide is set a size smaller. A line break in the
+    text is kept, for a name that reads better on two lines than its width requires."""
     probe = ImageDraw.Draw(Image.new("1", (4, 4)))
     for size in (10, 9, 8):
         font = ImageFont.truetype(str(FONT), size)
         font.set_variation_by_axes([700])
-        words, lines = text.split(" "), [text]
-        if probe.textlength(text, font=font) > fit and len(words) > 1:
+        words, lines = text.split(" "), text.split("\n")
+        if len(lines) == 1 and probe.textlength(text, font=font) > fit and len(words) > 1:
             cuts = [(" ".join(words[:n]), " ".join(words[n:])) for n in range(1, len(words))]
             lines = list(min(cuts, key=lambda pair: max(probe.textlength(part, font=font) for part in pair)))
         if max(probe.textlength(line, font=font) for line in lines) <= fit:
@@ -126,19 +100,15 @@ def label(text, fit):
 
 
 def build():
-    sheet = Image.new("RGBA", (SHEET_WIDTH, ROW * len(WORKS) + NOTICE_ROW * len(NOTICES)), (0, 0, 0, 0))
+    notice_top = ROW * len(WORKS)
+    sheet = Image.new("RGBA", (SHEET_WIDTH, notice_top + NOTICE_ROW * len(NOTICES)), (0, 0, 0, 0))
     for index, (text, source, box, colours, gamma) in enumerate(WORKS):
-        if source:
-            sheet.paste(picture(source, box, colours, gamma), (0, index * ROW))
-            sheet.paste(picture(source, box, max(8, colours - 4), gamma, SIGN), (SIGN_X, index * ROW))
-        else:
-            face = cinema_sign()
-            sheet.paste(face, (0, index * ROW))
-            sheet.paste(face.resize(SIGN, Image.NEAREST), (SIGN_X, index * ROW))
+        sheet.paste(picture(source, box, colours, gamma), (0, index * ROW))
+        sheet.paste(picture(source, box, colours and max(8, colours - 4), gamma, SIGN), (SIGN_X, index * ROW))
         name = label(text, NAME_FIT)
         sheet.paste(name, (NAME_X, index * ROW))
     for row, text in enumerate(NOTICES):
-        sheet.paste(label(text, NOTICE_FIT), (0, ROW * len(WORKS) + row * NOTICE_ROW))
+        sheet.paste(label(text, NOTICE_FIT), (0, notice_top + row * NOTICE_ROW))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(OUT, optimize=True)
     return sheet

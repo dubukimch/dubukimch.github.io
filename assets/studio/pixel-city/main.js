@@ -8,7 +8,7 @@
   const canvas = stage.querySelector("canvas"), view = canvas.getContext("2d", {alpha: false});
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const workLinks = [...stage.querySelectorAll(".work")], gateLinks = [...stage.querySelectorAll(".gate")];
-  const ROW = 34, NOTICE_TOP = 15 * ROW, NOTICE_ROW = 26, OUTSKIRT = "#b3b07f", STEP = 1000 / 30 - 2, CELL = 48;
+  const ROW = 34, NOTICE_TOP = workLinks.length * ROW, NOTICE_ROW = 26, OUTSKIRT = "#b3b07f", STEP = 1000 / 30 - 2, CELL = 48;
   const TONES = Object.fromEntries(Object.entries(P.DISTRICTS).map(([field, district]) => [field, district.tone]));
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -35,18 +35,85 @@
     c.globalCompositeOperation = "source-in"; c.fillStyle = tint; c.fillRect(0, 0, width, height);
     return {canvas: piece, width: right, height: bottom};
   }
+  /* --- awards --------------------------------------------------------------------------------------
+     A work that won a prize has data-award on its link. Its sign carries a medal on a ribbon, in the
+     prize's metal and without words. The grandest prize hangs a wreathed medal under a crown at the head
+     of the sign, drapes a ribbon down each side and gilds the frame. */
+  const RIBBON = {r: "#d8443c", d: "#a5302f", w: "#f4efe2", o: "#161a22"};
+  const METALS = {
+    bronze: {k: "#7a4420", m: "#b5703a", l: "#d99a5b", s: "#f6cfa3"},
+    silver: {k: "#6d7884", m: "#aab4be", l: "#d5dde4", s: "#ffffff"},
+    gold: {k: "#a06a12", m: "#e0a52a", l: "#f7cf4f", s: "#fff6c8"},
+    grand: {k: "#a06a12", m: "#e0a52a", l: "#f7cf4f", s: "#fff6c8"}
+  };
+  const DISC = ["ooooooo", "okmmmmmko", "okmlllllmko", "okmlllllllmko", "okmlllslllmko", "okmlllslllmko", "okmsssssssmko", "okmlssssslmko", "okmlsslsslmko", "okmlslllslmko", "okmmlllllmmko", "okmmmmmmmko", "okkkkkkko", "ooooooo"];
+  const centred = (row, width) => { const side = ".".repeat((width - row.length) / 2); return side + row + side; };
+  // A medal on its ribbon, 13 wide: the ribbon is looped over the top corner of the sign.
+  const MEDAL = ["ooooooooo", "orrrwrrro", "orrrwrrro", "orrrwrrro", "odrrwrrdo", "odrwrdo", "orwro", "okmko", ...DISC].map(row => centred(row, 13));
+  const LEAF = {g: "#3f8f4a", G: "#8fd45a", b: "#c8f08a"};
+  const CROWN = [".s...s...s.", ".l...l...l.", "ll..lll..ll", "lllllllllll", "lrlmlslmlrl", "kmmmmmmmmmk"];
+  const STAR = ["....s....", "....s....", "...sss...", "sssssssss", ".sssssss.", "..sssss..", "..sssss..", ".sss.sss.", ".s.....s."];
+  const BOW = ["rr.d.rr", "rrrdrrr", ".r.d.r."];
+  /* The grandest prize, 27 wide and 28 tall with its middle at cx: a crown, a great medal with a star,
+     a laurel wreath round both and a bow where the branches meet. */
+  function crest(c, cx, top, metal) {
+    const tones = {...metal, ...RIBBON, ...LEAF}, cy = top + 14, dot = (x, y, tone) => { c.fillStyle = tone; c.fillRect(Math.round(x), Math.round(y), 1, 1); };
+    for (let n = 0; n < 12; n += 1) for (const side of [-1, 1]) {  // each leaf leans up its branch
+      const turn = (254 - n * 13) * Math.PI / 180, at = (reach, lead) => [cx + side * Math.cos(turn - lead) * reach, cy - Math.sin(turn - lead) * reach];
+      dot(...at(9.8, -.04), tones.g); dot(...at(10.7, 0), tones.g); dot(...at(11.6, .07), n % 4 === 2 ? metal.l : tones.G); dot(...at(12.5, .15), tones.G); dot(...at(13.3, .24), tones.b);
+    }
+    for (let y = -8; y <= 8; y += 1) for (let x = -8; x <= 8; x += 1) {
+      const far = Math.hypot(x, y);
+      if (far <= 8.4) dot(cx + x, cy + y, far > 7.4 ? tones.o : far > 6.3 ? tones.k : far > 5.3 || x + y > 6 ? tones.m : tones.l);
+    }
+    emboss(c, STAR, cx - 4, cy - 5, tones);
+    emboss(c, CROWN, cx - 5, top, tones);
+    emboss(c, BOW, cx - 3, cy + 9, tones);
+  }
+  function emboss(c, rows, x, y, tones) {
+    rows.forEach((row, j) => { for (let i = 0; i < row.length; i += 1) { const tone = tones[row[i]]; if (tone) { c.fillStyle = tone; c.fillRect(x + i, y + j, 1, 1); } } });
+  }
+  /* What a work's sign is made of, so that its outline can be tried at several heights before it is drawn. */
+  function signPlan(index) {
+    const name = labels[index], tier = workLinks[index].dataset.award, metal = METALS[tier] || null, grand = tier === "grand";
+    const width = Math.max(48, name.width + 6), pad = grand ? 4 : metal ? 6 : 0, crest = grand ? 23 : metal ? 3 : 0, plate = name.height + 3;
+    return {name, metal, grand, width, pad, crest, plate, full: width + pad * 2, board: crest + 28 + plate};
+  }
   /* A work's sign: its picture, its name plate and two posts down to where it stands. */
   function sign(index, field, grounded, raise = 0) {
-    const name = labels[index], tone = TONES[field], width = Math.max(48, name.width + 6), plate = name.height + 3, post = (grounded ? 12 : 3) + raise;
-    const height = 28 + plate + post, piece = P.surface(width, height), c = P.pen(piece), bx = Math.floor((width - 48) / 2);
-    c.fillStyle = "#2b313b"; c.fillRect(width / 2 - 11, 28 + plate, 2, post); c.fillRect(width / 2 + 9, 28 + plate, 2, post);
-    c.fillStyle = "#161a22"; c.fillRect(bx, 0, 48, 28);
-    c.fillStyle = tone; c.fillRect(bx, 0, 48, 1); c.fillRect(bx, 0, 1, 28); c.fillRect(bx + 47, 0, 1, 28);
-    c.drawImage(atlas, 64, index * ROW, 44, 24, bx + 2, 2, 44, 24);
-    c.fillStyle = "#0b0e14"; c.fillRect(0, 28, width, plate);
-    c.fillStyle = tone; c.fillRect(0, 27 + plate, width, 1);
-    c.drawImage(name.canvas, 0, 0, name.width, name.height, Math.floor((width - name.width) / 2), 29, name.width, name.height);
-    return {canvas: piece, shade: null, width, height, ax: width / 2, ay: height, foot: null, h: 0};
+    const plan = signPlan(index), {name, metal, grand, width, pad, plate} = plan, tone = TONES[field], post = (grounded ? 12 : 3) + raise;
+    const height = plan.board + post, piece = P.surface(plan.full, height), c = P.pen(piece);
+    const bx = pad + Math.floor((width - 48) / 2), top = plan.crest, edge = grand ? "#f3c241" : tone, sparks = [];
+    c.fillStyle = "#2b313b"; c.fillRect(plan.full / 2 - 11, plan.board, 2, post); c.fillRect(plan.full / 2 + 9, plan.board, 2, post);
+    c.fillStyle = "#161a22"; c.fillRect(bx, top, 48, 28);
+    c.fillStyle = edge; c.fillRect(bx, top, 48, 1); c.fillRect(bx, top, 1, 28); c.fillRect(bx + 47, top, 1, 28);
+    c.drawImage(atlas, 64, index * ROW, 44, 24, bx + 2, top + 2, 44, 24);
+    if (grand) { c.fillStyle = "#a06a12"; c.fillRect(bx + 1, top + 1, 46, 1); c.fillRect(bx + 1, top + 1, 1, 26); c.fillRect(bx + 46, top + 1, 1, 26); c.fillRect(bx + 1, top + 26, 46, 1); c.fillStyle = edge; c.fillRect(bx, top + 27, 48, 1); }
+    c.fillStyle = grand ? "#6f1520" : "#0b0e14"; c.fillRect(pad, top + 28, width, plate);
+    c.fillStyle = edge; c.fillRect(pad, top + 27 + plate, width, 1);
+    let words = name.canvas;
+    if (grand) {  // the name in gold on the prize's crimson
+      words = P.surface(name.width, name.height);
+      const gold = P.pen(words);
+      gold.drawImage(name.canvas, 0, 0); gold.globalCompositeOperation = "source-in"; gold.fillStyle = "#ffe27a"; gold.fillRect(0, 0, name.width, name.height);
+    }
+    c.drawImage(words, 0, 0, name.width, name.height, pad + Math.floor((width - name.width) / 2), top + 29, name.width, name.height);
+    if (grand) {
+      // A ribbon tail down each side of the board, and the crest over the middle of its top edge.
+      const mid = Math.floor(plan.full / 2), tail = 26 + plate;
+      for (const x of [0, pad + width]) {
+        const gilt = x ? 3 : 0;
+        for (let k = 0; k < tail; k += 1) { c.fillStyle = k > tail - 4 ? "#a5302f" : "#d8443c"; c.fillRect(x, top + 2 + k, 4, 1); c.fillStyle = "#f3c241"; c.fillRect(x + gilt, top + 2 + k, 1, 1); }
+        c.clearRect(x + 1, top + tail, 2, 2); c.clearRect(x + (x ? 1 : 2), top + tail - 1, 1, 1);
+      }
+      crest(c, mid, 0, metal);
+      for (const x of [bx + 3, bx + 44]) { c.fillStyle = "#f7cf4f"; c.fillRect(x - 1, top - 3, 3, 1); c.fillRect(x, top - 4, 1, 3); }
+      sparks.push([mid - 16, 6], [mid + 15, 10], [1, top + 12], [plan.full - 2, top + 22], [mid + 2, 11], [bx + 4, top + 6], [bx + 43, top + 23], [mid - 9, 1]);
+    } else if (metal) {
+      emboss(c, MEDAL, bx - 6, 0, {...metal, ...RIBBON});
+      if (metal === METALS.gold) sparks.push([bx + 8, 10], [bx - 5, 19], [bx + 2, 13]);
+    }
+    return {canvas: piece, shade: null, width: plan.full, height, ax: plan.full / 2, ay: height, foot: null, h: 0, lamps: [bx, top], sparks, gilt: Boolean(metal)};
   }
   /* A site notice: the stacked board with its words set on the panel. */
   const boards = [];
@@ -80,18 +147,17 @@
     for (const o of order) {
       const [dx, dy, z] = o.sprite.sign || [0, 0, o.sprite.h];
       // Try heights with the sign's outline only; the picture is made once, at the height chosen.
-      const width = Math.max(48, labels[o.work].width + 6), base = 28 + labels[o.work].height + 3 + (z === 0 ? 12 : 3);
+      const outline = signPlan(o.work), width = outline.full, base = outline.board + (z === 0 ? 12 : 3);
       let raise = 0, shift = 0;
       search: for (raise = 0; raise <= 96; raise += 3) for (shift of [0, -8, 8, -16, 16]) {
         const probe = object({width, height: base + raise, ax: width / 2, ay: base + raise, foot: null}, o.x + dx + shift, o.y + dy, z);
-        probe.bottom = probe.top + 31 + labels[o.work].height;  // the board, not its mast
+        probe.bottom = probe.top + outline.board;  // the board, not its mast
         if (!taken.some(r => r.left < probe.right - 2 && probe.left < r.right - 2 && r.top < probe.bottom - 2 && probe.top < r.bottom - 2)) break search;
       }
       if (raise > 96) { raise = 96; shift = 0; }
       const made = object(sign(o.work, o.field, z === 0, raise), o.x + dx + shift, o.y + dy, z, {work: o.work, field: o.field, parent: o});
       // Only the board itself has to stay clear; its mast may pass behind other signs.
-      const plate = made.top + labels[o.work].height + 31;
-      taken.push({left: made.left, top: made.top, right: made.right, bottom: plate});
+      taken.push({left: made.left, top: made.top, right: made.right, bottom: made.top + outline.board});
       o.child = made; statics.push(made);
     }
   }
@@ -352,9 +418,16 @@
     const blink = Math.floor(clock * 1.6) % 2;
     for (const crane of cranes) if (blink) { view.fillStyle = "#ff5a4a"; view.fillRect(Math.round(OX + crane.x + crane.y * lean) - cx, Math.round(OY + crane.y * squash - crane.tall - 14) - cy, 1, 1); }
     for (const o of works) if (o && o.child) {
-      const s = o.child, bx = s.left + Math.floor((s.sprite.width - 48) / 2) - cx, top = s.top - cy;
-      view.fillStyle = (blink + o.work) % 2 ? "#fff3a8" : TONES[o.field];
+      const s = o.child, bx = s.left + s.sprite.lamps[0] - cx, top = s.top + s.sprite.lamps[1] - cy;
+      view.fillStyle = (blink + o.work) % 2 ? "#fff3a8" : s.sprite.gilt ? "#f3c241" : TONES[o.field];
       view.fillRect(bx, top, 2, 2); view.fillRect(bx + 46, top, 2, 2);
+      // A prize glints: each spark opens into a small cross and closes again, one after another.
+      s.sprite.sparks.forEach(([dx, dy], n) => {
+        const t = (clock * 1.5 + n * .83 + o.work * .37) % 2.6, x = s.left + dx - cx, y = s.top + dy - cy;
+        if (t > 1) return;
+        view.fillStyle = "#fffbe6"; view.fillRect(x, y, 1, 1);
+        if (t > .25 && t < .75) { view.fillStyle = "#ffe27a"; view.fillRect(x - 1, y, 3, 1); view.fillRect(x, y - 1, 1, 3); view.fillStyle = "#fffbe6"; view.fillRect(x, y, 1, 1); }
+      });
     }
     finish(started);
   }

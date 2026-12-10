@@ -40,10 +40,44 @@
 @keyframes projector-open{from{transform:scaleY(1)}to{transform:scaleY(0)}}
 @media(max-width:620px){.reel-caption .film-note{font-size:.84rem;line-height:1.55}.card-motifs{font-size:.73rem}.transport{margin-top:14px;padding-top:10px}.genre-controls{gap:4px;margin-top:12px}.genre-controls button{padding:6px 10px}.feature-notes h2{margin-top:7px}}
 @media(max-width:410px){.reels{grid-template-columns:1fr;gap:26px}.reel-caption{padding-top:9px}.reel-caption h3{font-size:1.45rem}.card-motifs{font-size:.79rem}.still .mini-play{right:14px;bottom:14px}}
+/* Awards: a medal and the name of the prize pinned to the card, and again beside the screen
+   for the film being shown. The rank sets the metal, the size and how much it shines; the
+   name is real text, so it reads without the medal picture. */
+.reel{position:relative}
+.award{position:absolute;z-index:4;top:10px;left:10px;display:inline-flex;align-items:center;pointer-events:none;
+  --size:11.5px;font-size:calc(var(--size) * var(--rank,1));line-height:1;
+  --metal:linear-gradient(118deg,#ecc09a,#b9743f 46%,#e2ab7d 62%,#925628);--edge:#f6d6b899;--on:#2a1407}
+.award img{position:relative;z-index:1;flex:none;width:2.5em;height:2.5em;margin:-.5em -.95em -.5em 0;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
+.award b{position:relative;overflow:hidden;padding:.5em 1.3em .5em 1.3em;font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--on);background:var(--metal);
+  box-shadow:inset 0 0 0 1px var(--edge);clip-path:polygon(0 0,100% 0,calc(100% - .55em) 50%,100% 100%,0 100%)}
+.award img[hidden]+b{padding-left:.85em}
+.reel[data-award=silver] .award{--rank:1.09;--metal:linear-gradient(118deg,#f6f7fa,#aab2c1 46%,#eceef3 62%,#8891a2);--edge:#ffffffb3;--on:#1c2029}
+.reel[data-award=gold] .award{--rank:1.2;--metal:linear-gradient(118deg,#fbe9ad,#d6a33a 44%,#f8e08f 60%,#b57f1e);--edge:#fff6d2d9;--on:#2b1904}
+.reel[data-award=gold] .award img{width:2.9em;height:2.9em;margin:-.7em -1em -.7em 0}
+.feature-notes .honour{position:relative;display:flex;align-items:center;gap:.7em;width:fit-content;max-width:100%;margin:14px 0 0;padding:.45em 1.15em .45em .55em;overflow:hidden;
+  font-size:.98rem;line-height:1.15;border:1px solid var(--rim);border-radius:2px;background:linear-gradient(100deg,var(--wash),#0000 88%);
+  --tone:#f0c8a4;--rim:#a5693d;--wash:#b9743f33}
+.honour img{flex:none;width:2.9em;height:2.9em;object-fit:contain}
+.honour b{font-size:1.2em;font-weight:700;letter-spacing:-.02em;color:var(--tone);white-space:nowrap}
+.honour span{font-size:.8em;letter-spacing:.05em;color:#e4d3dc;white-space:nowrap}
+.honour[data-award=silver]{font-size:1.06rem;--tone:#f1f3f7;--rim:#9aa2b3;--wash:#aab2c13d}
+.honour[data-award=gold]{font-size:1.18rem;--tone:#f9e194;--rim:#d6a33a;--wash:#d6a33a47;outline:1px solid #d6a33a73;outline-offset:3px;margin-top:17px}
+.honour[data-award=gold] img{width:3.2em;height:3.2em}
+.film-note .tag,#show-description .tag{white-space:nowrap}
+/* Shorts: YouTube's 4:3 still holds the whole vertical frame, so the usual 16:9 crop would cut
+   its top and bottom (a title, a logo). These two frames show all of it between dark sides. */
+.reel[data-shape=tall] .still{background:#0b090c}
+.reel[data-shape=tall] .still img{width:auto;height:100%;min-height:0}
+.genre-controls button[data-group="수상작"]{border-color:#b08a3e;color:#f8e3a6}
+.genre-controls button[data-group="수상작"]:hover{background:#4a3a22}
+.genre-controls button[data-group="수상작"][aria-pressed=true]{background:#e9c468;border-color:#e9c468;color:#2b1904}
+@media(max-width:620px){.award{--size:10.5px;top:8px;left:8px}.feature-notes .honour{margin-top:9px;font-size:.9rem}.honour[data-award=silver]{font-size:.95rem}.honour[data-award=gold]{font-size:1.02rem;margin-top:12px}
+  /* A vertical film gets a taller screen where the screen spans the whole column. */
+  .screen[data-shape=tall]{aspect-ratio:1}}
 @media(prefers-reduced-motion:reduce){.cinema *,.cinema *::before,.cinema *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Layout pieces added for the scroll scenes. Without scripts, with reduced motion and in
-   print the page stays a plain document: marquee, screen with notes, a grid of six films. */
+   print the page stays a plain document: marquee, screen with notes, a grid of ten films. */
 .curtains,.beam,.cue,.strip-meter,.tail,.leader{display:none}
 .cinema .heading h2 span{font:inherit;color:inherit}
 .screen-poster,.still{isolation:isolate}
@@ -70,6 +104,17 @@
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23g%29'/%3E%3C/svg%3E");
     animation:grain-shift 1.4s steps(1) infinite}
   .screen-poster img{animation:lamp-flicker 6.4s ease-in-out infinite}
+  /* The gold plaque catches the light every few seconds, silver less often, bronze never. */
+  .award{transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+  .reel:hover .award,.reel:focus-visible .award{translate:0 -6px}
+  .reel:is([data-award=gold],[data-award=silver]) .award b::after,.honour[data-award=gold]::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;
+    background:linear-gradient(105deg,#0000 42%,#fffb 50%,#0000 58%);transform:translate3d(-80%,0,0);animation:medal-glint 4.6s cubic-bezier(.4,0,.2,1) infinite}
+  .reel[data-award=silver] .award b::after{opacity:.65;animation-duration:8s}
+  .honour[data-award=gold]::after{opacity:.35;animation-duration:6.2s}
+  .reel[data-award=gold] .award::after{content:"";position:absolute;z-index:2;left:2.05em;top:-.75em;width:1em;height:1em;pointer-events:none;opacity:0;
+    background:radial-gradient(closest-side,#fff,#fff6d2cc 30%,#0000 72%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:medal-twinkle 4.6s ease-in-out 1.1s infinite}
+  @keyframes medal-glint{0%,60%{transform:translate3d(-80%,0,0)}100%{transform:translate3d(80%,0,0)}}
+  @keyframes medal-twinkle{0%,58%,100%{opacity:0;transform:scale(.3)}74%{opacity:1;transform:scale(1) rotate(45deg)}}
   @keyframes light-sweep{to{transform:translate3d(75%,0,0)}}
   @keyframes ken-burns{from{scale:1.03;translate:0 0}to{scale:1.14;translate:-1.6% 1.1%}}
   @keyframes play-pulse{50%{scale:1.14}}
@@ -140,7 +185,7 @@ html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
   @keyframes dust-drift{to{transform:translate3d(-360px,300px,0)}}
   @keyframes cue-fall{from{transform:translate3d(0,0,0);opacity:0}25%{opacity:1}to{transform:translate3d(0,42px,0);opacity:0}}
 
-  /* Programme: the six films travel as one strip of film; the frame at the centre is lit. */
+  /* Programme: the films travel as one strip of film; the frame at the centre is lit. */
   .scroll-scenes .program:not(.flat){padding:0;--pp:clamp(0,calc((var(--p,0) - .06) / .88),1)}
   .scroll-scenes .program:not(.flat) .scene-sticky{align-content:center}
   .scroll-scenes .program:not(.flat) .program-fit{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.2svh,26px);padding-block:14px}
@@ -165,10 +210,14 @@ html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
   .scroll-scenes .program:not(.flat) .still{z-index:1;will-change:transform;transform:scale(calc(1 + .08 * var(--f))) rotate(calc((1 - var(--f)) * var(--tilt,0deg)))}
   .scroll-scenes .program:not(.flat) .still::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#110b13;will-change:opacity;opacity:calc((1 - var(--f)) * .6)}
   .scroll-scenes .program:not(.flat) .still img{will-change:transform;transform:translate(calc(-50% + var(--near) * -4%),-50%) scale(1.12)}
+  /* No overscan on a Shorts still: it slides a little with the strip but is never cropped. */
+  .scroll-scenes .program:not(.flat) .reel[data-shape=tall] .still img{transform:translate(calc(-50% + var(--near) * -4%),-50%)}
   /* An outline, not a box-shadow: a shadow on this scaling frame costs a full redraw every scroll frame. */
   .scroll-scenes .program:not(.flat) .reel.is-centre:not([aria-current=true]) .still{outline:1px solid #f0b8d0b3;outline-offset:2px}
   .scroll-scenes .program:not(.flat) .reel:focus-visible .still{outline:3px solid #695bee;outline-offset:3px}
   .scroll-scenes .program:not(.flat) .reel-caption{padding-top:calc(var(--band) + 16px);will-change:transform,opacity;opacity:calc(.14 + .86 * var(--f));transform:translate3d(calc(var(--near) * -22px),calc((1 - var(--f)) * 12px),0)}
+  /* Medals stay lit on frames that are still waiting; the plaque grows with the frame. */
+  .scroll-scenes .program:not(.flat) .award{top:14px;left:14px;--size:clamp(11.5px,calc(var(--frame) * .021),15px);will-change:opacity;opacity:calc(.62 + .38 * var(--f))}
   .scroll-scenes .program:not(.flat) .strip-meter{display:flex;align-items:center;gap:14px;color:#d9c2cf;font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em}
   .scroll-scenes .program:not(.flat) .strip-meter i{flex:1;height:2px;overflow:hidden;background:#4b3b49}
   .scroll-scenes .program:not(.flat) .strip-meter b{display:block;height:100%;background:#f0b8d0;transform-origin:0 50%;transform:scaleX(var(--pp))}
@@ -208,7 +257,8 @@ html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
 @media print{
   .curtains,.beam,.cue,.strip-meter,.tail,.leader{display:none!important}
   .cinema{--paper:#fff;--ink:#111;--muted:#333;--line:#999;background:#fff;color:#111}
-  .cinema :is(.marquee h1 em,.end-title em,.feature-meta,.feature-meta time,.motifs,.card-motifs,.kind,.reel h3,#program-count,.transport-status){color:#222!important}
+  .cinema :is(.marquee h1 em,.end-title em,.feature-meta,.feature-meta time,.motifs,.card-motifs,.kind,.reel h3,#program-count,.transport-status,.honour b,.honour span){color:#222!important}
+  .award b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .screening{background:none}
   .cinema button{color:#111!important;border-color:#777!important}
 }
