@@ -100,6 +100,13 @@ h1,h2,ul { margin:0; }
 .shortcut-group ul { list-style:none; padding:0; }
 .shortcut-group a { display:flex; align-items:center; min-height:2.16rem; padding:.3rem 0; color:#e1e4dc; font-size:.88rem; line-height:1.35; overflow-wrap:anywhere; }
 .shortcut-group a:is(:hover,:focus-visible) { color:var(--signal); text-decoration:underline; text-underline-offset:.27em; }
+.prize-mark { flex:none; width:1.25rem; height:1.25rem; margin-left:.35rem; object-fit:contain; }
+/* Four groups: the longest runs down the first column and the last lies under the other two. */
+.shortcut-group:first-child { grid-row:span 2; }
+.shortcut-group:last-child { grid-column:2 / -1; }
+.shortcut-group:last-child .index-print { aspect-ratio:5; }
+.shortcut-group:last-child ul { columns:2; column-gap:1.25rem; }
+.shortcut-group:last-child li { break-inside:avoid; }
 
 @media(max-width:920px) and (min-width:741px) {
   .nav-sections { gap:.1rem; }
@@ -123,8 +130,10 @@ h1,h2,ul { margin:0; }
   .nav-sections a::after { left:0; right:.45rem; }
   .nav-print { width:clamp(1.03rem,5.1vw,1.7rem); height:1.11rem; }
   .shortcuts-panel { left:var(--left); right:var(--right); width:auto; top:calc(100% + .25rem); padding:.85rem; gap:.8rem; grid-template-columns:1.15fr 1fr; max-height:calc(100dvh - 6.3rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
-  .shortcut-group:first-child { grid-row:span 2; }
+  .shortcut-group:last-child { grid-column:1 / -1; }
+  .shortcut-group:last-child ul { columns:1; }
   .index-print { aspect-ratio:2.8; }
+  .shortcut-group:last-child .index-print { aspect-ratio:5.6; }
   .shortcut-group h2 { padding:.47rem 0; gap:.15rem .4rem; }
   .shortcut-group h2 span { font-size:.92rem; }
   .shortcut-group h2 small { font-size:.64rem; }

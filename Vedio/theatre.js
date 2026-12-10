@@ -118,6 +118,13 @@
       if (pinned(program) && program.getBoundingClientRect().top < 0) scrollTo({top: top(program), behavior: "instant"});
       layout();
     });
+    document.addEventListener("cinema:screen", () => {
+      // Another film's notes can be taller or shorter: fit the opening again, and keep the
+      // screen in view when that takes the scene off its pin.
+      const was = pinned(premiere);
+      layout();
+      if (was && !pinned(premiere)) premiere.querySelector(".screening").scrollIntoView({block: "start"});
+    });
 
     window.Theatre = {
       /** Scroll to the settled screen of the pinned opening; false when it is not pinned. */

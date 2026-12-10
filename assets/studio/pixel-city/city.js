@@ -13,29 +13,37 @@
       ["plc", "steel0", "oee", "dig"],
       ["gate", "twin", "frame1", "asset"]]},
     team: {tone: "#58b96a", ground: "#c3d1b1", pad: "#d2dcc2", lots: [
-      ["frame2", "grow", "empty"],
-      ["gate", "soribit", "dig"]]},
+      ["soribit", "empty", "frame2"],
+      ["gate", "grow", "dig"]]},
     game: {tone: "#9a6be0", ground: "#cfc4dc", pad: "#ddd3e8", lots: [
-      ["rhythm", "cyber", "frame3", "aos"],
-      ["gate", "punch", "steel1", "yut"]]},
+      ["yut", "cyber", "frame3", "aos"],
+      ["gate", "punch", "steel1", "rhythm"]]},
     vedio: {tone: "#e8b93a", ground: "#d9c8aa", pad: "#e6d7bc", lots: [
-      ["empty", "dig", "empty"],
-      ["gate", "cinema", "steel1"]]}
+      ["sandwich", "nodong", "bam"],
+      ["wanju", "seongnam", "dig"],
+      ["gate", "empty", "steel1"]],
+      // The portrait plan is four lots wide, so there the same buildings stand in two rows.
+      tall: [
+      ["dig", "sandwich", "nodong", "bam"],
+      ["gate", "wanju", "seongnam", "steel1"]]}
   };
-  const WORKS = ["plc", "iiot", "twin", "oee", "data", "assist", "asset", "soribit", "grow", "punch", "aos", "rhythm", "yut", "cyber", "cinema"];
+  const WORKS = ["plc", "iiot", "twin", "oee", "data", "assist", "asset", "soribit", "grow", "punch", "aos", "rhythm", "yut", "cyber", "bam", "seongnam", "wanju", "sandwich", "nodong"];
   /* Cells sit between the roads. Each lists what it holds, in lot columns and rows. */
   const PLANS = {
     wide: {columns: [4, 3], rows: [3, 2], cells: [
       [0, 0, [{field: "industry", c: 0, r: 0}]],
-      [1, 0, [{park: [[0, 0], [1, 0], [2, 0]]}, {field: "team", c: 0, r: 1}]],
+      [1, 0, [{field: "vedio", c: 0, r: 0}]],
       [0, 1, [{field: "game", c: 0, r: 0}]],
-      [1, 1, [{field: "vedio", c: 0, r: 0}]]]},
+      [1, 1, [{field: "team", c: 0, r: 0}]]]},
     tall: {columns: [4], rows: [3, 2, 2, 2], cells: [
       [0, 0, [{field: "industry", c: 0, r: 0}]],
       [0, 1, [{field: "team", c: 0, r: 0}, {park: [[3, 0], [3, 1]]}]],
       [0, 2, [{field: "game", c: 0, r: 0}]],
-      [0, 3, [{park: [[0, 0], [0, 1]]}, {field: "vedio", c: 1, r: 0}]]]}
+      [0, 3, [{field: "vedio", c: 0, r: 0}]]]}
   };
+  /* Halls that stand right in front of another district's gate are set forward on their lots, so that
+     their signs clear the gate at the usual height instead of climbing over it on a long mast. */
+  const FORWARD = {yut: 8, soribit: 12};
   const TRAFFIC = ["car-white", "car-dump", "car-blue", "car-mixer", "car-taxi", "car-flatbed", "car-red", "car-bus", "car-teal", "car-dump", "car-van", "car-mixer"];
   const TREES = ["tree-round0", "tree-cherry0", "tree-round1", "tree-ginkgo0", "tree-maple0", "tree-pine0", "tree-cherry1", "tree-ginkgo1", "tree-maple1"];
 
@@ -56,7 +64,7 @@
       const centre = (c, r) => [x0 + c * LOT_W + LOT_W / 2, y0 + r * LOT_D + LOT_D / 2];
       for (const item of items) {
         if (item.park) { for (const [c, r] of item.park) lots.push({type: "park", at: centre(c, r), seed: c * 7 + r * 3 + column * 11 + row * 5}); continue; }
-        const district = DISTRICTS[item.field], rows = district.lots;
+        const district = DISTRICTS[item.field], rows = mode === "tall" && district.tall || district.lots;
         districts.push({field: item.field, x: x0 + item.c * LOT_W, y: y0 + item.r * LOT_D, w: rows[0].length * LOT_W, d: rows.length * LOT_D});
         rows.forEach((line, r) => line.forEach((type, c) => lots.push({type, field: item.field, at: centre(item.c + c, item.r + r), seed: r * 13 + c * 5 + item.field.length * 3})));
       }
@@ -74,7 +82,7 @@
     for (const lot of lots) {
       const [x, y] = lot.at, seed = lot.seed;
       if (WORKS.includes(lot.type)) {
-        add(lot.type, x, y + 1, {work: WORKS.indexOf(lot.type), field: lot.field});
+        add(lot.type, x, y + 1 + (FORWARD[lot.type] || 0), {work: WORKS.indexOf(lot.type), field: lot.field});
         if (lot.type === "plc") smoke.push({x: x - 20, y: y - 11, z: 45});
       } else if (lot.type === "gate") {
         add("gate-" + lot.field, x, y + 26, {gate: lot.field});

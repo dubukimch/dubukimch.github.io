@@ -200,7 +200,7 @@
     for (const [x, y] of [[46, 6], [53, 6], [46, 13], [53, 13]]) v.box(x, y, 0, 2, 2, 7, C.steelDark);
     v.disc(50, 10, 5, 7, 7, (i, j, k) => k === 3 ? C.white : C.blue); v.disc(50, 10, 3.4, 14, 1, C.sky);
     v.box(45, 22, 0, 12, 12, 5, C.wood); v.paint(45, 22, 5, 12, 12, 2, (i, j, k) => k === 0 ? C.steelDark : i % 4 === 3 || j % 4 === 3 ? C.sky : C.navy);
-    return {vox: v, sign: [-6, 12, 13], front: true};
+    return {vox: v, sign: [-10, 12, 13], front: true};
   });
 
   /* --- Game: five finished works -------------------------------------------------------------- */
@@ -242,7 +242,7 @@
     }
     v.box(27, 16, 32, 2, 2, 2, C.gold);
     for (const x of [5, 49]) { v.box(x, 27, 14, 1, 1, 12, C.woodDark); v.box(x + 1, 27, 20, 4, 1, 6, x < 20 ? C.red : C.blue); }
-    return {vox: v, sign: [0, 15, 0], front: true, ground: true};
+    return {vox: v, sign: [-18, 15, 0], front: true, ground: true};
   });
   define("rhythm", () => {  // a stage hall under a slender tower with a lit deck
     const v = new Vox(44, 36, 80);
@@ -271,7 +271,7 @@
     v.box(26, 16, 22, 2, 2, 2, C.gold);
     for (const [x, tone] of [[6, C.red], [14, C.yellow], [38, C.yellow], [46, C.red]]) { v.box(x, 33, 3, 1, 1, 6, C.woodDark); v.ball(x, 33, 10, 1.8, tone); }
     [[18, 34], [22, 36], [27, 34], [31, 36]].forEach(([x, y], n) => { v.box(x, y, 3, 3, 2, 2, n === 3 ? C.woodDark : C.sand); v.box(x, y, 5, 3, 2, 1, n === 3 ? C.wood : C.cream); v.put(x + 1, y, 5, C.night); });
-    return {vox: v, sign: [0, 6, 23]};
+    return {vox: v, sign: [0, 11, 14]};
   });
   define("cyber", () => {  // a dark tower of setbacks, traced in signal green
     const v = new Vox(40, 38, 88), wallOf = seed => (u, k, side, length) => {
@@ -290,25 +290,116 @@
   });
 
   /* --- Vedio ----------------------------------------------------------------------------------- */
-  define("cinema", () => {  // the picture house: a marquee of bulbs, a blade sign, reels and a screen on the roof
-    const v = new Vox(56, 40, 46);
-    v.box(2, 4, 0, 50, 28, 18, ink("#c9b99a"));
-    v.walls(2, 4, 0, 50, 28, 18, (u, k, side, length) => {
-      if (k > 14) return (u + k) % 4 < 2 ? C.night : C.white;
-      if (u === 0 || u === length - 1 || u % 10 === 0) return C.sand;
-      if (side === 0 && k < 8) return Math.abs(u - length / 2) < 6 ? (k < 7 ? C.warm : C.gold) : k > 1 && u % 10 > 2 && u % 10 < 8 ? ink("#d8443c") : C.cream;
-      return k > 8 && k < 13 && u % 10 > 2 && u % 10 < 8 ? C.glass : C.cream;
+  /* Five award-winning films, each in a building of its own. */
+  define("bam", () => {  // a yard at night: a tiled house, a string of lanterns and a great fluffy dokkaebi on its mat
+    const v = new Vox(56, 40, 30), fur = ink("#fbf6ea"), shade = ink("#e2d9c6");
+    v.box(2, 4, 0, 52, 34, 2, ink("#4f5a72")); v.paint(3, 5, 1, 50, 32, 1, (i, j) => (i * 3 + j * 5) % 11 === 0 ? ink("#66728c") : 0);
+    v.box(21, 6, 2, 30, 11, 9, C.cream);
+    v.walls(21, 6, 2, 30, 11, 9, (u, k, side, length) => u % 7 === 0 || u === length - 1 ? C.woodDark : k === 0 ? C.stone : side === 0 && k > 1 && k < 7 && u % 7 > 1 && u % 7 < 6 ? (Math.floor(u / 7) % 2 ? C.warm : C.wood) : C.cream);
+    for (let t = 0; t < 6; t += 1) {
+      const w = 36 - t * 4, d = 17 - t * 3;
+      if (d < 2) break;
+      v.box(36 - w / 2, 12 - Math.floor(d / 2), 11 + t, w, d, 1, t % 2 ? C.tile : C.tileLight);
+    }
+    v.box(35, 11, 16, 2, 2, 1, C.gold);
+    v.box(8, 23, 2, 28, 12, 1, ink("#d9b45a")); v.paint(8, 23, 2, 28, 12, 1, (i, j) => (i + j) % 3 === 0 ? ink("#c39a45") : 0);
+    const dokkaebi = (cx, cy, r, hornA, hornB) => {  // a round, furry one in a jacket and skirt; its face looks south
+      const cz = 2 + Math.ceil(r * 1.25);
+      v.ball(cx, cy, cz, r, (i, j, k) => {
+        if (j >= r * .4 && k >= 1 && k <= 2 && Math.abs(Math.abs(i) - r * .4) < .6) return C.night;
+        if (j >= r * .4 && k === -1 && Math.abs(i) < r * .2) return C.oxide;
+        if (j >= r * .2 && k <= 0 && k >= -1 && Math.abs(Math.abs(i) - r * .68) < .7) return C.pink;
+        if (k <= -r * .78) return C.pink;
+        if (k <= -r * .42) return ink("#5fb894");
+        return hash(i + 20, j + 20, k + 20) < .14 || i + k < -r ? shade : fur;
+      }, 1.25);
+      const reach = Math.round(r * .5), top = Math.round(cz + r);
+      v.box(cx - reach - 1, cy, top, 2, 2, Math.ceil(r * .45), hornA); v.box(cx + reach, cy, top, 2, 2, Math.ceil(r * .45), hornB);
+    };
+    dokkaebi(23, 29, 6.6, C.mint, C.pink); dokkaebi(43, 31, 3.6, C.pink, C.mint); dokkaebi(9, 22, 3.2, C.mint, C.mint);
+    v.disc(34, 34, 2.2, 3, 3, C.gold); v.disc(34, 34, 1.2, 6, 1, C.yellow);
+    for (const [x, tone] of [[3, C.red], [52, ink("#3f78c4")]]) { v.box(x, 37, 2, 1, 1, 9, C.woodDark); v.ball(x, 37, 12, 1.9, tone); v.put(x, 37, 14, C.yellow); }
+    v.box(3, 9, 2, 1, 1, 14, C.woodDark);
+    for (let x = 4; x < 20; x += 1) {
+      const z = 15 - Math.round((x - 4) / 8) - Math.round(2 * Math.sin((x - 4) / 16 * Math.PI));
+      v.put(x, 9, z, C.coal);
+      if (x % 4 === 2) v.ball(x, 9, z - 2, 1.5, [C.red, C.yellow, ink("#3f78c4")][(x >> 2) % 3]);
+    }
+    return {vox: v, sign: [14, -8, 16]};
+  });
+  const HEART = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
+  define("seongnam", () => {  // a city with its arms open: a tower, two wings reaching forward and a heart held between them
+    const v = new Vox(54, 38, 52), tone = TONES.blue;
+    v.box(2, 2, 0, 50, 35, 1, ink("#cfd8dc"));
+    block(v, 16, 4, 0, 22, 14, 44, facade("grid", tone, 11), tone);
+    v.box(26, 10, 44, 2, 2, 6, C.white); v.put(26, 10, 50, C.red); v.put(27, 10, 50, C.red); airUnit(v, 18, 6, 44);
+    for (const x of [4, 38]) {
+      block(v, x, 10, 0, 12, 20, 24, facade("bands", TONES.silver, 12 + x), TONES.silver);
+      v.box(x + 2, 12, 24, 8, 16, 1, C.green); v.paint(x + 2, 12, 25, 8, 16, 1, (i, j) => hash(i, j, x) < .3 ? C.leaf : 0);
+    }
+    block(v, 4, 29, 0, 17, 7, 14, facade("curtain", TONES.teal, 21), TONES.teal);
+    block(v, 33, 29, 0, 17, 7, 14, facade("curtain", TONES.teal, 22), TONES.teal);
+    v.box(26, 24, 1, 2, 2, 17, C.white);
+    HEART.forEach((row, r) => [...row].forEach((bit, c) => {
+      if (bit === "1") v.box(20 + c * 2, 23, 29 - r * 2, 2, 4, 2, r < 2 && c < 3 ? ink("#ff9cc0") : r > 2 ? ink("#d94672") : ink("#ef5f8c"));
+    }));
+    return {vox: v, sign: [-17, 1, 25]};
+  });
+  define("wanju", () => {  // a stadium: stands round a red track, a finishing gantry and floodlights
+    const v = new Vox(58, 40, 26), track = ink("#c9584a"), lane = ink("#efd2c8");
+    const crowd = (i, j) => { const n = hash(i, j, 3); return n < .24 ? C.red : n < .44 ? C.blue : n < .6 ? C.white : n < .74 ? C.yellow : ink("#d98b6a"); };
+    for (let i = 0; i < 56; i += 1) for (let j = 0; j < 36; j += 1) {
+      const dx = Math.max(0, Math.abs(i - 27.5) - 12), dy = j - 19.5, r = Math.hypot(dx, dy);
+      v.put(1 + i, 2 + j, 0, r < 5.5 ? ((i >> 2) % 2 ? C.green : C.leaf) : r < 6.4 ? C.white : r < 12 ? (Math.abs(r - 8.2) < .45 || Math.abs(r - 10.1) < .45 ? lane : track) : C.concrete);
+      if (r < 13.2 || dy > 6) continue;
+      const top = Math.min(12, 1 + Math.floor((r - 13.2) * 1.7));
+      for (let k = 1; k <= top; k += 1) v.put(1 + i, 2 + j, k, k === top ? (r > 19.5 ? C.slate : crowd(i, j)) : k % 3 === 0 ? C.concrete : C.stone);
+    }
+    for (let j = 27; j < 35; j += 1) v.put(34, j, 0, C.white);
+    for (const y of [26, 35]) v.box(34, y, 1, 1, 1, 9, C.white);
+    v.paint(34, 26, 8, 1, 10, 3, (i, j, k) => (j + k) % 2 ? C.night : C.white);
+    v.box(24, 30, 1, 2, 2, 3, C.silver); v.put(25, 31, 3, C.cyan); v.box(24, 30, 4, 2, 2, 1, C.orange);
+    for (const [x, y, tall] of [[3, 4, 22], [54, 4, 22], [2, 36, 15], [55, 36, 15]]) { v.box(x, y, 1, 1, 1, tall, C.steelDark); v.box(x - 1, y, tall, 3, 1, 3, C.white); v.paint(x - 1, y, tall, 3, 1, 3, (i, j, k) => (i + k) % 2 ? C.warm : 0); }
+    return {vox: v, sign: [0, -13, 9]};
+  });
+  define("sandwich", () => {  // a sandwich shop with the house special, many times life size, on its roof
+    const v = new Vox(56, 36, 40), bun = ink("#dda054"), crust = ink("#c38338"), ham = ink("#f08f8f");
+    v.box(6, 8, 0, 44, 22, 12, C.cream);
+    v.walls(6, 8, 0, 44, 22, 12, (u, k, side, length) => u === 0 || u === length - 1 ? C.greenDark : k === 11 ? C.green : side === 0 && k < 8 ? (Math.abs(u - length / 2) < 3 ? C.door : k > 1 && u % 8 > 1 && u % 8 < 7 ? C.warm : C.cream) : k > 2 && k < 8 && u % 8 > 1 && u % 8 < 7 ? C.glass : C.cream);
+    v.box(6, 8, 11, 44, 22, 1, ink("#b9c1b0"));
+    for (let t = 0; t < 3; t += 1) v.paint(6, 30 + t, 9 - t, 44, 1, 1, i => (i >> 2) % 2 ? C.green : C.white);
+    for (let i = -23; i <= 23; i += 1) for (let j = -9; j <= 9; j += 1) {
+      const r = Math.hypot(Math.max(0, Math.abs(i) - 14), j), x = 28 + i, y = 19 + j, frill = r <= 8.2 + hash(i, j, 4) * 1.4;
+      if (r <= 8) { for (let z = 12; z < 16; z += 1) v.put(x, y, z, z === 12 ? crust : bun); v.put(x, y, 17, ham); v.put(x, y, 18, ham); }
+      if (frill) { v.put(x, y, 16, hash(i, j, 1) < .4 ? C.lime : C.leaf); v.put(x, y, 22, hash(i, j, 2) < .4 ? C.lime : C.leaf); }
+      if (r <= 8.5) v.put(x, y, 19, C.yellow);
+      if (r <= 8.5 && j > 5 && (i + 30) % 7 < 2) v.put(x, y, 18, C.yellow);
+      if (r <= 7.6 && (i + 30) % 9 < 7) { v.put(x, y, 20, C.red); v.put(x, y, 21, (i + 30) % 9 === 3 ? ink("#f06a5f") : C.red); }
+      for (let z = 23; z < 30; z += 1) if (r <= 8 * Math.sqrt(1 - ((z - 23) / 7.2) ** 2)) v.put(x, y, z, z > 24 && hash(i, j, z) < .07 ? C.cream : z === 23 ? crust : bun);
+    }
+    v.box(28, 19, 29, 1, 1, 8, C.wood); v.box(29, 19, 33, 5, 1, 3, C.red); v.put(31, 19, 34, C.white);
+    return {vox: v, sign: [-14, 0, 29]};
+  });
+  define("nodong", () => {  // a roofless hall of old concrete, woken by light: glowing windows, a lit floor inside and beams into the sky
+    const v = new Vox(58, 38, 46), wall = ink("#3a4666"), pale = ink("#4d5b80"), deep = ink("#2b3550");
+    v.box(1, 2, 0, 56, 35, 1, ink("#1c2742"));
+    v.paint(1, 20, 0, 56, 17, 1, (i, j) => { const n = hash(i, j, 8); return n < .05 ? C.magenta : n < .1 ? C.cyan : n < .16 ? ink("#ff8a3c") : j % 4 === 0 ? ink("#27365a") : 0; });
+    v.box(8, 6, 1, 42, 10, 1, ink("#ff9a4a")); v.paint(8, 6, 1, 42, 10, 1, (i, j) => hash(i, j, 9) < .3 ? C.warm : 0);
+    v.walls(6, 4, 1, 46, 14, 27, (u, k, side, length) => {
+      if (k >= 23 + Math.floor(hash(u >> 2, side, 7) * 4)) return 0;
+      if (u === 0 || u === length - 1 || u % 6 === 0) return pale;
+      const step = (k - 1) % 8, bay = u % 6;
+      if (k < 25 && step > 1 && step < 7 && bay > 1 && bay < 5 && !(step === 6 && bay !== 3)) return hash(u, k >> 3, side + 3) < .1 ? C.night : step > 4 ? ink("#e8483a") : step > 2 ? ink("#ff7a3a") : C.warm;
+      return k % 8 === 0 ? pale : hash(u, k, side) < .18 ? deep : wall;
     });
-    v.box(2, 4, 17, 50, 28, 1, C.slate);
-    v.box(12, 32, 8, 30, 5, 2, C.redDark); v.paint(12, 32, 8, 30, 5, 2, (i, j, k) => (j === 4 || i === 0 || i === 29) && (i + j) % 2 === 0 ? C.yellow : 0);
-    v.box(46, 26, 18, 4, 4, 18, C.red); v.paint(46, 26, 19, 4, 4, 16, (i, j, k) => k % 3 === 0 ? C.yellow : 0);
-    v.box(6, 8, 18, 36, 4, 22, C.night); v.walls(6, 8, 18, 36, 4, 22, () => C.coal, 1);
-    v.paint(8, 10, 20, 32, 2, 18, (i, j, k) => {
-      const x = i - 15.5, y = k - 9, far = Math.hypot(x, y * 1.15);
-      return far > 6.4 && far < 7.6 || Math.abs(x) < .6 || Math.abs(y) < .6 ? ink("#8d8879") : Math.abs(x) < 2.5 && Math.abs(y) < 4 && (Math.abs(y) > 2.5 || Math.abs(y) < 1 || x > .5) ? C.cream : ink("#1c2233");
+    for (const x of [20, 25, 31, 36]) v.box(x, 22, 1, 2, 2, 12, pale);
+    v.box(19, 18, 13, 20, 7, 2, pale); v.walls(19, 18, 15, 20, 7, 2, u => u % 2 ? pale : 0, 1);
+    v.box(22, 24, 1, 14, 2, 1, pale); v.box(27, 26, 1, 4, 11, 1, C.red);
+    [[4, 31, "#6af0ff", .22], [15, 35, "#ff5fb0", .1], [42, 35, "#ffe27a", -.1], [53, 31, "#6af0ff", -.22]].forEach(([x, y, hex, tilt]) => {
+      v.box(x, y, 1, 2, 2, 2, C.coal);
+      for (let z = 3; z < 46; z += 1) { const at = Math.round(x + (z - 3) * tilt); v.put(at, y, z, ink(hex, 150)); v.put(at + 1, y, z, ink(hex, 80)); }
     });
-    for (const x of [14, 30]) v.disc(x, 22, 5, 18, 2, (i, j) => (i * i + j * j < 3 ? C.silver : Math.abs(Math.hypot(i, j) - 3) < .9 && (Math.floor((Math.atan2(j, i) + Math.PI) / (Math.PI / 3)) % 2) ? C.slate : C.coal));
-    return {vox: v, sign: [16, 18, 0], front: true, ground: true};
+    return {vox: v, sign: [-6, -8, 24]};
   });
 
   /* --- building sites -------------------------------------------------------------------------- */
