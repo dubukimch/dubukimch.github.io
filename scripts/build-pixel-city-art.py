@@ -31,7 +31,7 @@ NAME_FIT = 66  # the widest a name plate may be
 LINE = 12
 NOTICE_ROW = 26
 NOTICE_FIT = 46  # the width of a notice board's panel
-NOTICES = ("개발 중", "다음 작품 준비 중", "분양 예정")
+NOTICES = ("개발 중", "다음 작품 준비 중", "개발 예정")
 SHEET_WIDTH = 256
 
 # (label, source still, crop box in source pixels, palette size, gamma)
