@@ -138,7 +138,8 @@ html.scroll-scenes .rack-head [data-reveal] { transition-delay:var(--boot-wait,0
   @keyframes act-drift { to { transform:scale(1.07) translate3d(-1%,.6%,0); } }
   /* Each game enters with its own wipe. */
   /* Each game enters in its own way, with transform and opacity only: clip-path wipes cost a mask pass every frame. */
-  html.scroll-scenes .stage.is-live .act.is-current .act-visual { animation:var(--enter-anim) backwards; }
+  /* On the image itself: an opacity animation on the frame would need an extra render pass. */
+  html.scroll-scenes .stage.is-live .act.is-current .act-visual img { animation:var(--enter-anim) backwards,act-drift 15s ease-in-out 1.5s infinite alternate; }
   html.scroll-scenes .act-fight { --enter-anim:wipe-fight .9s cubic-bezier(.7,0,.2,1); }
   html.scroll-scenes .act-aos { --enter-anim:wipe-aos .9s cubic-bezier(.7,0,.2,1); }
   html.scroll-scenes .act-rhythm { --enter-anim:wipe-rhythm .9s cubic-bezier(.7,0,.2,1); }
@@ -147,14 +148,14 @@ html.scroll-scenes .rack-head [data-reveal] { transition-delay:var(--boot-wait,0
   @keyframes wipe-fight { from { opacity:0; transform:translate3d(34%,0,0) skewX(-14deg); } 60% { opacity:1; } }
   @keyframes wipe-aos { from { opacity:.2; transform:scaleX(.04); } 40% { opacity:1; } }
   @keyframes wipe-rhythm { from { opacity:0; transform:translate3d(0,-26%,0); } 55% { opacity:1; } 78% { transform:translate3d(0,2%,0); } }
-  html.scroll-scenes .act-yut .act-visual { transform-origin:26% 30%; }
+  html.scroll-scenes .act-yut .act-visual img { transform-origin:26% 30%; }
   @keyframes wipe-yut { from { opacity:0; transform:scale(.08); } 50% { opacity:1; } }
   @keyframes wipe-cyber { from { opacity:0; transform:translate3d(0,18%,0) scaleY(.4); } 50% { opacity:.6; } }
 
   html.scroll-scenes .stage { --local:calc(var(--p,0) * 5 - var(--step,0)); }
-  html.scroll-scenes .act-copy { position:absolute; top:50%; left:5.5%; z-index:2; width:min(34rem,35%); transform:translateY(-50%); transition:transform .45s ease-out; }
+  html.scroll-scenes .act-copy { position:absolute; top:50%; left:5.5%; z-index:2; width:min(34rem,35%); transform:translateY(-50%); }
   html.scroll-scenes .act.is-current .act-copy { transform:translateY(calc(-50% + (.5 - var(--local)) * 2.6rem)); }
-  html.scroll-scenes .act-visual img { translate:0 0; transition:scale 1.5s cubic-bezier(.2,.7,.2,1),translate .45s ease-out; }
+  html.scroll-scenes .act-visual img { translate:0 0; transition:scale 1.5s cubic-bezier(.2,.7,.2,1); }
   html.scroll-scenes .act.is-current .act-visual img { translate:0 calc((.5 - var(--local)) * -2.4%); }
   html.scroll-scenes .act-copy > * { opacity:0; transform:translate3d(0,2.4rem,0); transition:opacity .4s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
   html.scroll-scenes .act.is-past .act-copy > * { transform:translate3d(0,-2.4rem,0); }
@@ -170,16 +171,16 @@ html.scroll-scenes .rack-head [data-reveal] { transition-delay:var(--boot-wait,0
   html.scroll-scenes .stage.is-live .act.is-current .act-logo span + span { transition-delay:.33s; }
 
   html.scroll-scenes .stage-rail { position:absolute; right:5.5%; bottom:max(.6rem,2.4svh); left:5.5%; z-index:5; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; border-top:2px solid #ffffff26; }
-  .stage-rail button { display:flex; align-items:baseline; gap:.55rem; min-width:0; min-height:44px; padding:.75rem .2rem .5rem; border:0; background:none; color:#a9a291; font-size:.86rem; font-weight:650; text-align:left; transition:color .3s; }
+  .stage-rail button { display:flex; align-items:baseline; gap:.55rem; min-width:0; min-height:44px; padding:.75rem .2rem .5rem; border:0; background:none; color:#a9a291; font-size:.86rem; font-weight:650; text-align:left; }
   .stage-rail button b { font-variant-numeric:tabular-nums; }
   .stage-rail button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .stage-rail button:hover { color:#f3eee2; }
   .stage-rail button[aria-current] { color:var(--tint); }
-  .rail-fill { position:absolute; top:-2px; right:0; left:0; height:2px; background:var(--stage-tint); transform:scaleX(var(--p,0)); transform-origin:0 50%; box-shadow:0 0 10px var(--stage-tint); }
+  .rail-fill { position:absolute; top:-2px; right:0; left:0; height:2px; background:var(--stage-tint); transform:scaleX(var(--p,0)); transform-origin:0 50%; }
 
   /* Signature motion of each act. */
   html.scroll-scenes .fx { display:block; position:absolute; inset:0; pointer-events:none; }
-  html.scroll-scenes .stage.is-live .act-fight.is-current .act-visual { animation:var(--enter-anim) backwards,hit-shake .46s linear .62s; }
+  html.scroll-scenes .stage.is-live .act-fight.is-current .act-visual { animation:hit-shake .46s linear .62s; }
   @keyframes hit-shake { 0%,100% { transform:none; } 15% { transform:translate3d(-13px,5px,0); } 32% { transform:translate3d(11px,-6px,0); } 50% { transform:translate3d(-8px,3px,0); } 68% { transform:translate3d(5px,-2px,0); } 85% { transform:translate3d(-2px,1px,0); } }
   .fx-fight i { position:absolute; top:52%; left:54%; width:40%; height:4px; background:linear-gradient(90deg,transparent,#fff9df 22%,var(--tint)); transform:rotate(var(--a)) translateX(30%) scaleX(0); transform-origin:0 50%; opacity:0; }
   .fx-fight i:nth-child(1) { --a:8deg; } .fx-fight i:nth-child(2) { --a:52deg; } .fx-fight i:nth-child(3) { --a:101deg; } .fx-fight i:nth-child(4) { --a:143deg; }
@@ -253,7 +254,7 @@ html.scroll-scenes .rack-head [data-reveal] { transition-delay:var(--boot-wait,0
   .fx-cyber .slice { position:absolute; top:38%; right:0; left:0; height:9%; background:linear-gradient(90deg,#b7fc8400,#b7fc8438 30%,#5cf2ff2e 70%,#5cf2ff00); opacity:0; }
   html.scroll-scenes .stage.is-live .act-cyber.is-current .slice { animation:glitch-slice 5.4s steps(1) .3s infinite; }
   @keyframes glitch-slice { 0% { opacity:1; transform:translate3d(-3%,0,0); } 3% { opacity:1; transform:translate3d(4%,160%,0); } 6% { opacity:1; transform:translate3d(-2%,-210%,0); } 9%,100% { opacity:0; transform:none; } }
-  html.scroll-scenes .stage.is-live .act-cyber.is-current .act-visual img { animation:glitch-jolt .5s steps(1) .12s,act-drift 15s ease-in-out 1.5s infinite alternate; }
+  html.scroll-scenes .stage.is-live .act-cyber.is-current .act-visual img { animation:var(--enter-anim) backwards,glitch-jolt .5s steps(1) .62s,act-drift 15s ease-in-out 1.5s infinite alternate; }
   @keyframes glitch-jolt { 0% { transform:translate3d(-2.4%,0,0); } 25% { transform:translate3d(1.8%,0,0) skewX(-4deg); } 50% { transform:translate3d(-1%,0,0); } 75% { transform:translate3d(.8%,0,0) skewX(2deg); } 100% { transform:none; } }
 }
 
@@ -336,13 +337,31 @@ html.scroll-scenes .encore-packs { transform:translate3d(calc((var(--p,.5) - .5)
 .is-away, .is-away *, .is-away::before, .is-away::after, .is-away *::before, .is-away *::after { animation-play-state:paused!important; }
 @media screen {
   html.scroll-scenes :is(.now-showing,.act-visual,.act-visual img,.act-copy,.fx,.rail-fill,.encore-packs,.stage-glow,.console .screen-link) { will-change:transform,opacity; }
-  html.scroll-scenes .stage .scene-sticky::after { display:none; }
   html.scroll-scenes .act-visual,html.scroll-scenes .act-yut .act-visual img { -webkit-mask-image:none; mask-image:none; }
-  html.scroll-scenes .act-visual::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,#12100d,#12100d00 17%); }
-  html.scroll-scenes .act-yut .act-visual::before { background:linear-gradient(90deg,#12100d 18%,#12100d00 40%); }
-  html.scroll-scenes .act-visual::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:repeating-linear-gradient(0deg,transparent 0 3px,#00000024 3px 4px); }
+  /* One shared sheet over the stills (edge fade and scan lines), rastered once for all five
+     acts instead of again with every new act. */
+  html.scroll-scenes .stage .scene-sticky::after { top:12svh; right:0; bottom:15svh; left:35%; z-index:1; will-change:transform;
+    background:linear-gradient(90deg,#12100d,#12100d00 17%),repeating-linear-gradient(0deg,transparent 0 3px,#00000024 3px 4px); }
+}
+@media screen and (min-width:821px) {
+  /* The moonlit portrait is narrower than the frame: fade its own left edge. */
+  html.scroll-scenes .act-yut .act-visual::before { content:""; position:absolute; top:0; right:0; bottom:0; z-index:1; aspect-ratio:473/510; pointer-events:none; background:linear-gradient(#141a36,#2b2444 62%,#3d2b3c); -webkit-mask-image:linear-gradient(90deg,#000,#0000 30%); mask-image:linear-gradient(90deg,#000,#0000 30%); }
 }
 @media screen and (max-width:820px) {
   html.scroll-scenes .act-visual { -webkit-mask-image:none; mask-image:none; }
-  html.scroll-scenes .act-visual::before,html.scroll-scenes .act-yut .act-visual::before { background:linear-gradient(#12100d00 60%,#12100d 96%); }
+  html.scroll-scenes .stage .scene-sticky::after { top:0; right:0; bottom:auto; left:0; height:52svh; background:linear-gradient(#12100d00 60%,#12100d 96%),repeating-linear-gradient(0deg,transparent 0 3px,#00000024 3px 4px); }
 }
+@media screen {
+  html.scroll-scenes .act.is-prep:not(.is-current) { visibility:visible; transition-delay:0s; }
+  html.scroll-scenes .act.is-prep:not(.is-current) .act-visual { opacity:.002; }
+  html.scroll-scenes .act.is-prep:not(.is-current) :is(.act-copy,.fx) { visibility:hidden; }
+}
+/* Scroll variables change every frame and are inherited: any element that uses var() in a
+   non-inherited property is repainted when they change. Subtrees that never read them get
+   constants, so only the elements that actually move are touched. */
+@media screen {
+  html.scroll-scenes :is(.stage-head,.stage-dust,.stage-glow,.stage-rail button,.act:not(.is-current),.act-copy > *,.fx) { --p:0; --local:0; --enter:0; --exit:0; }
+  html.scroll-scenes :is(.console > *,.intro h1 .word > *,.intro h1 > :not(.word),.now-showing > *) { --leave:0; }
+  html.scroll-scenes :is(.encore-band > *,.encore-packs > *,.encore-body > :not(.encore-packs)) { --p:0; --enter:0; --exit:0; }
+}
+

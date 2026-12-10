@@ -122,15 +122,16 @@ html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
     transform:translate3d(0,calc(var(--grow) * -115%),0);opacity:calc(1 - var(--grow) * 1.5)}
   .scroll-scenes .premiere:not(.flat) .screening{position:relative;z-index:1;background:none;border-color:#0000}
   .scroll-scenes .premiere:not(.flat) .screening::before{content:"";position:absolute;inset:-1px 0;background:#2b202b;border-block:1px solid #56404f;opacity:var(--notes)}
-  .scroll-scenes .premiere:not(.flat) .projector{position:relative;z-index:2;will-change:transform;box-shadow:0 34px 90px #000a;
+  .scroll-scenes .premiere:not(.flat) .projector{position:relative;z-index:2;will-change:transform;box-shadow:0 18px 40px #000a;
     transform:translate3d(calc(var(--shift) * (1 - var(--settle))),calc((1 - var(--grow)) * var(--y0,calc((1 - var(--s0)) * 50%)) + var(--mid) * (var(--grow) - var(--settle))),0)
       scale(calc(var(--s0) + (var(--s1) - var(--s0)) * var(--grow) - (var(--s1) - 1) * var(--settle)))}
   .scroll-scenes .premiere:not(.flat) .feature-notes{position:relative;z-index:1;opacity:var(--notes);transform:translate3d(0,calc((1 - var(--notes)) * 3.2rem),0)}
-  .scroll-scenes .premiere:not(.flat) .beam{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;--from:222deg;opacity:calc(1 - var(--settle) * .5)}
-  .scroll-scenes .premiere:not(.flat) .beam::before{content:"";position:absolute;inset:0;will-change:opacity;
+  .scroll-scenes .premiere:not(.flat) .beam{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;--from:222deg}
+  /* The beam fades on its own layers: opacity on their parent would add a full-screen render pass. */
+  .scroll-scenes .premiere:not(.flat) .beam::before{content:"";position:absolute;inset:0;will-change:opacity;opacity:calc(1 - var(--settle) * .5);
     background:conic-gradient(from var(--from) at 103% -8%,#0000 0deg,#ffe9f21f 7deg,#fff1e43d 16deg,#ffe9f21f 25deg,#0000 32deg);
-    animation:beam-breathe 5.2s ease-in-out infinite}
-  .scroll-scenes .premiere:not(.flat) .dust{position:absolute;inset:-300px -360px 0 0;opacity:.55;will-change:transform;
+}
+  .scroll-scenes .premiere:not(.flat) .dust{position:absolute;inset:-300px -360px 0 0;opacity:calc(.55 - var(--settle) * .27);will-change:transform,opacity;
     background-image:radial-gradient(circle,#fff9 0 1.1px,#0000 1.8px),radial-gradient(circle,#ffe6f280 0 1.7px,#0000 2.5px),radial-gradient(circle,#fff6 0 .8px,#0000 1.4px);
     background-size:180px 150px,360px 300px,120px 100px;background-position:0 0,70px 110px,45px 20px;animation:dust-drift 46s linear infinite}
   .scroll-scenes .premiere:not(.flat) .cue{display:block;position:absolute;z-index:1;left:50%;bottom:calc(80px + 3svh);width:1px;height:46px;background:#a1829466;opacity:calc(1 - var(--grow) * 5)}
@@ -214,6 +215,6 @@ html.curtain-call .beam{animation:beam-on 1.3s linear 1s both}
 /* Frame budget: what the scroll changes sits on its own layer; loops pause off screen (theatre.js). */
 .cinema .is-away,.cinema .is-away *,.cinema .is-away::before,.cinema .is-away::after,.cinema .is-away *::before,.cinema .is-away *::after{animation-play-state:paused!important}
 @media screen{
-  .scroll-scenes .premiere:not(.flat) :is(.marquee,.cue,.feature-notes,.beam){will-change:transform,opacity}
+  .scroll-scenes .premiere:not(.flat) :is(.marquee,.cue,.feature-notes){will-change:transform,opacity}
   .scroll-scenes .premiere:not(.flat) .screening::before{will-change:opacity}
 }

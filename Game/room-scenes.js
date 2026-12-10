@@ -59,6 +59,19 @@
       }
     }
     stage.addEventListener("scenestep", event => mark(event.detail.step));
+    // Shortly before an act takes the stage its still is put on screen at a near-zero opacity,
+    // so it is rastered ahead and the change of act does not stall on a first raster.
+    const acts = [...stage.querySelectorAll(".act")];
+    let prepared = null;
+    scenes.watch(stage, (p, state) => {
+      const local = p * acts.length - Math.max(0, state.step);
+      const next = local > .62 ? state.step + 1 : local < .38 ? state.step - 1 : -1;
+      const act = state.pinned && stage.classList.contains("is-live") ? acts[next] || null : null;
+      if (act === prepared) return;
+      prepared?.classList.remove("is-prep");
+      act?.classList.add("is-prep");
+      prepared = act;
+    });
     for (const [index, stop] of stops.entries()) {
       stop.addEventListener("click", () => {
         const top = stage.getBoundingClientRect().top + scrollY;

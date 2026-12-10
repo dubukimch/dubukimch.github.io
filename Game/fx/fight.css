@@ -48,7 +48,8 @@
   @keyframes fight-glow { to { opacity: 1; } }
 
   /* ----- hero exit: the arena pushes in while the two halves part ----- */
-  .scroll-scenes .theme-fight .fighter-backdrop { transform: translate3d(var(--px,0px),calc(var(--py,0px) + var(--out,0) * 16vh),0); }
+  /* The arena stays put (a moving layer this size re-rasters); the two halves of the hero part over it. */
+  .scroll-scenes .theme-fight .fighter-backdrop { transform: scale(1.04); }
   .scroll-scenes .theme-fight .fighter-intro.hero-out { transform: translate3d(calc(var(--out,0) * -14vw),calc(var(--out,0) * -6vh),0) skewX(calc(var(--out,0) * -8deg)); }
   .scroll-scenes .theme-fight .fighter-select { transform: translate3d(calc(var(--out,0) * 14vw),calc(var(--out,0) * -3vh),0) rotate(calc(var(--out,0) * 5deg)); opacity: calc(1 - var(--out,0) * 1.3); }
 
@@ -71,7 +72,6 @@
     .scroll-scenes .theme-fight .clash { width: 58vw; margin-top: -24.5vw; }
   }
   .motion-on .theme-fight .statement .scene-sticky.is-hit { animation: fight-quake .4s linear; }
-  .motion-on .theme-fight .statement .scene-sticky.is-hit::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #fffbe0; animation: fight-flash .45s ease-out both; }
   .scroll-scenes .theme-fight .statement-copy h2 .w { font-style: italic; }
   .scroll-scenes .theme-fight .statement-copy h2 .w:last-child { color: var(--accent); }
 
@@ -82,7 +82,7 @@
   @keyframes fight-slash { 0% { transform: translateX(-120%); opacity: 1; } 100% { transform: translateX(120%); opacity: 1; } }
 
   /* ----- screens: frames lean with the scroll speed ----- */
-  .scroll-scenes .theme-fight .filmroll .frames figure { transform: skewX(calc(var(--v,0) * -7deg)); transition: transform .12s linear; }
+  .scroll-scenes .theme-fight .filmroll .frames figure { transform: skewX(calc(var(--v,0) * -7deg)); }
   .scroll-scenes .theme-fight .filmroll .frames img { border: 2px solid var(--edge); }
 
   /* ----- viewers: a new guardian steps in, a new stage irises open, the duel flashes ----- */
@@ -96,5 +96,5 @@
 
 /* Everything the scroll moves sits on its own layer, so a frame only recomposites. */
 @media screen {
-  .scroll-scenes .theme-fight :is(.fighter-backdrop,.fighter-select,.clash,.clash-burst,.filmroll .frames figure) { will-change: transform, opacity; }
+  .scroll-scenes .theme-fight :is(.fighter-select,.clash,.clash-burst,.filmroll .frames figure) { will-change: transform, opacity; }
 }

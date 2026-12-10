@@ -63,7 +63,8 @@
 @media screen {
   /* ----- hero: fills the first screen and recedes as it leaves ----- */
   /* Reveals that arrive from the side must not widen the page (clip keeps sticky working). */
-  .scroll-scenes .detail main { overflow-x: clip; }
+  /* Clipped per section, not on main: a clip around the pinned scenes costs every scroll frame. */
+  .scroll-scenes .detail :is(.production,.exhibit,.workshop,.gallery,.credits) { overflow-x: clip; }
   .scroll-scenes [data-hero] .opening-wrap { min-height: max(min(620px,51vw),calc(100svh - 70px - var(--jump-h))); }
   .scroll-scenes [data-hero] .hero-out { transform: translate3d(0,calc(var(--out,0) * -11vh),0); opacity: calc(1 - var(--out,0) * 1.35); will-change: transform, opacity; }
   .scroll-scenes .scroll-cue { display: grid; justify-items: center; gap: 7px; position: absolute; left: 50%; bottom: 14px; z-index: 2; translate: -50% 0; font-size: .66rem; font-weight: 760; letter-spacing: .32em; text-indent: .32em; color: currentColor; opacity: calc(.75 - var(--out,0) * 6); pointer-events: none; will-change: opacity; }
@@ -75,10 +76,10 @@
   /* ----- statement: a framed still tilts up, fills the screen, then the claim lands ----- */
   .scroll-scenes .statement { --grow-from: 0; --grow-len: .4; --title-from: .36; --lead-from: .58; --specs-from: .7; }
   .scroll-scenes .detail section.statement { padding-top: 0; scroll-margin-top: 0; }
-  .scroll-scenes .statement .scene-sticky { display: grid; align-items: end; isolation: isolate; perspective: 1400px; background: #060508; }
+  .scroll-scenes .statement .scene-sticky { display: grid; align-items: end; isolation: isolate; background: #060508; }
   .scroll-scenes .statement-visual { position: absolute; inset: 0; z-index: -2; width: auto; margin: 0; border-radius: 0; will-change: transform;
     --g: clamp(0,calc((var(--p,0) - var(--grow-from)) / var(--grow-len)),1);
-    transform: translate3d(0,calc((1 - var(--g)) * 3vh),0) rotateX(calc((1 - var(--g)) * 18deg)) scale(calc(.48 + var(--g) * .52)); }
+    transform: translate3d(0,calc((1 - var(--g)) * 3vh),0) scale(calc(.48 + var(--g) * .52)); }
   /* Darkening fades the still against black; a filter would re-raster it every frame. */
   .scroll-scenes .statement-visual { background: #050407; }
   .scroll-scenes .statement-visual img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.2 - var(--g) * .2)); opacity: calc(1 - var(--dim,0) * (1 - var(--g)) - var(--dim-rest,0)); will-change: transform, opacity; }
@@ -125,7 +126,7 @@
     .scroll-scenes .play-manual .is-current .manual-instruction > h4 { transition-delay: .27s; }
     .scroll-scenes .play-manual .is-current .manual-instruction > p { transition-delay: .34s; }
     .scroll-scenes .play-manual .is-current .manual-instruction > .manual-keys { transition-delay: .41s; }
-    .scroll-scenes .play-manual .manual-keys kbd { transition: transform .3s cubic-bezier(.3,1.6,.5,1) .5s,border-color .3s .5s; }
+    .scroll-scenes .play-manual .manual-keys kbd { transition: transform .3s cubic-bezier(.3,1.6,.5,1) .5s; }
     .scroll-scenes .play-manual .manual-panel:not(.is-current) .manual-keys kbd { transform: translateY(-7px) scale(.94); transition-delay: 0s; }
     .scroll-scenes .play-manual .manual-panel.is-current .manual-keys kbd { border-color: color-mix(in srgb,var(--accent) 70%,var(--edge)); }
     .scroll-scenes .play-manual .manual-panel.is-current .manual-keys kbd + kbd { transition-delay: .6s; }
@@ -187,14 +188,13 @@
   .scroll-scenes .build-status.is-in .build-track li { opacity: 1; }
   .scroll-scenes .build-status.is-in .build-track li:nth-child(2) { transition-delay: .45s; }
   .scroll-scenes .build-status.is-in .build-track li:nth-child(3) { transition-delay: .9s; }
-  .scroll-scenes.motion-on .build-status.is-in .build-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg,transparent 35%,#fff8 50%,transparent 65%); transform: translateX(-100%); animation: bar-sheen 3.4s ease-in-out 1.6s infinite; }
-  @keyframes bar-sheen { 0%,55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
   /* ----- next game: the card opens like a shutter as it arrives ----- */
   .scroll-scenes .next-stage { --e: clamp(0,calc(var(--enter,1) / .42),1); }
   .scroll-scenes .next-stage { overflow: clip; }
-  .scroll-scenes .next-card { transform: translate3d(0,calc((1 - var(--e)) * 10%),0) scale(calc(.86 + var(--e) * .14)); transform-origin: 50% 100%; will-change: transform; }
-  .scroll-scenes .next-card img { transform: scale(calc(1.26 - var(--e) * .26)); transition: none; will-change: transform; }
+  /* Rises and fades in at its final size: a scaling layer this big would be re-rastered. */
+  .scroll-scenes .next-card { transform: translate3d(0,calc((1 - var(--e)) * 18%),0); opacity: calc(.25 + var(--e) * .75); will-change: transform, opacity; }
+  .scroll-scenes .next-card img { transform: translate3d(0,calc((1 - var(--e)) * -8%),0) scale(1.1); transition: none; will-change: transform; }
   .scroll-scenes .next-card:hover img, .scroll-scenes .next-card:focus-visible img { transform: scale(1.05); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .scroll-scenes .next-card strong { transform: translate3d(calc((1 - var(--e)) * -7vw),0,0); will-change: transform; }
   .scroll-scenes .next-card .next-label { opacity: var(--e); will-change: opacity; }

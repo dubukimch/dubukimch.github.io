@@ -71,7 +71,7 @@
   .scroll-scenes .theme-rhythm .play-manual .manual-panel figure img { object-fit: contain; }
 
   /* ----- screens: handsets sway as they pass ----- */
-  .scroll-scenes .theme-rhythm .filmroll .frames figure { transform: rotate(calc(-2deg + var(--v,0) * -6deg)); transition: transform .14s linear; }
+  .scroll-scenes .theme-rhythm .filmroll .frames figure { transform: rotate(calc(-2deg + var(--v,0) * -6deg)); }
   .scroll-scenes .theme-rhythm .filmroll .frames figure:nth-child(even) { transform: rotate(calc(2deg + var(--v,0) * -6deg)) translateY(-3vh); }
   .scroll-scenes .theme-rhythm .filmroll .frames img { border: 4px solid #e7bad7; border-radius: 18px; }
   .scroll-scenes.motion-on .theme-rhythm .filmroll .frames img { animation: rhythm-bob 3.2s ease-in-out infinite alternate; }
