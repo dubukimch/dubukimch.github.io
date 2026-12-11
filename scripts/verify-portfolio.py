@@ -42,6 +42,8 @@ def verify():
     main_pages = {u.lstrip("/") + "index.html" for u in spec["page_urls"]()} | {"404.html"}
     extras = {"favicon.ico", ".nojekyll", "sitemap.xml", "assets/fonts/pretendard/LICENSE.txt"}
     html_allowed = main_pages | set(spec["ALIASES"]) | {"Game/dokebi-punch-fight/index.html"}
+    screen_assets = ("/" + spec["APP_MANIFEST"], "/assets/studio/app-icon-192.png",
+                     "/assets/studio/fullscreen.js", "/assets/studio/fullscreen.css")
     errors = []
     seen = 0
     for name in files:
@@ -53,8 +55,12 @@ def verify():
         errors.append(f"missing file: {missing}")
     for name, page in sorted(by_page.items()):
         errors.extend(f"{name}: {error}" for error in page.errors)
-        if name in main_pages and page.h1 != 1:
-            errors.append(f"{name}: expected one h1")
+        if name in main_pages:
+            if page.h1 != 1:
+                errors.append(f"{name}: expected one h1")
+            for asset in screen_assets:
+                if page.refs.count(asset) != 1:
+                    errors.append(f"{name}: expected one reference to {asset}")
         for ref in page.refs:
             url = urlsplit(urljoin("/" + name, ref))
             if url.netloc:

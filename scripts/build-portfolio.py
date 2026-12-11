@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
+import json
 import re
 import shutil
 
@@ -42,6 +43,7 @@ CSS_URL = re.compile(r"""url\(\s*["']?([^)'"]+)["']?\s*\)""", re.I)
 ASSET_EXT = {".css", ".js", ".svg", ".woff2", ".webp", ".jpg", ".jpeg", ".png", ".ico"}
 ASSET_ROOTS = ("assets/studio/", "assets/fonts/pretendard/", "Industry/", "Game/", "TeamProject/", "Vedio/")
 SORIBIT_SCREENING = "TeamProject/media/soribit-screening.mp4"
+APP_MANIFEST = "assets/studio/portfolio.webmanifest"
 HOST = "https://dubukimch.github.io"
 NAVIGATION = ('<link rel="stylesheet" href="/assets/studio/navigation.css">\n'
               '<script src="/assets/studio/navigation.js"></script>')
@@ -75,7 +77,7 @@ class References(HTMLParser):
 def reviewed_asset(relative):
     if relative.startswith(("Game/Bihyeong/", "Game/Unity3D-AOS/")) or relative == "Game/media/aos3d-field.webp":
         return False
-    return relative == SORIBIT_SCREENING or (
+    return relative in (SORIBIT_SCREENING, APP_MANIFEST) or (
         relative.startswith(ASSET_ROOTS) and PurePosixPath(relative).suffix.lower() in ASSET_EXT
     )
 
@@ -115,6 +117,9 @@ def build(stage):
             shutil.copyfile(source, target)
             if source.suffix == ".css":
                 links = CSS_URL.findall(source.read_text(encoding="utf-8"))
+            elif relative == APP_MANIFEST:
+                manifest = json.loads(source.read_text(encoding="utf-8"))
+                links = [icon["src"] for icon in manifest["icons"]]
         for link in links:
             if not link or link.startswith(("#", "data:")):
                 continue

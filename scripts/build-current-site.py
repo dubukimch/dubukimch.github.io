@@ -75,7 +75,12 @@ def page(title, content, description, active=''):
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f7f2"><title>{e(title)} · dubukimch</title>
 <meta name="description" content="{e(description)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="assets/icons/brand.svg"><link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/styles.css?v={DESIGN_VERSION}"><link rel="stylesheet" href="assets/css/manuals.css?v={DESIGN_VERSION}"><script defer src="assets/js/main.js?v={DATE}"></script><script defer src="assets/js/manuals.js?v={MANUAL_DATE}"></script></head>
+<link rel="icon" type="image/svg+xml" href="assets/icons/brand.svg"><link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/styles.css?v={DESIGN_VERSION}"><link rel="stylesheet" href="assets/css/manuals.css?v={DESIGN_VERSION}"><script defer src="assets/js/main.js?v={DATE}"></script><script defer src="assets/js/manuals.js?v={MANUAL_DATE}"></script>
+<link rel="manifest" href="/assets/studio/portfolio.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/studio/app-icon-192.png">
+<link rel="stylesheet" href="/assets/studio/fullscreen.css">
+<script defer src="/assets/studio/fullscreen.js"></script>
+</head>
 <body><a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header"><a class="brand" href="index.html" aria-label="Industrial Systems Portfolio 홈">{brand_mark()}<span class="brand-name">dubukimch<span class="brand-period">.</span><small>Software &amp; industrial systems</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>메뉴 {ui_icon("list")}</button>
@@ -192,6 +197,9 @@ def build():
             target=MIRROR/path;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/path,target)
     guide_assets = [ROOT/'assets/css/manuals.css', ROOT/'assets/js/manuals.js', ROOT/'content/manuals.json', ROOT/'content/manual-assets.json']
+    guide_assets.extend(ROOT/'assets/studio'/name for name in (
+        'fullscreen.css', 'fullscreen.js', 'portfolio.webmanifest', 'app-icon-192.png', 'app-icon-512.png'
+    ))
     if (ROOT/'content/manual-publication.json').is_file():
         guide_assets.append(ROOT/'content/manual-publication.json')
     guide_assets += [ROOT/entry['file'] for entry in manifest['oee_gallery']]
