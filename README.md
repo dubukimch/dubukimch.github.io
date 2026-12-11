@@ -34,6 +34,8 @@ docker compose up -d --force-recreate
 
 빌드 없이 작업 중인 파일을 공개판과 같은 조건(내비게이션 주입, 같은 보안 정책)으로 보려면 `python scripts/serve-source.py --port 5205`를 쓴다. 스크롤 연출과 캔버스처럼 움직이는 화면은 `scripts/headless.mjs`로 설치된 Chrome을 구동해 확인한다. `node scripts/measure-frames.mjs http://127.0.0.1:5205/Game/`는 정지 상태와 스크롤 중의 프레임 간격을 CPU 1배·4배 조건에서 잰다.
 
+새 분야나 작품 페이지에는 기존 페이지의 `fullscreen.css`, `fullscreen.js`, 웹 앱 매니페스트와 홈 화면 아이콘 링크를 함께 넣는다. iPhone에서는 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하고 ‘웹 앱으로 열기’가 표시되면 켠다. 추가한 아이콘으로 포트폴리오를 열면 주소창 없이 분야와 작품 페이지를 둘러볼 수 있다.
+
 로컬 브라우저 검사는 실행 중인 Docker에 대해 `node scripts/capture-portfolio.mjs`로 수행한다. Node 22 이상과 설치된 Chrome 또는 Edge를 사용한다. 데스크톱·모바일 캡처와 결과는 `.local-preview/screens/`에 저장된다.
 
 이전 판 산업 매뉴얼·통합 PDF 및 생성 원본은 저장소에 보관되어 있다. 이번 판의 소스와 실행 방법은 위의 경로를 따른다.
