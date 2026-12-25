@@ -10,6 +10,24 @@
 | `/Game/` | 게임 카트리지 다섯 개와 기기별 작품 선택, 게임별 플레이 안내 |
 | `/Vedio/` | RAK 채널 영상 10편과 YouTube 플레이어. 수상작 다섯 편은 홈의 건물에서 `?film=` 주소로 바로 열린다. |
 
+## 취업용 PDF
+
+저장소 루트에서 PowerShell로 `./scripts/build-career-pdfs.ps1`을 실행하면 PDF 19개를 `output/pdf/`에 정리하고 `output/dubukimch_포트폴리오.zip`으로 묶습니다. 같은 이름의 결과 파일은 새로 만든 파일로 교체합니다. 웹사이트의 배포 파일은 바뀌지 않습니다.
+
+| 폴더 | 내용 |
+| --- | --- |
+| `01_전체` | 네 분야를 모은 18쪽 포트폴리오 |
+| `02_분야별` | 산업 데이터 솔루션, 팀 프로젝트, 게임 개발, 영상 제작 |
+| `03_산업_솔루션별` | 솔루션 7종의 기능과 검증 결과 |
+| `04_팀_프로젝트별` | 소리빛과 Smart Grow의 담당 업무와 성과 |
+| `05_게임별` | 게임 5편의 플레이 방식과 개발 단계 |
+
+인쇄용 원고와 이미지 선택은 `scripts/career-pdf/portfolio.py`, 디자인은 같은 폴더의 `layout.css`에서 수정합니다. 기존 작품의 설명을 바꾸면 PDF 원고에도 반영해 주세요. 생성 시 사이트맵, 영상 주소, 이미지, 글자 넘침, PDF 본문과 링크를 검사합니다.
+
+백엔드·데이터 연계·AI 서비스 직무에 지원할 때 쓰는 12쪽 판은 `python scripts/career-pdf/jobfit.py`로 따로 만들며 `output/pdf/06_지원용/`에 저장합니다. 핵심 역량 표, 산업 솔루션 7종, 팀 프로젝트 2건을 담습니다. 쪽마다 사이트 화면을 안내 문구째 캡처해 싣고 짧은 항목만 덧붙이며, 자세한 내용은 사이트의 해당 페이지로 연결합니다. 사이트 화면이 바뀌면 `node scripts/career-pdf/capture.mjs`로 `scripts/career-pdf/captures/`의 캡처를 다시 만듭니다(공개 사이트를 읽으며, 이름 앞부분을 인자로 주면 그 캡처만 갱신). 문구는 `jobfit.py`, 디자인은 `jobfit.css`에 있고, 기술 표기는 각 솔루션 저장소의 현재 구성과 맞춰 둡니다. `--draft 파일.html`을 붙이면 인쇄용 HTML만 씁니다.
+
+Node.js 22 이상, Chrome 또는 Edge, Python 3.10 이상과 ReportLab, pypdf가 필요합니다. PowerShell 스크립트는 설치된 Codex PDF 도구의 Python 또는 시스템 Python을 사용합니다. 준비된 Python에서 `python scripts/career-pdf/build.py`를 직접 실행해도 됩니다.
+
 ## Docker 미리보기
 
 Python 3.10 이상과 Docker Compose를 사용한다. 저장소 루트에서 실행한다.
