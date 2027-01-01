@@ -4,3 +4,6 @@
 /Game/media/aos3d-field.webp
 __pycache__/
 *.pyc
+
+# 취업용 PDF 생성물은 올리지 않는다(scripts/build-career-pdfs.ps1로 다시 만든다).
+/output/
